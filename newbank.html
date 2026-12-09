@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef3ff">
+<title>变配电技工 · 更新题库（新增题）· 理论考试刷题</title>
+<style>
+  :root{
+    --bg:#f2f5fb; --card:#ffffff; --ink:#18202f; --muted:#68738a;
+    --brand:#2b5bd7; --brand2:#1e40af; --ok:#0f9d58; --bad:#e5484d;
+    --line:#e4e9f4; --chip:#f7f9fe; --shadow:0 10px 30px rgba(23,43,99,.07);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 500px at 50% -160px,#dfe8ff 0%,rgba(223,232,255,0) 70%), var(--bg);
+    background-repeat:no-repeat;
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    font-size:16px; line-height:1.6;
+    min-height:100vh; min-height:100dvh;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .app{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+  .screen{display:none;animation:fade .22s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .hero{padding:10px 2px 16px}
+  .kicker{font-size:12px;letter-spacing:.18em;color:var(--brand);font-weight:700}
+  h1{font-size:27px;line-height:1.25;margin:6px 0 8px;letter-spacing:-.3px}
+  .sub{margin:0;color:var(--muted);font-size:13.5px;line-height:1.8}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:19px;letter-spacing:-.4px}
+  .stat span{font-size:11.5px;color:var(--muted)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 16px 18px;box-shadow:var(--shadow)}
+  .panel-title{font-size:13px;font-weight:700;color:#3d475c;margin:14px 0 8px}
+  .panel-title:first-child{margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:var(--chip);color:#4c576d;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:500;cursor:pointer;transition:.15s}
+  .chip.on{background:#e7efff;border-color:#b6c9fb;color:var(--brand2);font-weight:700}
+  .chip small{font-size:11px;font-weight:500;margin-left:4px;color:#7d8798;vertical-align:baseline}
+  .seg{display:inline-flex;background:#eef2fc;border-radius:12px;padding:3px;gap:3px}
+  .seg button{border:0;background:transparent;padding:8px 18px;border-radius:10px;font-size:14px;color:#5a6478;font-weight:600;cursor:pointer}
+  .seg button.on{background:#fff;color:var(--brand2);box-shadow:0 2px 8px rgba(23,43,99,.1)}
+  .btn{border:0;border-radius:14px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .08s, filter .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .btn:active{transform:scale(.985)}
+  .btn.primary{width:100%;height:52px;margin-top:18px;color:#fff;background:linear-gradient(180deg,#3d72ea,#2453c9);box-shadow:0 12px 24px rgba(43,91,215,.26)}
+  .btn.ghost{height:46px;padding:0 16px;background:#fff;border:1px solid var(--line);color:#3d475c;font-size:14.5px}
+  .btn.danger{height:46px;padding:0 16px;background:#fff;border:1px solid #f3cccc;color:#c33}
+  .btn.light{height:44px;padding:0 18px;background:#eef2fc;color:var(--brand2);font-size:14.5px}
+  .btn[disabled]{opacity:.45;pointer-events:none}
+  .row{display:flex;gap:10px;align-items:center}
+  .row.gap{margin-top:10px}
+  .row.gap .btn{flex:1}
+  .pill{display:inline-block;min-width:20px;padding:1px 6px;border-radius:999px;background:#ff5d5d;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+  .pill.zero{background:#cfd6e6}
+  /* ---------- quiz ---------- */
+  .topbar{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+  .icon-btn{width:40px;height:40px;flex:0 0 40px;border-radius:12px;border:1px solid var(--line);background:#fff;color:#3d475c;font-size:17px;cursor:pointer}
+  .progress{flex:1;min-width:0}
+  .bar{height:7px;border-radius:99px;background:#e2e8f6;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4b7bf0,#2b5bd7);transition:width .25s}
+  .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+  #scr-quiz{padding-bottom:96px}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:var(--shadow)}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .badge{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:8px;background:#eef2fc;color:#4a5b86}
+  .badge.t{background:#e8efff;color:#2453c9}
+  .badge:empty{display:none}
+  .badge.d1{background:#e9f8ef;color:#0b7a43}
+  .badge.d2{background:#eff7df;color:#5b7a12}
+  .badge.d3{background:#fff5e5;color:#a86400}
+  .badge.d4{background:#ffe9dc;color:#b15400}
+  .badge.d5{background:#fdeaea;color:#b3261e}
+  .qhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .qhead .badges{margin-bottom:0;flex:1}
+  .fav-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#7a8398;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;transition:.15s}
+  .fav-btn.on{color:#b97900;border-color:#f0d59a;background:#fff8e8}
+  .qimg{display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px}
+  .stem{font-size:17px;line-height:1.85;letter-spacing:.1px;word-break:break-word}
+  .stem .no{color:var(--muted);font-weight:700;margin-right:4px}
+  .opts{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+  .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-size:15.5px;line-height:1.55;color:#25304a;cursor:pointer;transition:.15s}
+  .opt .letter{flex:0 0 26px;height:26px;border-radius:50%;background:#eef2fc;color:#4a5b86;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .opt .txt{flex:1;word-break:break-word}
+  .opt:hover{border-color:#c6d4f5}
+  .opt.picked{border-color:#2b5bd7;background:#eef3ff}
+  .opt.picked .letter{background:#2b5bd7;color:#fff}
+  .opt.correct{border-color:#0f9d58;background:#edf9f1}
+  .opt.correct .letter{background:#0f9d58;color:#fff}
+  .opt.wrong{border-color:#e5484d;background:#fdeeee}
+  .opt.wrong .letter{background:#e5484d;color:#fff}
+  .opt[disabled]{cursor:default}
+  .nw{white-space:nowrap}
+  .fill{border:0;border-bottom:1.5px solid #a9c0f0;background:transparent;border-radius:6px 6px 0 0;font-family:inherit;font-size:.95em;color:#1b2a4a;padding:0 6px 1px;margin:0 2px;text-align:center;outline:none;vertical-align:baseline;height:1.6em}
+  .fill:focus{border-bottom-color:#2b5bd7;background:#eef3ff}
+  .fill:focus{border-bottom-color:#2b5bd7;background:#e9f0ff}
+  .fill.ok{border-bottom-color:#0f9d58;background:#eaf8ef}
+  .fill.bad{border-bottom-color:#e5484d;background:#fdeeee}
+  .wide{width:100%;margin-top:14px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:15px;line-height:1.7;resize:vertical;min-height:56px;outline:none}
+  .wide:focus{border-color:#2b5bd7;background:#fbfcff}
+  .textarea{width:100%;margin-top:14px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:15px;line-height:1.7;resize:vertical;min-height:96px;outline:none}
+  .textarea:focus{border-color:#2b5bd7}
+  .fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.8;white-space:pre-wrap;word-break:break-word;animation:fade .18s}
+  .fb.ok{background:#edf9f1;border:1px solid #c8ecd6;color:#0a6b3d}
+  .fb.bad{background:#fdf0f0;border:1px solid #f5cfcf;color:#a8231f}
+  .fb.info{background:#f4f7ff;border:1px solid #dbe4fb;color:#2c4272}
+  .fb b{font-weight:800}
+  .fb .ans{margin-top:4px;color:inherit;opacity:.95}
+  .fb .hint{margin-top:6px;font-size:12.5px;opacity:.72}
+  .qbtns{display:flex;gap:10px;margin-top:16px}
+  .qbtns .btn{flex:1;height:48px;font-size:15.5px}
+  .navbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .navbar .inner{max-width:760px;margin:0 auto;display:flex;gap:10px}
+  .navbar .btn{flex:1;height:46px;font-size:15px;border:1px solid var(--line);background:#fff;color:#3d475c}
+  .navbar .btn.next{background:linear-gradient(180deg,#3d72ea,#2453c9);color:#fff;border:0;box-shadow:0 8px 18px rgba(43,91,215,.24)}
+  .navbar .btn[disabled]{opacity:.4;pointer-events:none}
+  .sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+  .sheet-mask{position:absolute;inset:0;background:rgba(16,24,40,.42)}
+  .sheet-panel{position:relative;width:100%;max-width:760px;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:72vh;overflow:auto;box-shadow:0 -12px 40px rgba(16,24,40,.18)}
+  .sheet-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .sheet-head b{font-size:16px}
+  .sheet-head span{color:var(--muted);font-size:12.5px;flex:1}
+  .jump-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+  .jump-cell{height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#4a5568;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
+  .jump-cell.ok{background:#e9f8ef;border-color:#bfe8cd;color:#0b7a43}
+  .jump-cell.bad{background:#fdeeee;border-color:#f3cccc;color:#b3261e}
+  .jump-cell.cur{outline:2px solid #2b5bd7;outline-offset:1px}
+  /* ---------- summary ---------- */
+  .sumcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 18px;text-align:center;box-shadow:var(--shadow)}
+  .ring{width:132px;height:132px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--p)*1%), #e8edf9 0);position:relative}
+  .ring::after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+  .ring .v{position:relative;z-index:1;font-size:28px;font-weight:800;letter-spacing:-1px}
+  .ring .v small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.08em}
+  .sumgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 4px}
+  .sumgrid div{background:#f7f9fe;border-radius:12px;padding:9px 4px}
+  .sumgrid b{display:block;font-size:18px}
+  .sumgrid span{font-size:11.5px;color:var(--muted)}
+  /* ---------- wrong book ---------- */
+  .whead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:4px 2px 14px}
+  .whead h2{margin:0;font-size:22px;letter-spacing:-.3px}
+  .whead p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+  .wlist{display:flex;flex-direction:column;gap:10px}
+  .witem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+  .witem .top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+  .witem .q{font-size:15px;line-height:1.7;word-break:break-word}
+  .witem .q .ph{display:inline-block;width:4em;height:.9em;border-bottom:1.5px solid #c3d2ef;vertical-align:middle;margin:0 3px}
+  .witem .a{margin-top:10px;padding:10px 12px;background:#f6f8fe;border-radius:10px;font-size:14px;line-height:1.75;white-space:pre-wrap;display:none;word-break:break-word}
+  .witem.open .a{display:block}
+  .witem .acts{display:flex;gap:8px;margin-top:10px}
+  .witem .acts button{border:0;background:#f1f4fc;color:#55627d;border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .witem .acts button.del{background:#fdf0f0;color:#c33}
+  .empty{text-align:center;color:var(--muted);padding:56px 12px;font-size:14px}
+  .empty .big{font-size:40px;margin-bottom:10px}
+  .toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);background:rgba(24,32,47,.94);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:86vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .foot{text-align:center;color:#9aa4b8;font-size:11.5px;margin-top:18px;line-height:1.9}
+  .resume{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #cfdcfa;border-radius:16px;padding:12px 14px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .resume-info{flex:1;min-width:0}
+  .resume-info b{display:block;font-size:14.5px}
+  .resume-info span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .resume-acts{display:flex;gap:8px;flex:0 0 auto}
+  .resume-acts .btn{height:38px;padding:0 14px;font-size:13.5px}
+  .search-input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit;outline:none;background:#fff;color:var(--ink)}
+    .search-input:focus{border-color:#2b5bd7;box-shadow:0 0 0 4px rgba(43,91,215,.08)}
+  .qacts{display:flex;gap:6px;flex:0 0 auto}
+  .hide-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#8a93a8;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
+  .hide-btn:active{background:#f6f8fe}
+  @media (max-width:420px){
+    h1{font-size:23px}
+    .stem{font-size:16px}
+    .stats{gap:6px}
+    .stat b{font-size:17px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= 首页 ================= -->
+  <section id="scr-home" class="screen active">
+    <div class="hero">
+      <div class="kicker">变配电技工 · 更新题库（仅新增题）</div>
+      <h1>理论考试刷题</h1>
+      <p class="sub" id="bankSummary"></p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stTotal">0</b><span>题库总题</span></div>
+      <div class="stat"><b id="stDone">0</b><span>累计答题</span></div>
+      <div class="stat"><b id="stRate">—</b><span>正确率</span></div>
+      <div class="stat"><b id="stWrong">0</b><span>错题本</span></div>
+    </div>
+
+    <div class="resume" id="resumeBox" style="display:none">
+      <div class="resume-info"><b>上次练习还没做完</b><span id="resumeMeta"></span></div>
+      <div class="resume-acts">
+        <button class="btn" data-act="resume">继续</button>
+        <button class="btn ghost" data-act="discard">放弃</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">题型</div>
+      <div class="chips" id="chipsTypes"></div>
+      <div class="panel-title">题量</div>
+      <div class="chips" id="chipsCount"></div>
+      <div class="panel-title">出题顺序</div>
+      <div class="seg" id="segOrder">
+        <button data-order="seq" class="on">顺序</button>
+        <button data-order="rand">随机</button>
+      </div>
+      <div class="panel-title">模式</div>
+      <div class="seg" id="segMode">
+        <button data-mode="practice" class="on">练习模式</button>
+        <button data-mode="study">学习模式（直接看答案）</button>
+      </div>
+      <div class="panel-title">答对后</div>
+      <div class="seg" id="segAuto">
+        <button data-auto="1" class="on">1 秒自动下一题</button>
+        <button data-auto="0">停在本页</button>
+      </div>
+      <button class="btn primary" id="btnStart">开始答题</button>
+      <button class="btn ghost" id="btnSearch" style="width:100%;margin-top:10px">🔍 搜索题目（题干 / 题号）</button>
+      <button class="btn ghost" id="btnHidden" style="width:100%;margin-top:8px;color:#8a93a8">已隐藏 <span id="hiddenCount">0</span> 题</button>
+      <div class="row gap">
+        <button class="btn ghost" id="btnWrongHome">错题本 <span class="pill zero" id="wrongCount">0</span></button>
+        <button class="btn ghost" id="btnFavHome">收藏夹 <span class="pill zero" id="favCount">0</span></button>
+      </div>
+      <button class="btn ghost" id="btnReset" style="width:100%;margin-top:8px;color:#8a93a8">重置全部数据</button>
+    </div>
+
+    <div class="foot">答案来自原题库 · 数据保存在本机浏览器 · 可离线使用</div>
+  </section>
+
+  <!-- ================= 答题 ================= -->
+  <section id="scr-quiz" class="screen">
+    <div class="topbar">
+      <button class="icon-btn" data-act="home" title="返回首页">←</button>
+      <div class="progress">
+        <div class="bar"><i id="pbar"></i></div>
+        <div class="meta"><span id="pnum">1 / 1</span><span id="prate">正确 0</span></div>
+      </div>
+      <button class="icon-btn" data-act="jump" title="跳转题目">☰</button>
+      <button class="icon-btn" data-act="finish" title="结束本次练习">✓</button>
+    </div>
+    <div id="qcard" class="qcard"></div>
+
+    <div id="jumpSheet" class="sheet" style="display:none">
+      <div class="sheet-mask" data-act="closeJump"></div>
+      <div class="sheet-panel">
+        <div class="sheet-head">
+          <b>跳转题目</b><span id="jumpMeta"></span>
+          <button class="icon-btn" data-act="closeJump" style="width:34px;height:34px;flex:0 0 34px">✕</button>
+        </div>
+        <div class="jump-grid" id="jumpGrid"></div>
+      </div>
+    </div>
+    <div class="navbar">
+      <div class="inner">
+        <button class="btn" data-act="prev">上一题</button>
+        <button class="btn next" data-act="next">下一题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 结算 ================= -->
+  <section id="scr-summary" class="screen">
+    <div class="sumcard">
+      <div class="kicker">本次练习完成</div>
+      <div class="ring" id="ring" style="--p:0"><div class="v"><span id="sumRate">0%</span><small>正确率</small></div></div>
+      <div class="sumgrid">
+        <div><b id="sumAnswered">0</b><span>已答</span></div>
+        <div><b id="sumCorrect">0</b><span>答对</span></div>
+        <div><b id="sumWrong">0</b><span>答错</span></div>
+      </div>
+      <p class="sub" id="sumTip" style="margin-top:12px"></p>
+      <div class="row gap" style="margin-top:18px">
+        <button class="btn ghost" data-act="home">回首页</button>
+        <button class="btn light" data-act="wrong">看错题本</button>
+      </div>
+      <button class="btn ghost" style="width:100%;margin-top:10px" data-act="again">再练一遍</button>
+    </div>
+  </section>
+
+  <!-- ================= 错题本 ================= -->
+  <section id="scr-wrong" class="screen">
+    <div class="whead">
+      <div>
+        <h2>错题本</h2>
+        <p id="wrongSub">共 0 题</p>
+      </div>
+      <button class="icon-btn" data-act="home" title="返回首页">←</button>
+    </div>
+    <div class="row gap" style="margin:0 0 14px">
+      <button class="btn ghost" style="flex:1" data-act="practiceWrong">开始错题练习</button>
+      <button class="btn danger" style="flex:0 0 auto" data-act="clearWrong">清空</button>
+    </div>
+    <div id="wlist" class="wlist"></div>
+  </section>
+
+  <!-- ================= 收藏夹 ================= -->
+  <section id="scr-fav" class="screen">
+    <div class="whead">
+      <div>
+        <h2>收藏夹</h2>
+        <p id="favSub">共 0 题</p>
+      </div>
+      <button class="icon-btn" data-act="home" title="返回首页">←</button>
+    </div>
+    <div class="row gap" style="margin:0 0 14px">
+      <button class="btn ghost" style="flex:1" data-act="practiceFav">开始收藏练习</button>
+      <button class="btn danger" style="flex:0 0 auto" data-act="clearFav">清空</button>
+    </div>
+    <div id="flist" class="wlist"></div>
+  </section>
+
+  <!-- ================= 搜索 ================= -->
+  <section id="scr-search" class="screen">
+    <div class="whead">
+      <div>
+        <h2>搜索题目</h2>
+        <p id="searchSub">输入题干关键词，或直接输入题号（如 12）</p>
+      </div>
+      <button class="icon-btn" data-act="home" title="返回首页">←</button>
+    </div>
+    <input id="searchInput" class="search-input" placeholder="输入关键词，或题号，例如：变压器 / 12" autocomplete="off" spellcheck="false">
+    <div class="row gap" style="margin:10px 0 14px">
+      <button class="btn ghost" style="flex:1" id="btnPracticeSearch" data-act="practiceSearch" disabled>练习搜索结果</button>
+    </div>
+    <div id="slist" class="wlist"></div>
+  </section>
+
+  <!-- ================= 已隐藏 ================= -->
+  <section id="scr-hidden" class="screen">
+    <div class="whead">
+      <div>
+        <h2>已隐藏</h2>
+        <p id="hiddenSub">隐藏的题不会再出现在练习和搜索里</p>
+      </div>
+      <button class="icon-btn" data-act="home" title="返回首页">←</button>
+    </div>
+    <div class="row gap" style="margin:0 0 14px">
+      <button class="btn ghost" style="flex:1" data-act="restoreAll">全部恢复</button>
+    </div>
+    <div id="hlist" class="wlist"></div>
+  </section>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const BANK = [{"id":"single-1","t":"single","seq":"1","kp":"电工基础","d":"易","q":"遥测属于______。( )","a":"A","opts":[{"k":"A","v":"模拟量输入"},{"k":"B","v":"数字量输入"},{"k":"C","v":"模拟量输出"},{"k":"D","v":"数字量输出"}]},{"id":"single-2","t":"single","seq":"2","kp":"电工基础","d":"易","q":"遥控属于______。（ ）","a":"B","opts":[{"k":"A","v":"模拟量输出"},{"k":"B","v":"数字量输出"},{"k":"C","v":"模拟量输入"},{"k":"D","v":"数字量输入"}]},{"id":"single-3","t":"single","seq":"3","kp":"电工基础","d":"易","q":"遥信属于______。（ ）","a":"B","opts":[{"k":"A","v":"模拟量输入"},{"k":"B","v":"数字量输入"},{"k":"C","v":"模拟量输出"},{"k":"D","v":"数字量输出"}]},{"id":"single-4","t":"single","seq":"4","kp":"电工基础","d":"易","q":"电路通常由电源、（ ）、负载和导线四个基本部分组成。","a":"B","opts":[{"k":"A","v":"电动势"},{"k":"B","v":"开关"},{"k":"C","v":"电阻"},{"k":"D","v":"导体"}]},{"id":"single-5","t":"single","seq":"5","kp":"电工基础","d":"易","q":"我国正弦交流电的频率为（ ）Hz。","a":"B","opts":[{"k":"A","v":"40"},{"k":"B","v":"50"},{"k":"C","v":"60"},{"k":"D","v":"100"}]},{"id":"single-6","t":"single","seq":"6","kp":"电工基础","d":"易","q":"阻值为1的电阻其两端电压和电流成（）关系。","a":"A","opts":[{"k":"A","v":"相等"},{"k":"B","v":"正比"},{"k":"C","v":"反比"},{"k":"D","v":"不相等"}]},{"id":"single-7","t":"single","seq":"7","kp":"电工基础","d":"易","q":"下列选项中，（）是功率的单位。","a":"C","opts":[{"k":"A","v":"V"},{"k":"B","v":"A"},{"k":"C","v":"W"},{"k":"D","v":"H"}]},{"id":"single-8","t":"single","seq":"8","kp":"电工基础","d":"易","q":"磁感应强度的单位为（）。","a":"D","opts":[{"k":"A","v":"安培"},{"k":"B","v":"伏特"},{"k":"C","v":"法拉"},{"k":"D","v":"特斯拉"}]},{"id":"single-9","t":"single","seq":"9","kp":"电工基础","d":"易","q":"载流导体在磁场中将会受到（）的作用。","a":"D","opts":[{"k":"A","v":"磁通"},{"k":"B","v":"吸引力"},{"k":"C","v":"电动势"},{"k":"D","v":"电磁力"}]},{"id":"single-10","t":"single","seq":"10","kp":"电工基础","d":"易","q":"交流发电机中，N、S磁极又称为（）。","a":"A","opts":[{"k":"A","v":"定子"},{"k":"B","v":"转子"},{"k":"C","v":"电枢"},{"k":"D","v":"电刷"}]},{"id":"single-11","t":"single","seq":"11","kp":"电工基础","d":"易","q":"一般电器所标或仪表所指示的交流电压、电流的数值是（）。","a":"B","opts":[{"k":"A","v":"最大值"},{"k":"B","v":"有效值"},{"k":"C","v":"平均值"},{"k":"D","v":"峰峰值"}]},{"id":"single-12","t":"single","seq":"12","kp":"电工基础","d":"易","q":"交流电的特征是（ ）。","a":"D","opts":[{"k":"A","v":"大小方向均不变"},{"k":"B","v":"大小变，方向不变"},{"k":"C","v":"方向变，大小不变"},{"k":"D","v":"大小、方向均改变"}]},{"id":"single-13","t":"single","seq":"13","kp":"电工基础","d":"易","q":"若一个正弦电流从零变到最大值的时间为0.01s，则其频率为（）Hz。","a":"A","opts":[{"k":"A","v":"25"},{"k":"B","v":"50"},{"k":"C","v":"100"},{"k":"D","v":"200"}]},{"id":"single-14","t":"single","seq":"14","kp":"电工基础","d":"易","q":"两个相同频率的正弦交流电，它们的相位差为Π，则它们（）。","a":"B","opts":[{"k":"A","v":"同相"},{"k":"B","v":"反相"},{"k":"C","v":"正交"},{"k":"D","v":"斜交"}]},{"id":"single-15","t":"single","seq":"15","kp":"电工基础","d":"易","q":"P型半导体中空穴多于自由电子，则P型半导体呈现的电性为（）","a":"C","opts":[{"k":"A","v":"正电"},{"k":"B","v":"负电"},{"k":"C","v":"电中性"},{"k":"D","v":"以上都不对"}]},{"id":"single-16","t":"single","seq":"16","kp":"电工基础","d":"易","q":"当PN节两端加正向电压时，参加导电的是（）","a":"A","opts":[{"k":"A","v":"多数载流子"},{"k":"B","v":"少数载流子"},{"k":"C","v":"既有多数载流子也有少数载流子"},{"k":"D","v":"以上都不对"}]},{"id":"single-17","t":"single","seq":"17","kp":"电工基础","d":"易","q":"晶闸管被称为（）型器件","a":"C","opts":[{"k":"A","v":"全控"},{"k":"B","v":"不可控"},{"k":"C","v":"半控"},{"k":"D","v":"都不对"}]},{"id":"single-18","t":"single","seq":"18","kp":"电工基础","d":"易","q":"晶闸管一旦导通，门极就（）控制作用，不论门极触发电流是否依然存在，晶闸管都（）导通。","a":"B","opts":[{"k":"A","v":"失去  停止"},{"k":"B","v":"失去  保持"},{"k":"C","v":"保持  停止"},{"k":"D","v":"保持  保持"}]},{"id":"single-19","t":"single","seq":"19","kp":"电工基础","d":"易","q":"（）又称自关断器件","a":"B","opts":[{"k":"A","v":"半控型器件"},{"k":"B","v":"全控型器件"},{"k":"C","v":"不可控器件"},{"k":"D","v":"以上都不对"}]},{"id":"single-20","t":"single","seq":"20","kp":"电工基础","d":"易","q":"城市电网对城市轨道交通的供电方式有（ ）种。","a":"C","opts":[{"k":"A","v":"一"},{"k":"B","v":"二"},{"k":"C","v":"三"},{"k":"D","v":"四"}]},{"id":"single-21","t":"single","seq":"21","kp":"电工基础","d":"易","q":"电力牵引系统对城市电网的影响主要表现在谐波影响和（ ）两个方面。","a":"B","opts":[{"k":"A","v":"电流波动"},{"k":"B","v":"网压波动"},{"k":"C","v":"负荷影响"},{"k":"D","v":"以上都不对"}]},{"id":"single-22","t":"single","seq":"22","kp":"电工基础","d":"易","q":"（ ）主要用于中压网络资源丰富的城市。","a":"A","opts":[{"k":"A","v":"分散供电方式"},{"k":"B","v":"集中供电方式"},{"k":"C","v":"混合供电方式"},{"k":"D","v":"以上都不对"}]},{"id":"single-23","t":"single","seq":"23","kp":"电工基础","d":"易","q":"目前世界上不同国家的中压系统所采用的电压等级（ ）。","a":"B","opts":[{"k":"A","v":"相同"},{"k":"B","v":"不同"},{"k":"C","v":"不能确定"},{"k":"D","v":"以上都不对"}]},{"id":"single-24","t":"single","seq":"24","kp":"电工基础","d":"易","q":"当单台主变压器退出后，（ ）母线分段开关合闸，由另一台主变压器承担本主变电所范围内的全部一、二级负荷。","a":"B","opts":[{"k":"A","v":"低压"},{"k":"B","v":"中压"},{"k":"C","v":"高压"},{"k":"D","v":"以上都不对"}]},{"id":"single-25","t":"single","seq":"25","kp":"电工基础","d":"易","q":"DC1500V牵引网电压波动最大值为（ ）。","a":"B","opts":[{"k":"A","v":"2000"},{"k":"B","v":"1800"},{"k":"C","v":"1700"},{"k":"D","v":"1600"}]},{"id":"single-26","t":"single","seq":"26","kp":"电工基础","d":"易","q":"动力照明供电系统包括（ ）。","a":"D","opts":[{"k":"A","v":"降压变电所"},{"k":"B","v":"动力照明低压配电"},{"k":"C","v":"控制设备"},{"k":"D","v":"以上都有"}]},{"id":"single-27","t":"single","seq":"27","kp":"电工基础","d":"易","q":"变压器是变配电所最核心的（ ）设备","a":"A","opts":[{"k":"A","v":"一次"},{"k":"B","v":"二次"},{"k":"C","v":"继保"},{"k":"D","v":"电能"}]},{"id":"single-28","t":"single","seq":"28","kp":"电工基础","d":"易","q":"纯净的SF6气体是(    )的","a":"A","opts":[{"k":"A","v":"无毒"},{"k":"B","v":"有毒"},{"k":"C","v":"中性"},{"k":"D","v":"有益"}]},{"id":"single-29","t":"single","seq":"29","kp":"电工基础","d":"易","q":"隔离开关因没有专门的(     )装置，故不能用来接通负荷电流和切断短路电流。","a":"B","opts":[{"k":"A","v":"快速机构"},{"k":"B","v":"灭弧"},{"k":"C","v":"封闭"},{"k":"D","v":"绝缘"}]},{"id":"single-30","t":"single","seq":"30","kp":"电工基础","d":"易","q":"隔离开关的主要作用包括隔离电源、倒闸操作、（）。","a":"C","opts":[{"k":"A","v":"通断大负荷电流"},{"k":"B","v":"拉合短路电流"},{"k":"C","v":"拉合无电流或小电流电路"},{"k":"D","v":"拉合任何电流"}]},{"id":"single-31","t":"single","seq":"31","kp":"电工基础","d":"易","q":"高压隔离开关的主要用途不包括（）。","a":"D","opts":[{"k":"A","v":"隔离高压电源，形成明显断开点；"},{"k":"B","v":"分、合线路中的电压互感器等小容量设备"},{"k":"C","v":"根据运行需要进行倒闸操作"},{"k":"D","v":"断开线路负荷电流"}]},{"id":"single-32","t":"single","seq":"32","kp":"电工基础","d":"易","q":"石家庄地铁35kV断路器为（）","a":"B","opts":[{"k":"A","v":"SF6断路器"},{"k":"B","v":"真空断路器"},{"k":"C","v":"油断路器"},{"k":"D","v":"压缩空气断路器"}]},{"id":"single-33","t":"single","seq":"33","kp":"电工基础","d":"易","q":"在牵引变电所内通过整流变压器将AC35kV降到（ ）。","a":"A","opts":[{"k":"A","v":"AC1180V"},{"k":"B","v":"AC1500V"},{"k":"C","v":"DC1180V"},{"k":"D","v":"DC1500V"}]},{"id":"single-34","t":"single","seq":"34","kp":"电工基础","d":"易","q":"YH10WL-2.0/4.8避雷器Y表示（ ）。","a":"B","opts":[{"k":"A","v":"管型避雷器"},{"k":"B","v":"氧化锌避雷器"},{"k":"C","v":"有保护间隙避雷器"},{"k":"D","v":"无保护间隙避雷器"}]},{"id":"single-35","t":"single","seq":"35","kp":"电工基础","d":"易","q":"绝缘子广泛使用在变电所户内户外配电装置中的开关电器及（）上。","a":"D","opts":[{"k":"A","v":"隔离开关"},{"k":"B","v":"断路器"},{"k":"C","v":"隔离电器"},{"k":"D","v":"输电线路"}]},{"id":"single-36","t":"single","seq":"36","kp":"电工基础","d":"易","q":"支柱绝缘子用于支持和固定户内户外配电装置的硬母线，使母线与（）绝缘。","a":"A","opts":[{"k":"A","v":"地"},{"k":"B","v":"支柱"},{"k":"C","v":"钢架"},{"k":"D","v":"绝缘子"}]},{"id":"single-37","t":"single","seq":"37","kp":"电工基础","d":"易","q":"停电期间对支柱瓷绝缘子进行清扫，发现有缺陷的支柱瓷绝缘子必须进行（）。","a":"B","opts":[{"k":"A","v":"汇报"},{"k":"B","v":"立即更换"},{"k":"C","v":"持续观察"},{"k":"D","v":"试送电"}]},{"id":"single-38","t":"single","seq":"38","kp":"电工基础","d":"易","q":"GIS柜的特点有：（）。","a":"D","opts":[{"k":"A","v":"可靠性高"},{"k":"B","v":"安全性好"},{"k":"C","v":"维护方便"},{"k":"D","v":"以上都有"}]},{"id":"single-39","t":"single","seq":"39","kp":"电工基础","d":"易","q":"SVG正常工作时是通过电力半导体开关的通断，将直流侧电压转换成交流侧与电网同频率的输出（），就像一个电压型逆变器。","a":"D","opts":[{"k":"A","v":"电流"},{"k":"B","v":"电阻"},{"k":"C","v":"功率"},{"k":"D","v":"电压"}]},{"id":"single-40","t":"single","seq":"40","kp":"电工基础","d":"易","q":"交流系统接地线要采用截面积不少于（ ）mm²带透明软绝缘套的铜软绞线。","a":"A","opts":[{"k":"A","v":"25"},{"k":"B","v":"50"},{"k":"C","v":"70"},{"k":"D","v":"90"}]},{"id":"single-41","t":"single","seq":"41","kp":"电工基础","d":"易","q":"直流系统接地线要采用截面积不少于（ ）mm²带透明软绝缘套的铜软绞线。","a":"C","opts":[{"k":"A","v":"25"},{"k":"B","v":"50"},{"k":"C","v":"70"},{"k":"D","v":"90"}]},{"id":"single-42","t":"single","seq":"42","kp":"供电安全工作规程","d":"易","q":"劳动合同的期限分为（ ）。","a":"D","opts":[{"k":"A","v":"固定期限"},{"k":"B","v":"无固定期限"},{"k":"C","v":"以完成一定的工作为期限"},{"k":"D","v":"以上都对"}]},{"id":"single-43","t":"single","seq":"43","kp":"供电安全工作规程","d":"易","q":"劳动法规定的劳动标准为（ ）劳动标准，具有单方面的（ ）。","a":"D","opts":[{"k":"A","v":"最高，非强制性"},{"k":"B","v":"最低，非强制性"},{"k":"C","v":"最高，强制性"},{"k":"D","v":"最低，强制性"}]},{"id":"single-44","t":"single","seq":"44","kp":"供电安全工作规程","d":"易","q":"职业病危害因素包括职业活动中存在的各种有害的（   ）因素以及在作业过程中产生的其他职业有害因素。","a":"A","opts":[{"k":"A","v":"化学、物理、生物"},{"k":"B","v":"化学、物理、生理"},{"k":"C","v":"生理、物理、生物"},{"k":"D","v":"化学、物理、生化"}]},{"id":"single-45","t":"single","seq":"45","kp":"供电安全工作规程","d":"易","q":"生产过程中产生的职业危害因素包括化学因素、物理因素和生物因素，下列各类职业危害因素中，属于物理因素的是 （ ）。","a":"C","opts":[{"k":"A","v":"触电、窒息"},{"k":"B","v":"高空坠落、物体打击"},{"k":"C","v":"噪声、辐射"},{"k":"D","v":"窒息、高温"}]},{"id":"single-46","t":"single","seq":"46","kp":"供电安全工作规程","d":"易","q":"国务院和（ ）级以上地方人民政府劳动保障行政部门应当加强对工伤保险的监督管理，确保劳动者依法享受工伤保险待遇。","a":"C","opts":[{"k":"A","v":"省"},{"k":"B","v":"设区的市"},{"k":"C","v":"县"},{"k":"D","v":"乡镇"}]},{"id":"single-47","t":"single","seq":"47","kp":"电工基础","d":"易","q":"巡视记录中浮充电压、控母电压、正负母排对地电压、交流一二路进线（）进行记录。","a":"C","opts":[{"k":"A","v":"电流"},{"k":"B","v":"电阻"},{"k":"C","v":"电压"},{"k":"D","v":"电感"}]},{"id":"single-48","t":"single","seq":"48","kp":"电工基础","d":"易","q":"值班人员每天至少巡视（）次并填写相应的巡视记录。","a":"D","opts":[{"k":"A","v":"5"},{"k":"B","v":"3"},{"k":"C","v":"2"},{"k":"D","v":"1"}]},{"id":"single-49","t":"single","seq":"49","kp":"电工基础","d":"易","q":"电力电缆巡视记录本主要内容涉及：所内、（）以及保护区内电力电缆运行情况。","a":"A","opts":[{"k":"A","v":"隧道"},{"k":"B","v":"二次设备室"},{"k":"C","v":"道路"},{"k":"D","v":"以上都不对"}]},{"id":"single-50","t":"single","seq":"50","kp":"电工基础","d":"易","q":"选择电压表时，其内阻（）被测负载的电阻为好。","a":"B","opts":[{"k":"A","v":"远小于"},{"k":"B","v":"远大于"},{"k":"C","v":"等于"},{"k":"D","v":"略大于"}]},{"id":"single-51","t":"single","seq":"51","kp":"电工基础","d":"易","q":"使用万用表测量电压、电流时，如果对被测数值的范围不了解，应先将转换开关置于（）。","a":"D","opts":[{"k":"A","v":"最小量程"},{"k":"B","v":"中间量程"},{"k":"C","v":"三分之一量程"},{"k":"D","v":"最大量程"}]},{"id":"single-52","t":"single","seq":"52","kp":"电工基础","d":"易","q":"万用表的表头上通常有（）条刻度线。","a":"C","opts":[{"k":"A","v":"二"},{"k":"B","v":"三"},{"k":"C","v":"四"},{"k":"D","v":"五"}]},{"id":"single-53","t":"single","seq":"53","kp":"电工基础","d":"易","q":"钳形电流表测量电流时，可以在（）电路的情况下进行。","a":"C","opts":[{"k":"A","v":"断开"},{"k":"B","v":"短接"},{"k":"C","v":"不断开"},{"k":"D","v":"断路"}]},{"id":"single-54","t":"single","seq":"54","kp":"电工基础","d":"易","q":"线路或设备的绝缘电阻的测量是用（）测量。","a":"B","opts":[{"k":"A","v":"万用表的电阻挡"},{"k":"B","v":"兆欧表"},{"k":"C","v":"接地摇表"},{"k":"D","v":"绝缘电阻测试仪"}]},{"id":"single-55","t":"single","seq":"55","kp":"电工基础","d":"易","q":"用兆欧表逐相测量定子绕组与外壳的绝缘电阻，当转动摇柄时，指针指到零，说明绕组（）。","a":"A","opts":[{"k":"A","v":"碰壳"},{"k":"B","v":"短路"},{"k":"C","v":"接地"},{"k":"D","v":"断路"}]},{"id":"single-56","t":"single","seq":"56","kp":"电工基础","d":"易","q":"变压器一次绕组又称（ ）","a":"A","opts":[{"k":"A","v":"原绕组"},{"k":"B","v":"副绕组"},{"k":"C","v":"次级绕组"},{"k":"D","v":"二次绕组"}]},{"id":"single-57","t":"single","seq":"57","kp":"电工基础","d":"易","q":"变压器二次绕组又称（ ）","a":"C","opts":[{"k":"A","v":"原绕组"},{"k":"B","v":"初级绕组"},{"k":"C","v":"副绕组"},{"k":"D","v":"一次绕组"}]},{"id":"single-58","t":"single","seq":"58","kp":"电工基础","d":"易","q":"变压器油箱的作用不包括（ ）","a":"D","opts":[{"k":"A","v":"容纳安装器身"},{"k":"B","v":"充注变压器油"},{"k":"C","v":"散热冷却"},{"k":"D","v":"导电"}]},{"id":"single-59","t":"single","seq":"59","kp":"电工基础","d":"易","q":"防火防爆要求较高的场合，不宜采用（）","a":"C","opts":[{"k":"A","v":"真空断路器"},{"k":"B","v":"SF6断路器"},{"k":"C","v":"油断路器"},{"k":"D","v":"磁吹断路器"}]},{"id":"single-60","t":"single","seq":"60","kp":"电工基础","d":"易","q":"利用（）作为绝缘及灭弧手段的断路器称为真空断路器","a":"A","opts":[{"k":"A","v":"真空"},{"k":"B","v":"空气"},{"k":"C","v":"SF6"},{"k":"D","v":"油"}]},{"id":"single-61","t":"single","seq":"61","kp":"电工基础","d":"易","q":"手动操动机构(CS)是指靠（）直接合闸","a":"A","opts":[{"k":"A","v":"手动"},{"k":"B","v":"电动"},{"k":"C","v":"弹簧"},{"k":"D","v":"液压"}]},{"id":"single-62","t":"single","seq":"62","kp":"电工基础","d":"易","q":"（）用来表征断路器的绝缘强度，是断路器长期工作的标准电压","a":"A","opts":[{"k":"A","v":"额定电压"},{"k":"B","v":"额定电流"},{"k":"C","v":"额定开断电流"},{"k":"D","v":"母线电压"}]},{"id":"single-63","t":"single","seq":"63","kp":"电工基础","d":"易","q":"在所内PSCADA主界面，断路器、隔离开关的位置状态，（）代表在合闸位置，（）代表在分闸位置","a":"A","opts":[{"k":"A","v":"红色、绿色"},{"k":"B","v":"绿色、红色"},{"k":"C","v":"黄色、绿色"},{"k":"D","v":"红色、黄色"}]},{"id":"single-64","t":"single","seq":"64","kp":"电工基础","d":"易","q":"点击PSCADA主界面（），可以查看本开关的所有信号","a":"B","opts":[{"k":"A","v":"主接线图"},{"k":"B","v":"信号总表"},{"k":"C","v":"工况图"},{"k":"D","v":"模拟量图"}]},{"id":"single-65","t":"single","seq":"65","kp":"电工基础","d":"易","q":"整流器的允许继续运行的方式是（ ）？","a":"B","opts":[{"k":"A","v":"同一桥臂各有一只二极管损坏"},{"k":"B","v":"同一桥臂有一只二极管损坏"},{"k":"C","v":"不同桥臂各有两只二极管损坏"},{"k":"D","v":"不同桥臂各有三只二极管损坏"}]},{"id":"single-66","t":"single","seq":"66","kp":"电工基础","d":"易","q":"整流器的允许不能继续运行的方式是（ ）？","a":"D","opts":[{"k":"A","v":"温度超过报警设定值"},{"k":"B","v":"不同桥臂各有一只二极管损坏"},{"k":"C","v":"同一桥臂有一只二极管损坏"},{"k":"D","v":"同一桥臂有两只二极管损坏"}]},{"id":"single-67","t":"single","seq":"67","kp":"电工基础","d":"易","q":"监视、测量回路主要由各种（ ）、测量元件及其相关回路组成","a":"C","opts":[{"k":"A","v":"断路器"},{"k":"B","v":"熔断器"},{"k":"C","v":"显示仪表"},{"k":"D","v":"避雷器"}]},{"id":"single-68","t":"single","seq":"68","kp":"电工基础","d":"易","q":"监视、测量回路作用是（ ）一次设备的工作状态，以便运行员掌握一次设备运行情况","a":"A","opts":[{"k":"A","v":"监视、测量"},{"k":"B","v":"控制"},{"k":"C","v":"调整"},{"k":"D","v":"保持"}]},{"id":"single-69","t":"single","seq":"69","kp":"电工基础","d":"易","q":"要将电气设备由一种运行状态转变到另外一种运行状态，就需要进行一系列的（）。","a":"C","opts":[{"k":"A","v":"设备巡视"},{"k":"B","v":"设备检修"},{"k":"C","v":"倒闸操作"},{"k":"D","v":"故障处理"}]},{"id":"single-70","t":"single","seq":"70","kp":"电工基础","d":"易","q":"倒闸操作记录表统一用（）填写或微机打印。","a":"C","opts":[{"k":"A","v":"圆珠笔"},{"k":"B","v":"蓝色签字笔"},{"k":"C","v":"黑色墨水"},{"k":"D","v":"无要求"}]},{"id":"single-71","t":"single","seq":"71","kp":"电工基础","d":"易","q":"各电气设备或线路同时带电运行，但电气上不构成并联关系的运行方式叫做（）。","a":"B","opts":[{"k":"A","v":"并联运行"},{"k":"B","v":"分列运行"},{"k":"C","v":"一台使用一台备用"},{"k":"D","v":"同时运行"}]},{"id":"single-72","t":"single","seq":"72","kp":"电工基础","d":"易","q":"各电气设备或线路同时带电运行，且电气上符合并联关系的运行方式叫做（）。","a":"A","opts":[{"k":"A","v":"并联运行"},{"k":"B","v":"分列运行"},{"k":"C","v":"一台使用一台备用"},{"k":"D","v":"同时运行"}]},{"id":"single-73","t":"single","seq":"73","kp":"电工基础","d":"易","q":"对于有一、二级负荷的变电所，要求备用线路必须采用（）方式。","a":"A","opts":[{"k":"A","v":"带电备用"},{"k":"B","v":"不带电备用"},{"k":"C","v":"带不带电的备用均可"},{"k":"D","v":"以上都不对"}]},{"id":"single-74","t":"single","seq":"74","kp":"电工基础","d":"易","q":"以下供电系统运行方式中，属于按电气设备运行分类的是（）。","a":"D","opts":[{"k":"A","v":"较大运行方式"},{"k":"B","v":"较小运行方式"},{"k":"C","v":"故障运行方式"},{"k":"D","v":"分列运行方式"}]},{"id":"single-75","t":"single","seq":"75","kp":"电工基础","d":"易","q":"以下供电系统运行方式中，属于按短路电流计算分类的是（）。","a":"B","opts":[{"k":"A","v":"并联运行方式"},{"k":"B","v":"较小运行方式"},{"k":"C","v":"分列运行方式"},{"k":"D","v":"故障运行方式"}]},{"id":"single-76","t":"single","seq":"76","kp":"电工基础","d":"易","q":"从短路点向电源方向计算，运行阻抗较小的叫做（）。","a":"B","opts":[{"k":"A","v":"较小运行方式"},{"k":"B","v":"较大运行方式"},{"k":"C","v":"故障运行方式"},{"k":"D","v":"主要运行方式"}]},{"id":"single-77","t":"single","seq":"77","kp":"电工基础","d":"易","q":"从短路点向电源方向计算，运行阻抗较大的叫做（）。","a":"C","opts":[{"k":"A","v":"主要运行方式"},{"k":"B","v":"故障运行方式"},{"k":"C","v":"较小运行方式"},{"k":"D","v":"较大运行方式"}]},{"id":"single-78","t":"single","seq":"78","kp":"电工基础","d":"易","q":"工作票签发人应由安全等级为（）的人担任。","a":"D","opts":[{"k":"A","v":"一级"},{"k":"B","v":"二级"},{"k":"C","v":"三级"},{"k":"D","v":"四级"}]},{"id":"single-79","t":"single","seq":"79","kp":"供电安全工作规程","d":"易","q":"下列（）是安全等级二级人员允许担当的工作。","a":"C","opts":[{"k":"A","v":"不停电作业"},{"k":"B","v":"巡检人员"},{"k":"C","v":"停电作业"},{"k":"D","v":"监护人"}]},{"id":"single-80","t":"single","seq":"80","kp":"供电安全工作规程","d":"易","q":"倒闸操作停电时的操作顺序：先（）后（）。","a":"C","opts":[{"k":"A","v":"断开断路器，闭合隔离开关"},{"k":"B","v":"闭合断路器，断开隔离开关"},{"k":"C","v":"断开断路器，断开隔离开关"},{"k":"D","v":"断开隔离开关，断开断路器"}]},{"id":"single-81","t":"single","seq":"81","kp":"供电安全工作规程","d":"易","q":"倒闸操作送电时的操作顺序：先（）电源侧后（）负荷侧。","a":"A","opts":[{"k":"A","v":"闭合，闭合"},{"k":"B","v":"闭合，断开"},{"k":"C","v":"断开，闭合"},{"k":"D","v":"断开，断开"}]},{"id":"single-82","t":"single","seq":"82","kp":"供电安全工作规程","d":"易","q":"倒闸操作送电时的操作顺序：先（）后（）。","a":"D","opts":[{"k":"A","v":"断开电源侧，断开负荷侧"},{"k":"B","v":"断开负荷侧，断开电源侧"},{"k":"C","v":"断开负荷侧，闭合电源侧"},{"k":"D","v":"闭合电源侧，闭合负荷侧"}]},{"id":"single-83","t":"single","seq":"83","kp":"供电安全工作规程","d":"易","q":"电调对一个变电所一次能下达（）个倒闸作业命令。","a":"A","opts":[{"k":"A","v":"一"},{"k":"B","v":"二"},{"k":"C","v":"三"},{"k":"D","v":"四"}]},{"id":"single-84","t":"single","seq":"84","kp":"电工基础","d":"中","q":"电阻的大小与导体的（）无关。","a":"B","opts":[{"k":"A","v":"材料"},{"k":"B","v":"体积"},{"k":"C","v":"温度"},{"k":"D","v":"长度"}]},{"id":"single-85","t":"single","seq":"85","kp":"电工基础","d":"中","q":"对于一个固定电阻，其功率与（）成正比。","a":"D","opts":[{"k":"A","v":"电压"},{"k":"B","v":"电压的倒数"},{"k":"C","v":"电流"},{"k":"D","v":"电流的平方"}]},{"id":"single-86","t":"single","seq":"86","kp":"电工基础","d":"中","q":"电磁感应现象的发现者是（）。","a":"D","opts":[{"k":"A","v":"奥斯特"},{"k":"B","v":"特斯拉"},{"k":"C","v":"牛顿"},{"k":"D","v":"法拉第"}]},{"id":"single-87","t":"single","seq":"87","kp":"电工基础","d":"中","q":"导线切割磁力线所产生的感生电动势的大小与（）无关。","a":"C","opts":[{"k":"A","v":"磁感应强度"},{"k":"B","v":"导线有效长度"},{"k":"C","v":"流过导线的电流"},{"k":"D","v":"导线运动速度"}]},{"id":"single-88","t":"single","seq":"88","kp":"电工基础","d":"中","q":"在均匀磁场中，通过某一平面的磁通量为最大时，这个平面就和磁力线（）","a":"A","opts":[{"k":"A","v":"垂直"},{"k":"B","v":"平行"},{"k":"C","v":"斜交"},{"k":"D","v":"重合"}]},{"id":"single-89","t":"single","seq":"89","kp":"电工基础","d":"中","q":"电磁感应中，感生电流的方向由（）确定。","a":"C","opts":[{"k":"A","v":"右手定则"},{"k":"B","v":"左手定则"},{"k":"C","v":"楞次定律"},{"k":"D","v":"右手螺旋定则"}]},{"id":"single-90","t":"single","seq":"90","kp":"电工基础","d":"中","q":"正弦量的三要素不包括（）。","a":"C","opts":[{"k":"A","v":"最大值"},{"k":"B","v":"角频率"},{"k":"C","v":"频率"},{"k":"D","v":"初相角"}]},{"id":"single-91","t":"single","seq":"91","kp":"电工基础","d":"中","q":"某电器铭牌所标电压为220V，则其有效值为（）。","a":"C","opts":[{"k":"A","v":"380V"},{"k":"B","v":"311V"},{"k":"C","v":"220V"},{"k":"D","v":"155V"}]},{"id":"single-92","t":"single","seq":"92","kp":"电工基础","d":"中","q":"若交流电压的有效值为220V，则其峰值为（）。","a":"B","opts":[{"k":"A","v":"380V"},{"k":"B","v":"311V"},{"k":"C","v":"220V"},{"k":"D","v":"155V"}]},{"id":"single-93","t":"single","seq":"93","kp":"电工基础","d":"中","q":"（ ）是指中断供电将造成人身伤亡或将在政治、经济上造成重大损失的负荷。","a":"A","opts":[{"k":"A","v":"一级负荷"},{"k":"B","v":"二级负荷"},{"k":"C","v":"三级负荷"},{"k":"D","v":"四级负荷"}]},{"id":"single-94","t":"single","seq":"94","kp":"电工基础","d":"中","q":"利用（ ）原理将某一电压（电流）等级的电能转换为相同频率另一电压（电流）等级的电能","a":"B","opts":[{"k":"A","v":"转换"},{"k":"B","v":"电磁感应"},{"k":"C","v":"自感应"},{"k":"D","v":"谐振"}]},{"id":"single-95","t":"single","seq":"95","kp":"电工基础","d":"中","q":"变压器通常不按（ ）分类","a":"C","opts":[{"k":"A","v":"相数"},{"k":"B","v":"绕组数目"},{"k":"C","v":"电压等级"},{"k":"D","v":"冷却方式"}]},{"id":"single-96","t":"single","seq":"96","kp":"电工基础","d":"中","q":"树脂浇注式干式变压器F级绝缘，变压器温升可达( )","a":"B","opts":[{"k":"A","v":"80K"},{"k":"B","v":"100K"},{"k":"C","v":"120K"},{"k":"D","v":"150K"}]},{"id":"single-97","t":"single","seq":"97","kp":"电工基础","d":"中","q":"不属于高压断路器功能的是（）","a":"B","opts":[{"k":"A","v":"断开和接通负载电流"},{"k":"B","v":"隔离电源形成可见间隙"},{"k":"C","v":"电力系统中最重要的控制电气设备"},{"k":"D","v":"自动切断短路电流"}]},{"id":"single-98","t":"single","seq":"98","kp":"电工基础","d":"中","q":"真空断路器的灭弧介质是（  ）","a":"C","opts":[{"k":"A","v":"油"},{"k":"B","v":"SF6"},{"k":"C","v":"真空"},{"k":"D","v":"空气"}]},{"id":"single-99","t":"single","seq":"99","kp":"电工基础","d":"中","q":"SF6断路器的灭弧介质及绝缘介质是（  ）","a":"B","opts":[{"k":"A","v":"油"},{"k":"B","v":"SF6"},{"k":"C","v":"真空"},{"k":"D","v":"空气"}]},{"id":"single-100","t":"single","seq":"100","kp":"电工基础","d":"中","q":"隔离开关是变电站中应用最广的电力开关设备，它主要用于（ ）","a":"B","opts":[{"k":"A","v":"通断额定电流"},{"k":"B","v":"隔离电源形成可见间隙"},{"k":"C","v":"切断过载电流"},{"k":"D","v":"切断短路电流"}]},{"id":"single-101","t":"single","seq":"101","kp":"电工基础","d":"中","q":"（）与断路器配合使用，一般位于断路器的前后侧","a":"A","opts":[{"k":"A","v":"高压隔离开关"},{"k":"B","v":"负荷开关"},{"k":"C","v":"熔断器"},{"k":"D","v":"电容器"}]},{"id":"single-102","t":"single","seq":"102","kp":"电工基础","d":"中","q":"下列关于隔离开关的描述，错误的为（）","a":"B","opts":[{"k":"A","v":"无灭弧能力"},{"k":"B","v":"通断额定电流"},{"k":"C","v":"在电路中起隔离作用"},{"k":"D","v":"结构比较简单"}]},{"id":"single-103","t":"single","seq":"103","kp":"电工基础","d":"中","q":"断路器和隔离开关配合工作的原则为（ ）。","a":"B","opts":[{"k":"A","v":"接通线路先接隔离开关，后接断路器；断开线路先断隔离开关，后断断路器"},{"k":"B","v":"接通线路先接隔离开关，后接断路器；断开线路先断断路器，后断隔离开关"},{"k":"C","v":"接通线路先接断路器，后接隔离开关；断开线路先断隔离开关，后断断路器"},{"k":"D","v":"接通线路先接断路器，后接隔离开关；断开线路先断断路器，后断隔离开关"}]},{"id":"single-104","t":"single","seq":"104","kp":"电工基础","d":"中","q":"石家庄地铁110kV断路器为（）","a":"A","opts":[{"k":"A","v":"SF6断路器"},{"k":"B","v":"真空断路器"},{"k":"C","v":"油断路器"},{"k":"D","v":"压缩空气断路器"}]},{"id":"single-105","t":"single","seq":"105","kp":"电工基础","d":"中","q":"在牵引变电所内通过整流变压器将AC35kV降到AC1180V，经整流器转换成（ ）向接触网供电。","a":"B","opts":[{"k":"A","v":"DC1800V"},{"k":"B","v":"DC1500V"},{"k":"C","v":"DC1000V"},{"k":"D","v":"AC1500V"}]},{"id":"single-106","t":"single","seq":"106","kp":"电工基础","d":"中","q":"牵引变电所内，由（ ）和整流器组成整流机组。","a":"C","opts":[{"k":"A","v":"动力变"},{"k":"B","v":"配电变"},{"k":"C","v":"整流变压器"},{"k":"D","v":"自耦变"}]},{"id":"single-107","t":"single","seq":"107","kp":"电工基础","d":"中","q":"整流器额定交流输入电压（ ）。","a":"D","opts":[{"k":"A","v":"35kV"},{"k":"B","v":"10kV"},{"k":"C","v":"110kV"},{"k":"D","v":"AC1180V"}]},{"id":"single-108","t":"single","seq":"108","kp":"电工基础","d":"中","q":"哪一项不属于CM35屏蔽式插接避雷器的优点（ ）","a":"D","opts":[{"k":"A","v":"防触电"},{"k":"B","v":"使用方便"},{"k":"C","v":"性能可靠"},{"k":"D","v":"不可触摸"}]},{"id":"single-109","t":"single","seq":"109","kp":"电工基础","d":"中","q":"GIS用罐式无间隙金属氧化物避雷器，采用（ ），置于由隔离绝缘子隔离的密封气室里。","a":"C","opts":[{"k":"A","v":"独立安装方式"},{"k":"B","v":"两相共箱"},{"k":"C","v":"三相共箱设计"},{"k":"D","v":"四相共箱"}]},{"id":"single-110","t":"single","seq":"110","kp":"电工基础","d":"中","q":"互感器从本质意义上说，其实是一种（ ）","a":"C","opts":[{"k":"A","v":"电容器"},{"k":"B","v":"电阻器"},{"k":"C","v":"变压器"},{"k":"D","v":"显示器"}]},{"id":"single-111","t":"single","seq":"111","kp":"电工基础","d":"中","q":"互感器的主要作用，是将（ ）电压变成（ ）电压，将（ ）电流变为（ ）电流。","a":"D","opts":[{"k":"A","v":"低、高、大、小"},{"k":"B","v":"高、低、小、大"},{"k":"C","v":"低、高、小、大"},{"k":"D","v":"高、低、大、小"}]},{"id":"single-112","t":"single","seq":"112","kp":"电工基础","d":"中","q":"电压互感器一次绕组匝数与二次绕组匝数的关系为（ ）","a":"B","opts":[{"k":"A","v":"一次少，二次多"},{"k":"B","v":"一次多，二次少"},{"k":"C","v":"两边一样多"},{"k":"D","v":"数量关系不确定"}]},{"id":"single-113","t":"single","seq":"113","kp":"电工基础","d":"中","q":"电压互感器按相数分类，可分为（ ）","a":"C","opts":[{"k":"A","v":"单相式、双相式"},{"k":"B","v":"双相式、三相式"},{"k":"C","v":"单相式、三相式"},{"k":"D","v":"三相式、四相式"}]},{"id":"single-114","t":"single","seq":"114","kp":"电工基础","d":"中","q":"电压互感器按绕组数分类，可分为（ ）","a":"B","opts":[{"k":"A","v":"单绕组、双绕组"},{"k":"B","v":"双绕组、三绕组"},{"k":"C","v":"单绕组、三绕组"},{"k":"D","v":"三绕组、四绕组"}]},{"id":"single-115","t":"single","seq":"115","kp":"电工基础","d":"中","q":"电流互感器一次绕组需要与被测线路（ ）","a":"B","opts":[{"k":"A","v":"并联"},{"k":"B","v":"串联"},{"k":"C","v":"经电容串联"},{"k":"D","v":"经电容并联"}]},{"id":"single-116","t":"single","seq":"116","kp":"电工基础","d":"中","q":"电流互感器，匝数较多的绕组是（ ）","a":"C","opts":[{"k":"A","v":"原边绕组"},{"k":"B","v":"一次绕组"},{"k":"C","v":"二次绕组"},{"k":"D","v":"辅助绕组"}]},{"id":"single-117","t":"single","seq":"117","kp":"电工基础","d":"中","q":"电流互感器，匝数较少的绕组是（ ）","a":"B","opts":[{"k":"A","v":"副边绕组"},{"k":"B","v":"一次绕组"},{"k":"C","v":"二次绕组"},{"k":"D","v":"辅助绕组"}]},{"id":"single-118","t":"single","seq":"118","kp":"电工基础","d":"中","q":"变比为400/5的电流互感器，可以把实际为400A的电流转变为（ ）的电流","a":"D","opts":[{"k":"A","v":"8A"},{"k":"B","v":"80A"},{"k":"C","v":"0.8A"},{"k":"D","v":"5A"}]},{"id":"single-119","t":"single","seq":"119","kp":"电工基础","d":"中","q":"电流互感器按照用途分类，可以分成（ ）","a":"A","opts":[{"k":"A","v":"保护用、测量用"},{"k":"B","v":"变压用、变流用"},{"k":"C","v":"一次用、二次用"},{"k":"D","v":"显示用、验电用"}]},{"id":"single-120","t":"single","seq":"120","kp":"电工基础","d":"中","q":"使用普通绝缘材料经浸漆处理作为绝缘的电流互感器属于（ ）","a":"B","opts":[{"k":"A","v":"浇注式"},{"k":"B","v":"干式"},{"k":"C","v":"油浸式"},{"k":"D","v":"气体式"}]},{"id":"single-121","t":"single","seq":"121","kp":"电工基础","d":"中","q":"以下选项中，不属于电流互感器作用的是（ ）","a":"A","opts":[{"k":"A","v":"电压变换"},{"k":"B","v":"电流变换"},{"k":"C","v":"电气隔离"},{"k":"D","v":"为测量、保护和控制提供电流信息"}]},{"id":"single-122","t":"single","seq":"122","kp":"电工基础","d":"中","q":"绝缘子应具有足够的（）强度和机械强度，并能耐热和防化学腐蚀。","a":"C","opts":[{"k":"A","v":"耐热"},{"k":"B","v":"电气"},{"k":"C","v":"绝缘"},{"k":"D","v":"金属"}]},{"id":"single-123","t":"single","seq":"123","kp":"电工基础","d":"中","q":"套管两端具有特殊结构的帽，每一个帽上都有一个矩形口, 以便穿过母线，矩形口的（）决定于穿过套管的每相母线的尺寸和数目。","a":"C","opts":[{"k":"A","v":"长度"},{"k":"B","v":"宽度"},{"k":"C","v":"大小"},{"k":"D","v":"形状"}]},{"id":"single-124","t":"single","seq":"124","kp":"电工基础","d":"中","q":"绝缘子日常巡视瓷裙表面无（）现象","a":"A","opts":[{"k":"A","v":"放电"},{"k":"B","v":"脏污"},{"k":"C","v":"短路"},{"k":"D","v":"水垢"}]},{"id":"single-125","t":"single","seq":"125","kp":"电工基础","d":"中","q":"GIS柜（）全部密封于惰性SF6气体中，提高了变电站可靠性。","a":"B","opts":[{"k":"A","v":"绝缘部分"},{"k":"B","v":"带电部分"},{"k":"C","v":"导体部分"},{"k":"D","v":"以上都有"}]},{"id":"single-126","t":"single","seq":"126","kp":"电工基础","d":"中","q":"从结构上说 SVG分为电压桥式电路和（）桥式电路两种类型。","a":"C","opts":[{"k":"A","v":"电阻"},{"k":"B","v":"并联"},{"k":"C","v":"电流"},{"k":"D","v":"串联"}]},{"id":"single-127","t":"single","seq":"127","kp":"电工基础","d":"中","q":"下列不属于地铁常用电缆的是（）","a":"D","opts":[{"k":"A","v":"110kV交流电缆"},{"k":"B","v":"35kV交流电缆"},{"k":"C","v":"1500V直流电缆"},{"k":"D","v":"1500V交流电缆"}]},{"id":"single-128","t":"single","seq":"128","kp":"电工基础","d":"中","q":"下列描述电缆结构的是（）","a":"A","opts":[{"k":"A","v":"单芯电缆"},{"k":"B","v":"交流电缆"},{"k":"C","v":"高压电缆"},{"k":"D","v":"交联聚乙烯电缆"}]},{"id":"single-129","t":"single","seq":"129","kp":"电工基础","d":"中","q":"交直流系统直流监控模块巡视不包括的是（ ）。","a":"D","opts":[{"k":"A","v":"正负极对地绝缘"},{"k":"B","v":"直流馈线对地绝缘"},{"k":"C","v":"接线端子松脱情况"},{"k":"D","v":"整流模块指示灯"}]},{"id":"single-130","t":"single","seq":"130","kp":"电工基础","d":"中","q":"蓄电池巡视不包括的是（ ）。","a":"B","opts":[{"k":"A","v":"蓄电池内阻"},{"k":"B","v":"直流馈线开关"},{"k":"C","v":"蓄电池电压"},{"k":"D","v":"蓄电池安全阀"}]},{"id":"single-131","t":"single","seq":"131","kp":"电工基础","d":"中","q":"以下选项中不属于电力监控系统的“四遥”功能的是（ ）","a":"C","opts":[{"k":"A","v":"遥信"},{"k":"B","v":"遥控"},{"k":"C","v":"遥视"},{"k":"D","v":"遥测"}]},{"id":"single-132","t":"single","seq":"132","kp":"电工基础","d":"中","q":"各类供电设备将数据上送至电力监控系统的（ ），完成各类数据源数据的采集。","a":"A","opts":[{"k":"A","v":"监控单元"},{"k":"B","v":"综合测控装置"},{"k":"C","v":"通信光缆及终端盒"},{"k":"D","v":"监控后台界面"}]},{"id":"single-133","t":"single","seq":"133","kp":"电工基础","d":"中","q":"以下不属于电能质量管理系统对电能质量参数的功能的是（ ）。","a":"C","opts":[{"k":"A","v":"测量"},{"k":"B","v":"分析"},{"k":"C","v":"计算"},{"k":"D","v":"统计"}]},{"id":"single-134","t":"single","seq":"134","kp":"电工基础","d":"中","q":"电能质量管理系统通过采集（ ）的数据实现对不同电压等级的负荷开关柜电量的采集。","a":"B","opts":[{"k":"A","v":"以太网交换机"},{"k":"B","v":"智能监测仪"},{"k":"C","v":"通信控制器"},{"k":"D","v":"Web服务器"}]},{"id":"single-135","t":"single","seq":"135","kp":"电工基础","d":"中","q":"电能质量管理系统的（ ）互为热备用。","a":"B","opts":[{"k":"A","v":"报表服务器"},{"k":"B","v":"系统服务器"},{"k":"C","v":"智能检测仪表"},{"k":"D","v":"Web服务器"}]},{"id":"single-136","t":"single","seq":"136","kp":"电工基础","d":"中","q":"电能质量管理系统采集的数据不包括（ ）。","a":"D","opts":[{"k":"A","v":"电能量"},{"k":"B","v":"瞬时量"},{"k":"C","v":"电网事件"},{"k":"D","v":"保护报文"}]},{"id":"single-137","t":"single","seq":"137","kp":"电工基础","d":"中","q":"电能质量管理系统不具备哪项功能（ ）。","a":"C","opts":[{"k":"A","v":"数据采集"},{"k":"B","v":"统计计算"},{"k":"C","v":"操作控制"},{"k":"D","v":"报表管理"}]},{"id":"single-138","t":"single","seq":"138","kp":"电工基础","d":"中","q":"数据库的基本特点是( )。","a":"A","opts":[{"k":"A","v":"数据非结构化、数据独立性、数据冗余小，易扩充、统一管理和控制"},{"k":"B","v":"数据可以共享、数据独立性、数据冗余小，易扩充、统一管理和控制"},{"k":"C","v":"数据可以共享、数据互换性、数据冗余小，易扩充、统一管理和控制"},{"k":"D","v":"数据可以共享、数据独立性、数据冗余大，易移植、统一管理和控制"}]},{"id":"single-139","t":"single","seq":"139","kp":"电工基础","d":"中","q":"杂散电流对隧道、道床的结构钢和附近的金属管线（ ）","a":"B","opts":[{"k":"A","v":"有益"},{"k":"B","v":"有害"},{"k":"C","v":"有时有利"},{"k":"D","v":"有时有害"}]},{"id":"single-140","t":"single","seq":"140","kp":"电工基础","d":"中","q":"综控屏、交直流屏、电能质量屏（）检查设备运行正常，各项数据显示正常，无各类报警信号。","a":"B","opts":[{"k":"A","v":"设备故障记录"},{"k":"B","v":"巡视记录"},{"k":"C","v":"作业命令记录"},{"k":"D","v":"倒闸操作记录"}]},{"id":"single-141","t":"single","seq":"141","kp":"电工基础","d":"中","q":"巡视时SVG、轨电位装置、排流柜、端子柜等运行正常，无报警及异常信号；对轨电位电压及（）进行记录。","a":"C","opts":[{"k":"A","v":"电压"},{"k":"B","v":"电流"},{"k":"C","v":"动作次数"},{"k":"D","v":"电阻"}]},{"id":"single-142","t":"single","seq":"142","kp":"电工基础","d":"中","q":"电力电缆巡视值班人员每月至少巡视（）次并填写相应的巡视记录。","a":"D","opts":[{"k":"A","v":"5"},{"k":"B","v":"3"},{"k":"C","v":"2"},{"k":"D","v":"1"}]},{"id":"single-143","t":"single","seq":"143","kp":"电工基础","d":"中","q":"下列（）不是按测量对象的不同而分类的电工仪表。","a":"C","opts":[{"k":"A","v":"电压表"},{"k":"B","v":"电流表"},{"k":"C","v":"直流表"},{"k":"D","v":"电度表"}]},{"id":"single-144","t":"single","seq":"144","kp":"电工基础","d":"中","q":"下列（）不是按使用性质和使用装置方法不同而分类的电工仪表。","a":"A","opts":[{"k":"A","v":"电动式"},{"k":"B","v":"固定式"},{"k":"C","v":"携带式"},{"k":"D","v":"智能式"}]},{"id":"single-145","t":"single","seq":"145","kp":"电工基础","d":"中","q":"携带式电压表属于（）仪表。","a":"B","opts":[{"k":"A","v":"电磁式"},{"k":"B","v":"磁电式"},{"k":"C","v":"感应式"},{"k":"D","v":"智能式"}]},{"id":"single-146","t":"single","seq":"146","kp":"电工基础","d":"中","q":"配电柜用电流表属于（）仪表。","a":"A","opts":[{"k":"A","v":"电磁式"},{"k":"B","v":"磁电式"},{"k":"C","v":"感应式"},{"k":"D","v":"智能式"}]},{"id":"single-147","t":"single","seq":"147","kp":"电工基础","d":"中","q":"下列电工仪表中，（）仪表没有机械调零机构。","a":"B","opts":[{"k":"A","v":"电磁式"},{"k":"B","v":"感应式"},{"k":"C","v":"磁电式"},{"k":"D","v":"电动式"}]},{"id":"single-148","t":"single","seq":"148","kp":"电工基础","d":"难","q":"目前电路中最常用的导线是铜线和（ ）。","a":"C","opts":[{"k":"A","v":"铁线"},{"k":"B","v":"双绞线"},{"k":"C","v":"铝线"},{"k":"D","v":"镀银铜线"}]},{"id":"single-149","t":"single","seq":"149","kp":"电工基础","d":"难","q":"将一根导线均匀拉长为原长度的3倍，则阻值为原来的（ ）倍。","a":"C","opts":[{"k":"A","v":"3"},{"k":"B","v":"1/3"},{"k":"C","v":"9"},{"k":"D","v":"1/9"}]},{"id":"single-150","t":"single","seq":"150","kp":"电工基础","d":"难","q":"将一根导线均匀拉长为原长度的2倍，则阻值为原来的（ ）倍。","a":"B","opts":[{"k":"A","v":"8"},{"k":"B","v":"4"},{"k":"C","v":"2"},{"k":"D","v":"1"}]},{"id":"single-151","t":"single","seq":"151","kp":"电工基础","d":"难","q":"石墨的电阻随温度的升高而（）。","a":"C","opts":[{"k":"A","v":"增大"},{"k":"B","v":"不变"},{"k":"C","v":"减小"},{"k":"D","v":"基本不变"}]},{"id":"single-152","t":"single","seq":"152","kp":"电工基础","d":"难","q":"当电压为5V时，导体的电阻值为5Ω，那么当电阻两端电压为2V时，导体的电阻值为（）Ω。","a":"B","opts":[{"k":"A","v":"10"},{"k":"B","v":"5"},{"k":"C","v":"2"},{"k":"D","v":"1"}]},{"id":"single-153","t":"single","seq":"153","kp":"电工基础","d":"难","q":"导线切割磁力线所产生的感生电动势的大小与磁感应强度、导线运动速度和（）有关。","a":"B","opts":[{"k":"A","v":"流过导线的电流"},{"k":"B","v":"导线有效长度"},{"k":"C","v":"导线的阻值"},{"k":"D","v":"导线的磁导率"}]},{"id":"single-154","t":"single","seq":"154","kp":"电工基础","d":"难","q":"下面属于磁性材料的是（）。","a":"D","opts":[{"k":"A","v":"空气"},{"k":"B","v":"橡胶"},{"k":"C","v":"铜"},{"k":"D","v":"铁"}]},{"id":"single-155","t":"single","seq":"155","kp":"电工基础","d":"难","q":"根据法拉第电磁感应定律，感生电动势与（）无关。","a":"C","opts":[{"k":"A","v":"磁通量变化率"},{"k":"B","v":"磁通量变化量"},{"k":"C","v":"磁感应强度"},{"k":"D","v":"线圈匝数"}]},{"id":"single-156","t":"single","seq":"156","kp":"电工基础","d":"难","q":"若正弦电流的最大值为100A，相位为90°，则其瞬时值为（）A。","a":"C","opts":[{"k":"A","v":"50"},{"k":"B","v":"75"},{"k":"C","v":"100"},{"k":"D","v":"200"}]},{"id":"single-157","t":"single","seq":"157","kp":"电工基础","d":"难","q":"若正弦电压的最大值为220V，相位为30°，则其瞬时值为（）V。","a":"A","opts":[{"k":"A","v":"110"},{"k":"B","v":"220"},{"k":"C","v":"311"},{"k":"D","v":"380"}]},{"id":"single-158","t":"single","seq":"158","kp":"电工基础","d":"难","q":"下面哪个是绝缘栅双极晶体管的简称（）","a":"C","opts":[{"k":"A","v":"GTO"},{"k":"B","v":"GTR"},{"k":"C","v":"IGBT"},{"k":"D","v":"MOSFET"}]},{"id":"single-159","t":"single","seq":"159","kp":"电工基础","d":"难","q":"电力电子器件功率损耗的主要原因（）","a":"A","opts":[{"k":"A","v":"通态损耗"},{"k":"B","v":"断态损耗"},{"k":"C","v":"开通损耗"},{"k":"D","v":"关断损耗"}]},{"id":"single-160","t":"single","seq":"160","kp":"电工基础","d":"难","q":"如果半导体二极管正反向阻值都无穷大，说明二极管（）","a":"C","opts":[{"k":"A","v":"正常"},{"k":"B","v":"内部短路"},{"k":"C","v":"内部断路"},{"k":"D","v":"性能差"}]},{"id":"single-161","t":"single","seq":"161","kp":"电工基础","d":"难","q":"根据控制信号可以控制的程度分为（）。","a":"D","opts":[{"k":"A","v":"半控型器件"},{"k":"B","v":"全控型器件"},{"k":"C","v":"不可控器件"},{"k":"D","v":"以上都对"}]},{"id":"single-162","t":"single","seq":"162","kp":"电工基础","d":"难","q":"通过从控制端注入或者抽出电流来实现导通或者关断的控制器件为（）","a":"A","opts":[{"k":"A","v":"电流驱动型"},{"k":"B","v":"电压驱动型"},{"k":"C","v":"半控型器件"},{"k":"D","v":"全控型器件"}]},{"id":"single-163","t":"single","seq":"163","kp":"电工基础","d":"难","q":"（ ）是指用电设备在把电能转化为其他能量形式的过程中真实消耗掉的功率。","a":"A","opts":[{"k":"A","v":"有功功率"},{"k":"B","v":"无功功率"},{"k":"C","v":"视在功率"},{"k":"D","v":"总功率"}]},{"id":"multi-1","t":"multi","seq":"1","kp":"电工基础","d":"易","q":"下列电压等级哪些属于我国电力系统电压等级","a":"ABC","opts":[{"k":"A","v":"35kV"},{"k":"B","v":"10kV"},{"k":"C","v":"110kV"},{"k":"D","v":"60kV"}]},{"id":"multi-2","t":"multi","seq":"2","kp":"电工基础","d":"中","q":"（）保护同时动作而跳闸时，不论其情况如何，未经变压器内部检验，不得将其投入运行。","a":"AB","opts":[{"k":"A","v":"轻瓦斯"},{"k":"B","v":"重瓦斯"},{"k":"C","v":"差动"},{"k":"D","v":"过流"}]},{"id":"multi-3","t":"multi","seq":"3","kp":"电工基础","d":"易","q":"变电站的直流系统接地危害是（）","a":"ABCD","opts":[{"k":"A","v":"可造成断路器误跳闸"},{"k":"B","v":"可造成断路器拒绝跳闸"},{"k":"C","v":"可造成熔断器熔断"},{"k":"D","v":"可造成继电保护误动作"}]},{"id":"multi-4","t":"multi","seq":"4","kp":"电工基础","d":"难","q":"交流电路中,功率因数等于（）","a":"BC","opts":[{"k":"A","v":"电压与电流的相位角差的正弦"},{"k":"B","v":"电压与电流的相位角差的余弦"},{"k":"C","v":"有功功率与视在功率的比值"},{"k":"D","v":"无功功率与视在功率的比值"}]},{"id":"multi-5","t":"multi","seq":"5","kp":"电工基础","d":"中","q":"断路器中的油起（）作用","a":"BC","opts":[{"k":"A","v":"冷却"},{"k":"B","v":"绝缘"},{"k":"C","v":"灭弧"},{"k":"D","v":"保护"}]},{"id":"multi-6","t":"multi","seq":"6","kp":"电工基础","d":"易","q":"电气设备的二次回路包括（）。","a":"ABCD","opts":[{"k":"A","v":"测量、监察回路"},{"k":"B","v":"控制、信号回路"},{"k":"C","v":"继电保护和自动装置回路"},{"k":"D","v":"操作电流回路"}]},{"id":"multi-7","t":"multi","seq":"7","kp":"电工基础","d":"易","q":"操作中发生带负荷拉、合隔离开关应该( )","a":"ABC","opts":[{"k":"A","v":"带负荷合隔离开关时,即使发现合错,也不准将隔离开关再拉开"},{"k":"B","v":"带负荷错拉隔离开关时,在刀片刚离开固定触头时,便发生电弧,这时应立即合上"},{"k":"C","v":"如隔离开关已全部拉开，则不许将误拉的隔离开关再合上"},{"k":"D","v":"如隔离开关已全部拉开，应将误拉的隔离开关再合上"}]},{"id":"multi-8","t":"multi","seq":"8","kp":"电工基础","d":"易","q":"遥控操作失败时，可能的原因有（）","a":"ABCD","opts":[{"k":"A","v":"控制回路断线"},{"k":"B","v":"分合闸闭锁"},{"k":"C","v":"测控装置通讯中断"},{"k":"D","v":"测控装置就地控制"}]},{"id":"multi-9","t":"multi","seq":"9","kp":"电工基础","d":"中","q":"主变过负荷运行时间的长短与下列哪些因素有关系（）","a":"ABC","opts":[{"k":"A","v":"过负荷前的运行负荷"},{"k":"B","v":"过负荷倍数"},{"k":"C","v":"油温"},{"k":"D","v":"运行电压"}]},{"id":"multi-10","t":"multi","seq":"10","kp":"电工基础","d":"易","q":"电力系统的防雷措施有（）","a":"ABD","opts":[{"k":"A","v":"避雷器"},{"k":"B","v":"避雷针"},{"k":"C","v":"接地极"},{"k":"D","v":"架空地线"}]},{"id":"multi-11","t":"multi","seq":"11","kp":"电工基础","d":"易","q":"电力系统的设备状态一般分为（）","a":"ABCD","opts":[{"k":"A","v":"运行"},{"k":"B","v":"热备用"},{"k":"C","v":"冷备用"},{"k":"D","v":"检修"}]},{"id":"multi-12","t":"multi","seq":"12","kp":"电工基础","d":"中","q":"变压器过负荷应注意什么（）","a":"BCD","opts":[{"k":"A","v":"合上中性点刀闸"},{"k":"B","v":"所有冷却系统投入"},{"k":"C","v":"监视变压器温度和负荷情况"},{"k":"D","v":"调整负荷"}]},{"id":"multi-13","t":"multi","seq":"13","kp":"电工基础","d":"易","q":"电流互感器的二次负荷包括（）","a":"ABCD","opts":[{"k":"A","v":"表计和继电器电流线圈的电阻"},{"k":"B","v":"接线电阻"},{"k":"C","v":"二次电缆的电阻"},{"k":"D","v":"连接点的接触电阻"}]},{"id":"multi-14","t":"multi","seq":"14","kp":"电工基础","d":"易","q":"微机保护的特点（）","a":"ABCD","opts":[{"k":"A","v":"维护调试方便"},{"k":"B","v":"可靠性高"},{"k":"C","v":"易获得附加功能"},{"k":"D","v":"灵活性大"}]},{"id":"multi-15","t":"multi","seq":"15","kp":"电工基础","d":"中","q":"变压器励磁涌流的特点有（）","a":"ABC","opts":[{"k":"A","v":"涌流在初始阶段很大，以后逐渐衰减"},{"k":"B","v":"包含大量的高次谐波，并以二次谐波成分最大"},{"k":"C","v":"涌流幅值最大可达6-8倍额定电流"},{"k":"D","v":"跟额定电流相差不大"}]},{"id":"multi-16","t":"multi","seq":"16","kp":"电工基础","d":"易","q":"变压器的停送电操作，不能使用下列哪些设备（）","a":"BC","opts":[{"k":"A","v":"油开关"},{"k":"B","v":"隔离开关"},{"k":"C","v":"熔断器"},{"k":"D","v":"SF6断路器"}]},{"id":"multi-17","t":"multi","seq":"17","kp":"电工基础","d":"中","q":"消除变压器过负荷的措施有（）","a":"BCD","opts":[{"k":"A","v":"调节变压器分接头"},{"k":"B","v":"投入备用变"},{"k":"C","v":"改变运行方式"},{"k":"D","v":"拉闸限电"}]},{"id":"multi-18","t":"multi","seq":"18","kp":"电工基础","d":"中","q":"变压器缺油对运行有何危害（）","a":"BCD","opts":[{"k":"A","v":"重瓦斯保护动作"},{"k":"B","v":"油温升高"},{"k":"C","v":"严重时导致绝缘击穿"},{"k":"D","v":"绕组受潮"}]},{"id":"multi-19","t":"multi","seq":"19","kp":"电工基础","d":"易","q":"变压器的并列运行条件是（）","a":"ABD","opts":[{"k":"A","v":"变压器额定电压相等"},{"k":"B","v":"短路电压相同"},{"k":"C","v":"容量相同"},{"k":"D","v":"接线组别相同"}]},{"id":"multi-20","t":"multi","seq":"20","kp":"电工基础","d":"易","q":"真空断路器的特点有（）","a":"ABCD","opts":[{"k":"A","v":"触头开距小，燃弧时间短"},{"k":"B","v":"触头在开断故障电流时烧伤轻微"},{"k":"C","v":"真空断路器所需的操作能量小，动作快"},{"k":"D","v":"具有体积小、重量轻、维护工作量小，能防火、防爆，操作噪声小的优点"}]},{"id":"multi-21","t":"multi","seq":"21","kp":"电工基础","d":"中","q":"下列属于事故的信息有（）","a":"ABC","opts":[{"k":"A","v":"保护跳闸出口"},{"k":"B","v":"保护重合闸出口"},{"k":"C","v":"开关机构三相不一致跳闸出口"},{"k":"D","v":"开关储能电机故障"}]},{"id":"multi-22","t":"multi","seq":"22","kp":"电工基础","d":"易","q":"变压器瓦斯保护动作的原因有（）","a":"ABCD","opts":[{"k":"A","v":"变压器内部严重故障"},{"k":"B","v":"二次回路问题误动作"},{"k":"C","v":"呼吸器堵塞，油温发生变化后，呼吸器突然冲开，引起瓦斯保护动作"},{"k":"D","v":"变压器附近有较强的震动"}]},{"id":"multi-23","t":"multi","seq":"23","kp":"电工基础","d":"中","q":"电流互感器运行注意事项主要有（）","a":"AB","opts":[{"k":"A","v":"电流互感器不得超额定容量长期运行"},{"k":"B","v":"电流互感器二次测电路应始终闭合"},{"k":"C","v":"电流互感器所有绕组均需接负载"},{"k":"D","v":"电流互感器应开路运行"}]},{"id":"multi-24","t":"multi","seq":"24","kp":"电工基础","d":"易","q":"负荷开关的特点有（）","a":"ABC","opts":[{"k":"A","v":"能在正常的导电回路条件下关合、开断电流"},{"k":"B","v":"能在短路情况下按规定时间承载电流"},{"k":"C","v":"能在规定的过载条件下关合、开断电流"},{"k":"D","v":"能在短路时切断故障电流"}]},{"id":"multi-25","t":"multi","seq":"25","kp":"电工基础","d":"易","q":"变压器投入的保护有（）","a":"ABCD","opts":[{"k":"A","v":"瓦斯保护"},{"k":"B","v":"差动保护"},{"k":"C","v":"零序电流保护"},{"k":"D","v":"过负荷保护"}]},{"id":"multi-26","t":"multi","seq":"26","kp":"电工基础","d":"易","q":"以下不允许使用隔离开关操作的有（）","a":"ABD","opts":[{"k":"A","v":"切、合空载变压器"},{"k":"B","v":"切、合并联电抗器"},{"k":"C","v":"隔离停电设备"},{"k":"D","v":"切、合带负荷线路"}]},{"id":"multi-27","t":"multi","seq":"27","kp":"电工基础","d":"易","q":"下列哪些属于遥测信息（）","a":"AC","opts":[{"k":"A","v":"有功功率、无功功率"},{"k":"B","v":"断路器位置信号"},{"k":"C","v":"母线电压"},{"k":"D","v":"继电保护动作信号"}]},{"id":"multi-28","t":"multi","seq":"28","kp":"电工基础","d":"中","q":"断路器的异常现象有（）","a":"AB","opts":[{"k":"A","v":"断路器拒分闸"},{"k":"B","v":"断路器拒合闸"},{"k":"C","v":"断路器跳闸"},{"k":"D","v":"以上均是"}]},{"id":"multi-29","t":"multi","seq":"29","kp":"电工基础","d":"易","q":"下列哪些原因可能造成遥控失败（）","a":"ABCD","opts":[{"k":"A","v":"开关柜就地/远方开关在就地位置"},{"k":"B","v":"保护装置出口继电器有问题"},{"k":"C","v":"遥控压板未投入"},{"k":"D","v":"开关控制回路断线"}]},{"id":"multi-30","t":"multi","seq":"30","kp":"电工基础","d":"易","q":"变压器油位发生变化可能和哪些问题有关（）","a":"ABCD","opts":[{"k":"A","v":"负荷变化"},{"k":"B","v":"环境温度变化"},{"k":"C","v":"冷却装置运行情况"},{"k":"D","v":"内部故障"}]},{"id":"multi-31","t":"multi","seq":"31","kp":"电工基础","d":"易","q":"二次设备常见的异常和事故有（）","a":"ABCD","opts":[{"k":"A","v":"直流系统异常、故障"},{"k":"B","v":"二次接线异常、故障"},{"k":"C","v":"电流互感器、电压互感器等异常、故障"},{"k":"D","v":"继电保护及安全自动装置异常、故障"}]},{"id":"multi-32","t":"multi","seq":"32","kp":"电工基础","d":"中","q":"下列哪些情况不允许调整变压器有载调压装置（）","a":"ABC","opts":[{"k":"A","v":"变压器过负荷运行"},{"k":"B","v":"轻瓦斯频繁动作"},{"k":"C","v":"有载调压装置异常"},{"k":"D","v":"变压器运行时"}]},{"id":"multi-33","t":"multi","seq":"33","kp":"电工基础","d":"中","q":"变压器绕组绝缘损坏是由哪些原因造成的（）","a":"ABC","opts":[{"k":"A","v":"线路短路故障"},{"k":"B","v":"长期过负荷运行"},{"k":"C","v":"雷击过电压"},{"k":"D","v":"潮湿天气"}]},{"id":"multi-34","t":"multi","seq":"34","kp":"电工基础","d":"中","q":"主变压器的调压方式有（）","a":"BC","opts":[{"k":"A","v":"强励"},{"k":"B","v":"有载调压"},{"k":"C","v":"无载调压"},{"k":"D","v":"运行调压"}]},{"id":"multi-35","t":"multi","seq":"35","kp":"电工基础","d":"难","q":"35.变压器差动保护不能取代瓦斯保护，其正确的原因是（）","a":"ABD","opts":[{"k":"A","v":"差动保护只反映电气故障分量"},{"k":"B","v":"差动保护受灵敏限制，不能反映轻微匝间故障，而瓦斯保护能反映"},{"k":"C","v":"差动保护不能反映绕组的断线故障，而瓦斯能反映"},{"k":"D","v":"瓦斯保护能保护变压器内部所有故障"}]},{"id":"multi-36","t":"multi","seq":"36","kp":"电工基础","d":"中","q":"下列哪些属于1号线海世界主变电所主变投入的保护（）","a":"ABCD","opts":[{"k":"A","v":"纵差差动保护"},{"k":"B","v":"纵差差动速断保护"},{"k":"C","v":"复压过流一段保护"},{"k":"D","v":"零序过流保护"}]},{"id":"multi-37","t":"multi","seq":"37","kp":"电工基础","d":"中","q":"下列哪些属于1号线海世界主变电所主变投入的非电量保护（）","a":"BCD","opts":[{"k":"A","v":"差动速断保护"},{"k":"B","v":"本体轻瓦斯"},{"k":"C","v":"本体压力释放"},{"k":"D","v":"本体重瓦斯"}]},{"id":"multi-38","t":"multi","seq":"38","kp":"电工基础","d":"易","q":"下列关于隔离开关的说法正确的是（）","a":"ABCD","opts":[{"k":"A","v":"没有专门的灭弧装置"},{"k":"B","v":"一般不能用来切断负荷电流和短路电流"},{"k":"C","v":"不因短路电流流过而自动分开"},{"k":"D","v":"以上说法均正确"}]},{"id":"multi-39","t":"multi","seq":"39","kp":"电工基础","d":"中","q":"下列属于1号线35kV开关柜通用性功能测试项目的是（）","a":"ABCD","opts":[{"k":"A","v":"接地刀闸合位闭锁隔离开关合闸"},{"k":"B","v":"隔离开关合位闭锁接地刀闸合闸"},{"k":"C","v":"断路器合位闭锁隔离开关及接地刀闸合闸"},{"k":"D","v":"储能电机未储能闭锁断路器合闸"}]},{"id":"multi-40","t":"multi","seq":"40","kp":"电工基础","d":"易","q":"1号线DC1500V开关柜与大地之间绝缘不良，可能的原因有（）","a":"ABCD","opts":[{"k":"A","v":"面板其它部件连接到地"},{"k":"B","v":"地面安装不正确(绝缘垫圈未在正确位置）"},{"k":"C","v":"柜体周围有液体"},{"k":"D","v":"直流柜与地面间有通过绝缘垫的导电部分"}]},{"id":"multi-41","t":"multi","seq":"41","kp":"电工基础","d":"中","q":"下列属于1号线DC1500V进线柜的保护有（）","a":"AB","opts":[{"k":"A","v":"大电流脱扣"},{"k":"B","v":"逆流保护"},{"k":"C","v":"Imax+"},{"k":"D","v":"Imax++"}]},{"id":"multi-42","t":"multi","seq":"42","kp":"电工基础","d":"中","q":"下列属于1号线DC1500V馈线柜的保护有（）","a":"ACD","opts":[{"k":"A","v":"网热过负荷"},{"k":"B","v":"逆流保护"},{"k":"C","v":"Imax+"},{"k":"D","v":"Imax++"}]},{"id":"multi-43","t":"multi","seq":"43","kp":"电工基础","d":"难","q":"下列属于1号线钢轨电位限制装置的保护有（）","a":"ABCD","opts":[{"k":"A","v":"过压一段U>"},{"k":"B","v":"过压二段U>>"},{"k":"C","v":"过压三段U>>>"},{"k":"D","v":"低电压U<"}]},{"id":"multi-44","t":"multi","seq":"44","kp":"电工基础","d":"易","q":"下列哪些编号属于1号线正线牵混所直流开关柜编号（）","a":"ABC","opts":[{"k":"A","v":"211"},{"k":"B","v":"213"},{"k":"C","v":"214"},{"k":"D","v":"215"}]},{"id":"multi-45","t":"multi","seq":"45","kp":"电工基础","d":"易","q":"对于轨电位装置，如发生故障信号，无论线路上是否有机车运行可能是以下故障（）","a":"ABCD","opts":[{"k":"A","v":"钢轨电位装置未正确连接"},{"k":"B","v":"回流回路与结构地之间出现内外短路"},{"k":"C","v":"钢轨电位装置故障"},{"k":"D","v":"电流、电压采集异常、装置误动作"}]},{"id":"multi-46","t":"multi","seq":"46","kp":"电工基础","d":"易","q":"牵引混合降压所中整流器连接的设备有（）","a":"ABD","opts":[{"k":"A","v":"整流变压器"},{"k":"B","v":"DC1500V进线柜"},{"k":"C","v":"DC1500V馈线柜"},{"k":"D","v":"DC1500V负极柜"}]},{"id":"multi-47","t":"multi","seq":"47","kp":"电工基础","d":"易","q":"下列属于牵引混合降压所整流器报警故障的有（）","a":"ABC","opts":[{"k":"A","v":"同一桥臂有一只二极管损坏"},{"k":"B","v":"不同桥臂各有一只二极管损坏"},{"k":"C","v":"电流传感器电源故障"},{"k":"D","v":"同一桥臂两只二极管损坏"}]},{"id":"multi-48","t":"multi","seq":"48","kp":"电工基础","d":"易","q":"下列属于0.4kV配电柜进行小修维护的项目有（）","a":"ABCD","opts":[{"k":"A","v":"柜内各元件的清洁"},{"k":"B","v":"二次回路检查"},{"k":"C","v":"检查母排和绝缘插件"},{"k":"D","v":"清洁设备"}]},{"id":"multi-49","t":"multi","seq":"49","kp":"电工基础","d":"易","q":"下列属于交直流屏小修维护的项目有（）","a":"ABCD","opts":[{"k":"A","v":"电源装置自投功能测试"},{"k":"B","v":"交流屏柜体清洁"},{"k":"C","v":"蓄电池清洁维护"},{"k":"D","v":"外观检查"}]},{"id":"multi-50","t":"multi","seq":"50","kp":"电工基础","d":"易","q":"下列属于PSCADA系统检修维护的项目有（）","a":"ABCD","opts":[{"k":"A","v":"综合外观检查"},{"k":"B","v":"检查端子排接线"},{"k":"C","v":"设备除尘"},{"k":"D","v":"接地检查"}]},{"id":"multi-51","t":"multi","seq":"51","kp":"电工基础","d":"易","q":"电路通常由(    )、(    )、(    )和导线组成","a":"ABC","opts":[{"k":"A","v":"电源"},{"k":"B","v":"开关"},{"k":"C","v":"负载"},{"k":"D","v":"熔断器"}]},{"id":"multi-52","t":"multi","seq":"52","kp":"电工基础","d":"易","q":"电工材料中常用线管有（）","a":"AC","opts":[{"k":"A","v":"钢管"},{"k":"B","v":"铜管"},{"k":"C","v":"硬塑料管"},{"k":"D","v":"水泥管"}]},{"id":"multi-53","t":"multi","seq":"53","kp":"电工基础","d":"难","q":"以下哪项属于钢丝钳的规格（）","a":"ABC","opts":[{"k":"A","v":"150mm"},{"k":"B","v":"175mm"},{"k":"C","v":"200mm"},{"k":"D","v":"225mm"}]},{"id":"multi-54","t":"multi","seq":"54","kp":"电工基础","d":"难","q":"以下哪项属于尖嘴钳的规格（）","a":"BCD","opts":[{"k":"A","v":"120mm"},{"k":"B","v":"130mm"},{"k":"C","v":"160mm"},{"k":"D","v":"180mm"}]},{"id":"multi-55","t":"multi","seq":"55","kp":"电工基础","d":"易","q":"按照手柄的材料和结构的不同，可将螺丝刀分为（）","a":"ABCD","opts":[{"k":"A","v":"木柄"},{"k":"B","v":"塑料柄"},{"k":"C","v":"夹柄"},{"k":"D","v":"金属柄"}]},{"id":"multi-56","t":"multi","seq":"56","kp":"电工基础","d":"易","q":"两个相同频率正弦量之间的相位关系通常有（）","a":"ABCD","opts":[{"k":"A","v":"同相"},{"k":"B","v":"反相"},{"k":"C","v":"超前"},{"k":"D","v":"滞后"}]},{"id":"multi-57","t":"multi","seq":"57","kp":"电工基础","d":"易","q":"三相交流电源对称的条件是（）","a":"ABC","opts":[{"k":"A","v":"大小相等"},{"k":"B","v":"频率相等"},{"k":"C","v":"相位互差120°"},{"k":"D","v":"初相位相同"}]},{"id":"multi-58","t":"multi","seq":"58","kp":"电工基础","d":"易","q":"正弦交流电路中的纯电路有（）","a":"ABC","opts":[{"k":"A","v":"电阻电路"},{"k":"B","v":"电感电路"},{"k":"C","v":"电容电路"},{"k":"D","v":"简单电路"}]},{"id":"multi-59","t":"multi","seq":"59","kp":"电工基础","d":"中","q":"影响铜、铝导电性能的因素主要有（）","a":"ABCD","opts":[{"k":"A","v":"杂质"},{"k":"B","v":"冷变形"},{"k":"C","v":"温度"},{"k":"D","v":"耐蚀性"}]},{"id":"multi-60","t":"multi","seq":"60","kp":"电工基础","d":"难","q":"一正弦交流电压u=220   Sin(314t+30º)V，试计算该正弦交流电压的最大值（ ）、有效值（  ）和t＝0s时的瞬时值（）","a":"DCB","opts":[{"k":"A","v":"110V"},{"k":"B","v":"110   V"},{"k":"C","v":"220V"},{"k":"D","v":"220   V"}]},{"id":"multi-61","t":"multi","seq":"61","kp":"电工基础","d":"易","q":"表示交流电大小的物理量有（）","a":"ACD","opts":[{"k":"A","v":"最大值"},{"k":"B","v":"最小值"},{"k":"C","v":"平均值"},{"k":"D","v":"有效值"}]},{"id":"multi-62","t":"multi","seq":"62","kp":"电工基础","d":"易","q":"表示交流电变化快慢的物理量有（）","a":"BCD","opts":[{"k":"A","v":"线速度"},{"k":"B","v":"频率"},{"k":"C","v":"周期"},{"k":"D","v":"角频率"}]},{"id":"multi-63","t":"multi","seq":"63","kp":"电工基础","d":"易","q":"故障分为（）类","a":"ABCD","opts":[{"k":"A","v":"A类"},{"k":"B","v":"B类"},{"k":"C","v":"C类"},{"k":"D","v":"D类"}]},{"id":"multi-64","t":"multi","seq":"64","kp":"电工基础","d":"中","q":"试验包括电气试验、继电保护装置校验工作，主要包括（）","a":"ABD","opts":[{"k":"A","v":"保护校验"},{"k":"B","v":"预防性试验"},{"k":"C","v":"日常巡视"},{"k":"D","v":"诊断性试验"}]},{"id":"multi-65","t":"multi","seq":"65","kp":"电工基础","d":"易","q":"城市轨道交通系统的外部电源方案，主要有（）、（）、（）等不同形式（）","a":"ABC","opts":[{"k":"A","v":"集中式"},{"k":"B","v":"分散式"},{"k":"C","v":"混合式"},{"k":"D","v":"分离式"}]},{"id":"multi-66","t":"multi","seq":"66","kp":"电工基础","d":"易","q":"下列哪些属于一次设备（）","a":"ABC","opts":[{"k":"A","v":"电力电缆"},{"k":"B","v":"高压断路器"},{"k":"C","v":"母线"},{"k":"D","v":"继电器"}]},{"id":"multi-67","t":"multi","seq":"67","kp":"电工基础","d":"易","q":"下列哪些属于二次设备（）","a":"ACD","opts":[{"k":"A","v":"信号装置"},{"k":"B","v":"高压断路器"},{"k":"C","v":"测量仪表"},{"k":"D","v":"电器"}]},{"id":"multi-68","t":"multi","seq":"68","kp":"电工基础","d":"易","q":"二次设备是确保供电系统和一次设备安全，完成对一次设备（）任务设备的总称。","a":"ABCD","opts":[{"k":"A","v":"监视"},{"k":"B","v":"测量"},{"k":"C","v":"保护"},{"k":"D","v":"控制"}]},{"id":"multi-69","t":"multi","seq":"69","kp":"电工基础","d":"易","q":"小修是对设备进行（），以保持设备正常技术状态的检修工作","a":"ABCD","opts":[{"k":"A","v":"清洁"},{"k":"B","v":"电气机械调整"},{"k":"C","v":"涂油"},{"k":"D","v":"更换或修整磨损到限的零部件"}]},{"id":"multi-70","t":"multi","seq":"70","kp":"电工基础","d":"易","q":"电气设备按对运营生产安全重要性及影响分位哪几类（）","a":"ABC","opts":[{"k":"A","v":"A类"},{"k":"B","v":"B类"},{"k":"C","v":"C类"},{"k":"D","v":"D类"}]},{"id":"multi-71","t":"multi","seq":"71","kp":"电工基础","d":"易","q":"A类电气设备属于重要设备，是指运行状态直接影响设备安全，消防安全或影响重要专业设备的电气设备，下列哪些属于A类设备（）","a":"ABC","opts":[{"k":"A","v":"DC1500V开关柜"},{"k":"B","v":"主变压器"},{"k":"C","v":"整流器"},{"k":"D","v":"电能质量设备"}]},{"id":"multi-72","t":"multi","seq":"72","kp":"电工基础","d":"易","q":"C类设备是指故障状态下系统功能的电气设备，下列哪些属于C类设备（）","a":"BCD","opts":[{"k":"A","v":"主变压器"},{"k":"B","v":"电能质量设备"},{"k":"C","v":"排流柜"},{"k":"D","v":"杂散电流监控系统"}]},{"id":"multi-73","t":"multi","seq":"73","kp":"电工基础","d":"易","q":"巡视主变压器需要记录那些温度（）","a":"ABC","opts":[{"k":"A","v":"绕组温度"},{"k":"B","v":"油温"},{"k":"C","v":"室温"},{"k":"D","v":"室外温度"}]},{"id":"multi-74","t":"multi","seq":"74","kp":"电工基础","d":"易","q":"在雷雨天气必须进行室外高压设备巡视时，必须进行的安全措施有（）","a":"ABC","opts":[{"k":"A","v":"穿绝缘靴"},{"k":"B","v":"戴安全帽"},{"k":"C","v":"不得靠近避雷针和避雷器"},{"k":"D","v":"无要求"}]},{"id":"multi-75","t":"multi","seq":"75","kp":"电工基础","d":"中","q":"电气倒闸操作必须遵循（）","a":"ABC","opts":[{"k":"A","v":"两人进行，一人操作一人监护"},{"k":"B","v":"监护安全等级不低于三级"},{"k":"C","v":"操作人员安全等级不低于二级"},{"k":"D","v":"操作人员一级即可"}]},{"id":"multi-76","t":"multi","seq":"76","kp":"电工基础","d":"中","q":"有权单独巡视的人员有（）","a":"ABC","opts":[{"k":"A","v":"运行检修人员安全等级不低于三级"},{"k":"B","v":"专业工程师安全等级不低于四级"},{"k":"C","v":"车间和部门管理人员安全等级不低于四级"},{"k":"D","v":"车控室值班员"}]},{"id":"multi-77","t":"multi","seq":"77","kp":"电工基础","d":"易","q":"GIS具有以下特点（）","a":"ABCD","opts":[{"k":"A","v":"可靠性高"},{"k":"B","v":"免维护设计"},{"k":"C","v":"模块化设计"},{"k":"D","v":"体积小"}]},{"id":"multi-78","t":"multi","seq":"78","kp":"电工基础","d":"易","q":"直流1500V开关柜分为（）、（）、（）、（）等类型。","a":"ABCD","opts":[{"k":"A","v":"进线柜"},{"k":"B","v":"馈线柜"},{"k":"C","v":"负极柜"},{"k":"D","v":"端子柜"}]},{"id":"multi-79","t":"multi","seq":"79","kp":"电工基础","d":"易","q":"手车式直流快速断路器，手车能方便的拉出和推入。开关柜具有（）、（）、（）三个明显的位置和标志（）","a":"ABC","opts":[{"k":"A","v":"运行"},{"k":"B","v":"试验"},{"k":"C","v":"移开"},{"k":"D","v":"中间"}]},{"id":"multi-80","t":"multi","seq":"80","kp":"供电安全工作规程","d":"中","q":"38.电气安全等级三级人员可以从事下列工作中的哪些项目（ ）","a":"ABC","opts":[{"k":"A","v":"变电所值班"},{"k":"B","v":"倒闸操作"},{"k":"C","v":"停电作业"},{"k":"D","v":"签发工作票"}]},{"id":"multi-81","t":"multi","seq":"81","kp":"供电安全工作规程","d":"中","q":"电气高压安全等级二级人员可以从事下列工作中的哪些项目（）","a":"BC","opts":[{"k":"A","v":"变电所值班"},{"k":"B","v":"倒闸操作"},{"k":"C","v":"停电作业"},{"k":"D","v":"监护操作"}]},{"id":"multi-82","t":"multi","seq":"82","kp":"供电安全工作规程","d":"易","q":"下列挂地线，下列说法正确的是（）","a":"ABC","opts":[{"k":"A","v":"装设地线必须先装接地端后接设备端"},{"k":"B","v":"装、拆接地线必须带绝缘手套、穿绝缘靴"},{"k":"C","v":"接地线严禁缠绕，必须解除良好"},{"k":"D","v":"顺序无要求"}]},{"id":"multi-83","t":"multi","seq":"83","kp":"电工基础","d":"易","q":"110kV主变压器在（  ）前，需将中性点接地刀闸合上","a":"AC","opts":[{"k":"A","v":"停电"},{"k":"B","v":"有载调压"},{"k":"C","v":"送电"},{"k":"D","v":"以上都不是"}]},{"id":"multi-84","t":"multi","seq":"84","kp":"电工基础","d":"易","q":"主变压器呼吸器的作用是吸收空气中的（ ），以保证变压器油良好的电气性能","a":"CD","opts":[{"k":"A","v":"氧气"},{"k":"B","v":"二氧化碳"},{"k":"C","v":"水分"},{"k":"D","v":"杂质"}]},{"id":"multi-85","t":"multi","seq":"85","kp":"电工基础","d":"易","q":"下列选项哪些属于主变压器非电量保护（）","a":"ABC","opts":[{"k":"A","v":"高温报警"},{"k":"B","v":"超温跳闸"},{"k":"C","v":"压力释放"},{"k":"D","v":"过电流"}]},{"id":"multi-86","t":"multi","seq":"86","kp":"电工基础","d":"易","q":"交直流屏蓄电池状态有（）","a":"ABC","opts":[{"k":"A","v":"浮充"},{"k":"B","v":"均充"},{"k":"C","v":"放电"},{"k":"D","v":"快充"}]},{"id":"multi-87","t":"multi","seq":"87","kp":"供电安全工作规程","d":"易","q":"变电第一种工作票的使用范围（）","a":"AB","opts":[{"k":"A","v":"高压设备的停电作业"},{"k":"B","v":"400V主母线停电作业"},{"k":"C","v":"高压设备不停电作业"},{"k":"D","v":"低压设备的不停电作业"}]},{"id":"multi-88","t":"multi","seq":"88","kp":"供电安全工作规程","d":"易","q":"工作许可人的职责有（）","a":"ABCD","opts":[{"k":"A","v":"复查工作票的安全措施是否完备"},{"k":"B","v":"向电调申请停电和倒闸作业"},{"k":"C","v":"按照工作票要求做好安全措施"},{"k":"D","v":"办理准许作业手续"}]},{"id":"multi-89","t":"multi","seq":"89","kp":"电工基础","d":"中","q":"三段式过电流保护包括（）","a":"ABC","opts":[{"k":"A","v":"电流速断保护"},{"k":"B","v":"限时电流速断保护"},{"k":"C","v":"过电流保护"},{"k":"D","v":"零序电流保护"}]},{"id":"multi-90","t":"multi","seq":"90","kp":"电工基础","d":"易","q":"石家庄地铁的牵引变压器的进线、出现电压各为（）","a":"AB","opts":[{"k":"A","v":"AC35kV"},{"k":"B","v":"AC1180V"},{"k":"C","v":"AC110kV"},{"k":"D","v":"AC400V"}]},{"id":"multi-91","t":"multi","seq":"91","kp":"电工基础","d":"易","q":"SF6的缺点是它的电气性能受（）影响特别大","a":"AB","opts":[{"k":"A","v":"水分"},{"k":"B","v":"杂质"},{"k":"C","v":"氧气"},{"k":"D","v":"空气"}]},{"id":"multi-92","t":"multi","seq":"92","kp":"电工基础","d":"易","q":"电力系统中功率继电器是靠测量系统的（）量","a":"AB","opts":[{"k":"A","v":"电流"},{"k":"B","v":"电压"},{"k":"C","v":"电量"},{"k":"D","v":"功率"}]},{"id":"multi-93","t":"multi","seq":"93","kp":"电工基础","d":"易","q":"变压器的瓦斯继电器连接在（）与（）之间的联接管道中。","a":"AB","opts":[{"k":"A","v":"油枕"},{"k":"B","v":"油箱"},{"k":"C","v":"有载调压装置"},{"k":"D","v":"套管"}]},{"id":"multi-94","t":"multi","seq":"94","kp":"电工基础","d":"易","q":"基本逻辑门电路有（），利用此三种基本逻辑门电路的不同组合，可以构成各种复杂的逻辑门电路。","a":"ABC","opts":[{"k":"A","v":"与门"},{"k":"B","v":"或门"},{"k":"C","v":"非门"},{"k":"D","v":"与非门"}]},{"id":"multi-95","t":"multi","seq":"95","kp":"电工基础","d":"易","q":"石家庄地铁1号线外电源供电方式采用集中式供电方式，全线共设置3座主变电所，主变电所分别为（）。","a":"ABC","opts":[{"k":"A","v":"和平医院主变电所"},{"k":"B","v":"海世界主变电所"},{"k":"C","v":"天元湖主变电所"},{"k":"D","v":"塔北主变电所"}]},{"id":"multi-96","t":"multi","seq":"96","kp":"电工基础","d":"中","q":"油断路器中绝缘油的作用是（）","a":"AB","opts":[{"k":"A","v":"绝缘"},{"k":"B","v":"灭弧"},{"k":"C","v":"冷却"},{"k":"D","v":"散热"}]},{"id":"multi-97","t":"multi","seq":"97","kp":"电工基础","d":"易","q":"如需要对导线的接头进行连接质量检查，不可采用（）试验方法。","a":"ACD","opts":[{"k":"A","v":"绝缘电阻"},{"k":"B","v":"直流电阻"},{"k":"C","v":"交流耐压"},{"k":"D","v":"直流耐压"}]},{"id":"multi-98","t":"multi","seq":"98","kp":"电工基础","d":"易","q":"测量变压器直流电阻时，影响测量结果的因素不包括（）。","a":"ABD","opts":[{"k":"A","v":"变压器油质严重劣化"},{"k":"B","v":"变压器油箱进水受潮"},{"k":"C","v":"变压器油温"},{"k":"D","v":"空气潮湿、下雨"}]},{"id":"tf-1","t":"tf","seq":"1","kp":"供电安全工作规程","d":"易","q":"对违反供电安全工作规程受处分的人员，降低其安全等级，需要恢复其原来的安全等级时，必须重新经过考试并合格。","a":"T"},{"id":"tf-2","t":"tf","seq":"2","kp":"供电安全工作规程","d":"易","q":"电气设备停电（含事故停电）后，在未断开有关断路器和隔离开关并按规定做好安全措施前，可以触及设备。","a":"F"},{"id":"tf-3","t":"tf","seq":"3","kp":"供电安全工作规程","d":"易","q":"有人值守的变电所至少安排一名值守人员，一般为两人，如一人值守，其安全等级不低于三级。单人值守时，值守人员可以单独从事维修工作。","a":"F"},{"id":"tf-4","t":"tf","seq":"4","kp":"供电安全工作规程","d":"易","q":"除有权单独巡视的人员可一人巡视外，高压设备的巡视应至少安排两人同时进行。","a":"T"},{"id":"tf-5","t":"tf","seq":"5","kp":"供电安全工作规程","d":"易","q":"巡视配电装置，进出高压室，必须随手将门锁好。","a":"T"},{"id":"tf-6","t":"tf","seq":"6","kp":"供电安全工作规程","d":"易","q":"由电调管辖的设备，在电调远方操作无法实现时，由电调发布倒闸命令，倒闸操作的操作人担当受令人。","a":"F"},{"id":"tf-7","t":"tf","seq":"7","kp":"供电安全工作规程","d":"易","q":"电调对一个变电所一次可以下达多个倒闸作业命令。","a":"F"},{"id":"tf-8","t":"tf","seq":"8","kp":"供电安全工作规程","d":"易","q":"停电时的操作程序：先断开负荷侧后断开电源侧，先断开断路器后断开隔离开关。送电时，与上述操作程序相反。","a":"T"},{"id":"tf-9","t":"tf","seq":"9","kp":"供电安全工作规程","d":"易","q":"三工位隔离开关接地时，先断开隔离开关后闭合接地刀闸。合闸时，与上述操作程序相反。","a":"T"},{"id":"tf-10","t":"tf","seq":"10","kp":"供电安全工作规程","d":"易","q":"可以带负荷进行拉合隔离开关。","a":"F"},{"id":"tf-11","t":"tf","seq":"11","kp":"供电安全工作规程","d":"易","q":"为防止误操作，所有投运的闭锁装置未经电调同意，不得退出或解锁。","a":"T"},{"id":"tf-12","t":"tf","seq":"12","kp":"供电安全工作规程","d":"易","q":"行开关本体操作时，监护人可不穿绝缘靴。","a":"F"},{"id":"tf-13","t":"tf","seq":"13","kp":"供电安全工作规程","d":"易","q":"事故紧急情况的倒闸操作可由电调口头下令执行，操作时，要注意安全，事后要详细记录。","a":"T"},{"id":"tf-14","t":"tf","seq":"14","kp":"供电安全工作规程","d":"易","q":"对所有断路器，一般情况下，不允许用机械按钮合闸送电或分闸停电。特殊情况下，必须穿绝缘靴、戴绝缘手套，同时站在断路器的侧边，方可允许用机械按钮合闸送电或分闸停电。","a":"T"},{"id":"tf-15","t":"tf","seq":"15","kp":"供电安全工作规程","d":"易","q":"事故抢修，情况紧急时可不开工作票。","a":"T"},{"id":"tf-16","t":"tf","seq":"16","kp":"供电安全工作规程","d":"易","q":"第一种工作票用于高压设备不停电的作业，低压设备上的停电与不停电作业以及在二次回路上进行的不需高压设备停电的作业。","a":"F"},{"id":"tf-17","t":"tf","seq":"17","kp":"供电安全工作规程","d":"易","q":"工作票填写一式两份，一份交施工负责人，一份交工作许可人。","a":"T"},{"id":"tf-18","t":"tf","seq":"18","kp":"供电安全工作规程","d":"易","q":"一个作业组的施工负责人同时只能接受一张工作票。","a":"T"},{"id":"tf-19","t":"tf","seq":"19","kp":"供电安全工作规程","d":"易","q":"一张工作票可以发给两个作业组。","a":"F"},{"id":"tf-20","t":"tf","seq":"20","kp":"供电安全工作规程","d":"易","q":"同一张工作票的填票人、签发人和施工负责人可以由同一人担当。","a":"F"},{"id":"tf-21","t":"tf","seq":"21","kp":"供电安全工作规程","d":"易","q":"工作票中规定的作业组成员，任何情况都不得更换。","a":"F"},{"id":"tf-22","t":"tf","seq":"22","kp":"供电安全工作规程","d":"易","q":"若工作票需相邻变电所做安全措施，施工负责人指定专人到相应变电所办理。安全措施做好后要及时向工作许可人进行汇报。","a":"T"},{"id":"tf-23","t":"tf","seq":"23","kp":"供电安全工作规程","d":"易","q":"电力电缆停电检修时，可在需检修的电缆两端任一变电所办理作业手续。","a":"T"},{"id":"tf-24","t":"tf","seq":"24","kp":"供电安全工作规程","d":"易","q":"在二次回路上进行作业，对可能引起一次设备中断供电或影响其安全运行者，其有关的设备均须停电。","a":"T"},{"id":"tf-25","t":"tf","seq":"25","kp":"供电安全工作规程","d":"易","q":"断路器和隔离开关断开后，应采取防止误分误合措施。","a":"T"},{"id":"tf-26","t":"tf","seq":"26","kp":"供电安全工作规程","d":"易","q":"在同一个停电范围内有几个作业组同时作业时，对每一个作业组，工作许可人必须分别向电调办理准许作业手续。","a":"T"},{"id":"tf-27","t":"tf","seq":"27","kp":"供电安全工作规程","d":"易","q":"验电时必须使用与被验电设备电压等级相符且试验合格的验电器，并先在其它同等电压等级的带电设备上试验良好。","a":"T"},{"id":"tf-28","t":"tf","seq":"28","kp":"供电安全工作规程","d":"易","q":"对低压设备的验电，除使用验电笔外，还可使用携带式电压表进行。用电压表验电时，应在各相之间及每相对地之间进行检验。","a":"T"},{"id":"tf-29","t":"tf","seq":"29","kp":"供电安全工作规程","d":"易","q":"表示断路器、隔离开关分闸的信号以及常设的测量仪表显示无电时，可以作为设备无电的依据。","a":"F"},{"id":"tf-30","t":"tf","seq":"30","kp":"供电安全工作规程","d":"易","q":"根据作业的需要（如测量绝缘电阻时）必须短时拆除接地线时，施工负责人可以将妨碍工作的接地线短时拆除，并通知相关工作人员，该作业完毕后，要立即恢复。进行需拆除接地线的作业时，必须设专人监护。","a":"T"},{"id":"tf-31","t":"tf","seq":"31","kp":"供电安全工作规程","d":"易","q":"在同一电气连接部分，如加压部分与检修部分之间的断开点，按试验电压有足够的安全距离，并在另一侧有接地短路线时，可在断开点的一侧进行试验，另一侧可继续工作。","a":"T"},{"id":"tf-32","t":"tf","seq":"32","kp":"供电安全工作规程","d":"难","q":"试验装置的金属外壳要装设接地线，高压引线应尽量延长，必要时用绝缘物支持牢固，试验装置的电源开关应使用有明显断开点的双极开关。","a":"F"},{"id":"tf-33","t":"tf","seq":"33","kp":"供电安全工作规程","d":"难","q":"试验装置的低压回路中应有两个并联电源开关，并加装过载自动跳闸装置。","a":"F"},{"id":"tf-34","t":"tf","seq":"34","kp":"供电安全工作规程","d":"易","q":"当进行直流高压试验时，每告一段落或结束时应将设备对地放电数次并进行短路接地。","a":"T"},{"id":"tf-35","t":"tf","seq":"35","kp":"供电安全工作规程","d":"易","q":"使用兆欧表测量绝缘电阻前后，必须将被测设备对地放电，放电时，作业人员要戴绝缘手套，穿绝缘靴。","a":"T"},{"id":"tf-36","t":"tf","seq":"36","kp":"供电安全工作规程","d":"易","q":"在有感应危险电压的线路上测量绝缘电阻时，连同将造成感应电压的设备一并停电后进行。","a":"T"},{"id":"tf-37","t":"tf","seq":"37","kp":"供电安全工作规程","d":"易","q":"在变电所内使用钳形电流表测量电流时可以不开工作票，但在测量前要经变电所值守人员同意，并由变电所值守人员与作业人员共同到作业地点进行检查。","a":"T"},{"id":"tf-38","t":"tf","seq":"38","kp":"供电安全工作规程","d":"易","q":"当使用的携带型仪表，仪器是金属外壳时，其外壳必须接地。","a":"T"},{"id":"tf-39","t":"tf","seq":"39","kp":"供电安全工作规程","d":"易","q":"在高压回路进行测量时，要在作业地点周围设围栅，悬挂标示牌。","a":"T"},{"id":"tf-40","t":"tf","seq":"40","kp":"供电安全工作规程","d":"易","q":"在低压设备上带电作业时，可以一人单独作业。","a":"F"},{"id":"tf-41","t":"tf","seq":"41","kp":"供电安全工作规程","d":"易","q":"在转动机械上工作必须带手套。","a":"F"},{"id":"tf-42","t":"tf","seq":"42","kp":"供电安全工作规程","d":"易","q":"气瓶应放置在阴凉干燥，通风良好，敞开的专门场所平放保存，并应远离热源和油污的地方。防潮、防阳光暴晒，并不得有水分或油污粘在阀门上，搬运时，应轻装轻放。","a":"F"},{"id":"tf-43","t":"tf","seq":"43","kp":"供电安全工作规程","d":"易","q":"所有安全用具都必须按使用说明书规定的使用方法使用、进行日常的维护和保养，对超过使用有效期或超周期的工器具严禁使用。","a":"T"},{"id":"tf-44","t":"tf","seq":"44","kp":"供电安全工作规程","d":"难","q":"“禁止攀登，高压危险!”是白底红边黑字。","a":"T"},{"id":"tf-45","t":"tf","seq":"45","kp":"供电安全工作规程","d":"易","q":"绝缘靴的安全检测周期为半年。","a":"T"},{"id":"tf-46","t":"tf","seq":"46","kp":"供电安全工作规程","d":"易","q":"验电器的安全检测周期为半年。","a":"F"},{"id":"tf-47","t":"tf","seq":"47","kp":"供电安全工作规程","d":"易","q":"安全带的安全检测周期为一年。","a":"T"},{"id":"tf-48","t":"tf","seq":"48","kp":"供电安全工作规程","d":"易","q":"绝缘棒、杆的安全检测周期为一年。","a":"T"},{"id":"tf-49","t":"tf","seq":"49","kp":"电工基础","d":"易","q":"电路通常由三个基本部分组成。","a":"F"},{"id":"tf-50","t":"tf","seq":"50","kp":"电工基础","d":"易","q":"电路通常由四个基本部分组成。","a":"T"},{"id":"tf-51","t":"tf","seq":"51","kp":"电工基础","d":"易","q":"电源是把其他形式的能量装换成电能的设备。","a":"T"},{"id":"tf-52","t":"tf","seq":"52","kp":"电工基础","d":"易","q":"负载是把其他形式的能量装换成电能的设备。","a":"F"},{"id":"tf-53","t":"tf","seq":"53","kp":"电工基础","d":"易","q":"目前最常用的导线是铜线和铁线。","a":"F"},{"id":"tf-54","t":"tf","seq":"54","kp":"电工基础","d":"易","q":"电流方向与正电荷移动的方向相同。","a":"T"},{"id":"tf-55","t":"tf","seq":"55","kp":"电工基础","d":"易","q":"电位是绝对的量，是固定不变的。","a":"F"},{"id":"tf-56","t":"tf","seq":"56","kp":"电工基础","d":"易","q":"电能的大小仅与功率大小有关。","a":"F"},{"id":"tf-57","t":"tf","seq":"57","kp":"电工基础","d":"易","q":"发电机是根据电磁感应原理制成的。","a":"T"},{"id":"tf-58","t":"tf","seq":"58","kp":"电工基础","d":"易","q":"线圈所处的磁场强度越强，感生电流越大。","a":"F"},{"id":"tf-59","t":"tf","seq":"59","kp":"电工基础","d":"易","q":"交流电是指大小不变、方向随时间做周期性变化的电流。","a":"F"},{"id":"tf-60","t":"tf","seq":"60","kp":"电工基础","d":"易","q":"电力系统是由发电厂、电力网、用电设备和相应的辅助系统（继电保护、安全自动、测量、调度自动化和通信等装置），按规定的技术和经济要求组成的整体。","a":"T"},{"id":"tf-61","t":"tf","seq":"61","kp":"电工基础","d":"易","q":"电力系统的基本特征包括电力系统电压等级，电力系统频率、电力网结构和电力系统流量等。","a":"T"},{"id":"tf-62","t":"tf","seq":"62","kp":"电工基础","d":"易","q":"电流质量是电能质量的一个重要指标。","a":"F"},{"id":"tf-63","t":"tf","seq":"63","kp":"电工基础","d":"易","q":"在稳态运行的条件下，各发电机同步运行，整个电力系统的频率是不相等的。","a":"F"},{"id":"tf-64","t":"tf","seq":"64","kp":"电工基础","d":"易","q":"电力系统中的发电和用电设备在额定频率附近运行时，才能发挥最好的功能。","a":"T"},{"id":"tf-65","t":"tf","seq":"65","kp":"电工基础","d":"易","q":"电力网结构与电压等级、电源和负荷点的容量和数目，以及它们之间的地理位置及供电可靠性要求等因素有关。","a":"T"},{"id":"tf-66","t":"tf","seq":"66","kp":"电工基础","d":"易","q":"电力负荷是指连接在电力系统上的一切用电设备所消耗的功率，分为有功负荷和无功负荷。","a":"T"},{"id":"tf-67","t":"tf","seq":"67","kp":"电工基础","d":"易","q":"有功功率是指电动机、变压器运行时，在电磁能量转换过程中建立磁场所消耗掉的功率。","a":"F"},{"id":"tf-68","t":"tf","seq":"68","kp":"电工基础","d":"难","q":"发电机既发有功功率，又发无功功率。","a":"T"},{"id":"tf-69","t":"tf","seq":"69","kp":"电工基础","d":"易","q":"按照用电重要程度不同， 我国国家建设标准将电力负荷分为一、二、三级。","a":"T"},{"id":"tf-70","t":"tf","seq":"70","kp":"电工基础","d":"易","q":"架空线路由导线、避雷线、塔杆、绝缘子和金具等构成。","a":"T"},{"id":"tf-71","t":"tf","seq":"71","kp":"电工基础","d":"易","q":"架空线路一般采用铝线、铜芯铝线和合金线。","a":"F"},{"id":"tf-72","t":"tf","seq":"72","kp":"电工基础","d":"难","q":"电力线路的电导主要是由沿绝缘子的泄露现象和导线的电晕现象所决定的。","a":"T"},{"id":"tf-73","t":"tf","seq":"73","kp":"电工基础","d":"易","q":"对于长度不超过100～300km的架空电力线路，电缆电力线路长度不超过200km,可认为是中等长度电力线路。","a":"F"},{"id":"tf-74","t":"tf","seq":"74","kp":"电工基础","d":"易","q":"采用集中式供电方式时，中压网络的电压等级受到城网电压等级的制约，必须选择与城网相同的电压等级。","a":"F"},{"id":"tf-75","t":"tf","seq":"75","kp":"电工基础","d":"易","q":"电力牵引系统对城市电网的影响主要表现在谐波影响和网压波动两个方面。","a":"T"},{"id":"tf-76","t":"tf","seq":"76","kp":"电工基础","d":"易","q":"干线式接线法属于无备用接线。","a":"T"},{"id":"tf-77","t":"tf","seq":"77","kp":"电工基础","d":"易","q":"双回线接线法属于无备用接线。","a":"F"},{"id":"tf-78","t":"tf","seq":"78","kp":"电工基础","d":"易","q":"电压等级的选择要从工程的技术经济角度进行综合考虑，不仅仅要考虑系统的供电能力，还要考虑工程造价及长期运营的经济性。","a":"T"},{"id":"tf-79","t":"tf","seq":"79","kp":"电工基础","d":"易","q":"高压断路器（或称高压开关）可以切断或闭合高压电路中的空载电流和负荷电流。","a":"T"},{"id":"tf-80","t":"tf","seq":"80","kp":"电工基础","d":"易","q":"高压断路器（或称高压开关）可以切断过负荷电流，但不可以切断短路电流。","a":"F"},{"id":"tf-81","t":"tf","seq":"81","kp":"电工基础","d":"中","q":"高压断路器（或称高压开关）具有相当完善的灭弧结构和足够的断流能力","a":"T"},{"id":"tf-82","t":"tf","seq":"82","kp":"电工基础","d":"中","q":"油断路器分多有断路器和少油断路器。","a":"T"},{"id":"tf-83","t":"tf","seq":"83","kp":"电工基础","d":"中","q":"断路器有油断路器、SF6断路器、压缩空气断路器、真空断路器等。","a":"T"},{"id":"tf-84","t":"tf","seq":"84","kp":"电工基础","d":"中","q":"六氟化硫断路器是利用六氟化硫 (SF6)气体作为灭弧介质和绝缘介质的一种断路器。","a":"T"},{"id":"tf-85","t":"tf","seq":"85","kp":"电工基础","d":"中","q":"真空断路器灭弧室内为绝对真空。","a":"F"},{"id":"tf-86","t":"tf","seq":"86","kp":"电工基础","d":"中","q":"高压隔离开关是在电路中起隔离作用的它本身的工作原理及结构比较简单","a":"T"},{"id":"tf-87","t":"tf","seq":"87","kp":"电工基础","d":"中","q":"高压隔离开关无灭弧能力","a":"T"},{"id":"tf-88","t":"tf","seq":"88","kp":"电工基础","d":"中","q":"高压隔离开关可以接通和切断负荷电流，但不可以切断短路电流。","a":"F"},{"id":"tf-89","t":"tf","seq":"89","kp":"电工基础","d":"中","q":"高压隔离开关与断路器配合使用，一般位于断路器的前后侧，此时，应在断路器处于完全开断的状态下操作隔离开关","a":"T"},{"id":"tf-90","t":"tf","seq":"90","kp":"电工基础","d":"易","q":"在牵引变电所内通过整流变压器将AC35kV降到AC1180V，经整流器转换成DC1500V向接触网供电。","a":"T"},{"id":"tf-91","t":"tf","seq":"91","kp":"电工基础","d":"中","q":"牵引变电所内，由动力变压器和整流器组成整流机组。","a":"F"},{"id":"tf-92","t":"tf","seq":"92","kp":"电工基础","d":"中","q":"交直流系统绝缘监察装置可进行系统测量、母线测量，显示馈线支路电阻和电流。","a":"T"},{"id":"tf-93","t":"tf","seq":"93","kp":"电工基础","d":"中","q":"绝缘监察装置中的互联测量即显示直流母线互联的相关详细信息。","a":"T"},{"id":"tf-94","t":"tf","seq":"94","kp":"电工基础","d":"中","q":"在对保护装置进行菜单查询时会按到“菜单”键、“导向”键和“确认”键。","a":"T"},{"id":"tf-95","t":"tf","seq":"95","kp":"电工基础","d":"中","q":"直流1500V进线开关柜的显示单元上不能进行直流断路器分合闸控制操作","a":"T"},{"id":"tf-96","t":"tf","seq":"96","kp":"电工基础","d":"中","q":"直流馈线柜显示界面的“实时曲线”可查看设备实时电量曲线。","a":"T"},{"id":"tf-97","t":"tf","seq":"97","kp":"电工基础","d":"易","q":"电缆按照结构分类分为单芯电缆和多芯电缆。","a":"T"},{"id":"tf-98","t":"tf","seq":"98","kp":"电工基础","d":"中","q":"110kV电缆用于连接地铁主变电站与城市电网的主要电力通道。","a":"T"},{"id":"tf-99","t":"tf","seq":"99","kp":"电工基础","d":"中","q":"1500V直流电缆用于地铁变电所直流馈线柜向接触网供电。","a":"T"},{"id":"short-1","t":"short","seq":"1","kp":"电工基础","d":"易","q":"为什么要测量变压器的变比？","a":"答：（1）检查变压器绕组匝数比的正确性；（2）检查分开关接引的状况；（3）判断变压器是否可以并列运行；（4）变压器发生故障后，检查是否存在着匝、层间故障。"},{"id":"short-2","t":"short","seq":"2","kp":"供电安全工作规程","d":"","q":"简答变电故障处理的一般流程？","a":"1）车间生产调度接设备设施故障报告后，做好故障记录，视情况通报调度部，并将故障信息提报车间领导和相应工程师并通知相关工班现场处理；2）生产调度根据工班回复故障处理情况，完善该故障报修记录并向调度部进行回复，视情况回复车间领导和相应工程师。"},{"id":"short-3","t":"short","seq":"3","kp":"供电安全工作规程","d":"","q":"车站火灾信息报告流程？","a":"答：现场人员发现火警信息后报车控室；行车值班员在监控设备上发现火警信息后，立即报值班站长、OCC；视情况及时报119、120、110、轨道交通公安；OCC分别报告各部门和分公司分管安全副经理,副经理根据火灾严重程度报分公司经理。"},{"id":"short-4","t":"short","seq":"4","kp":"电工基础","d":"易","q":"列举海世界主变电所110kV主变压器各零部件（列举10项）？","a":"答：线圈、铁芯、主变油箱、变压器油、调压装置、呼吸器、瓦斯继电器、油枕及油位计、压力释放器、测温装置、散热片、高压套管。（每答1分）"},{"id":"short-5","t":"short","seq":"5","kp":"供电安全工作规程","d":"易","q":"对从事供电运行或检修工作的人员，必须按什么规定进行安全考试？","a":"a）定期考试：每年进行一次。"},{"id":"short-6","t":"short","seq":"6","kp":"电工基础","d":"难","q":"3号线400V框架断路器的就地合闸操作步骤？","a":"1) 确认断路器在分闸状态（Off），且合闸弹簧已储能（charged spring）；（8分）"},{"id":"short-7","t":"short","seq":"7","kp":"电工基础","d":"难","q":"简述1号线DC1500V断路器手车进车操作？","a":"a) 确认断路器处于分闸位置，确认手车两侧锁定机构在解锁位置"},{"id":"short-8","t":"short","seq":"8","kp":"电工基础","d":"易","q":"简述轨电位限制装置的作用？","a":"答：在利用钢轨回流的直流牵引系统中，由于操作电流和短路电流的存在，可能会引起回流回路和大地间产生超过安全许可的接触电压。在此情况下，就需要在回流回路与大地间装设一套钢轨电位限制装置。钢轨电位限制装置不断检测钢轨和保护地之间的电位差。当出现危险电压时，自动将钢轨和地进行短接，以限制运行轨电位，避免超出安全许可的接触电压的发生。"},{"id":"short-9","t":"short","seq":"9","kp":"供电安全工作规程","d":"中","q":"消防安全管理“四个能力”？","a":"答：1）检查消除火灾隐患能力；"},{"id":"short-10","t":"short","seq":"10","kp":"供电安全工作规程","d":"中","q":"什么情况下工作领导人可以参加作业?","a":"答：当进行电气设备的停电作业时，工作领导人除监护作业组成员的作业安全外，在下列情况下可以参加作业："},{"id":"short-11","t":"short","seq":"11","kp":"电工基础","d":"难","q":"铜线与铝线连接会有什么后果，怎么样防止？ ？","a":"答：两种活泼性不同的金属表面接触后，长久在空气中搁置，遇到空气中的水和二氧化碳，就会发生锈蚀而损坏，所以在电气设备上铝和铜搭接后，在空气中搁置受到氧化，使铝金属锈蚀，接触电阻增大，运行中造成温度过度，高温下更加锈蚀氧化，使其恶性循环，接触点温升高甚至发生冒烟，烧坏等事故。\n防止的最常用的方法是，将铝母线接触面加以平整，打磨，清除氧化膜，随即涂以中性凡士林油加于保护，再与不同金属进行连接"},{"id":"short-12","t":"short","seq":"12","kp":"","d":"","q":"直流系统在变电所中起什么作用？","a":"答：直流系统在变电站中为控制、信号、继电保护、自动装置及事故照明等提供可靠的直流电源。它还为操作提供可靠的操作电源。直流系统的可靠与否，对变电所的安全运行起着重要的作用，是变电站安全运行的保证。"},{"id":"short-13","t":"short","seq":"13","kp":"供电安全工作规程","d":"中","q":"工作许可人办理工作票终结手续需履行的程序？","a":"1）拆除所有临时接地线，点清其数量；"},{"id":"short-14","t":"short","seq":"14","kp":"电工基础","d":"易","q":"继电保护的用途是什么？","a":"答：1、当电网发生足以损坏设备或危及电网安全运行的故障时，使被保护设备快速脱离电网；2、对电网的非正常运行状态能及时发出警报信号，以便迅速处理，使之恢复正常；"},{"id":"short-15","t":"short","seq":"15","kp":"供电安全工作规程","d":"中","q":"倒闸操作要遵守的基本原则？","a":"1）停电时的操作程序：先断开负荷侧后断开电源侧，先断开断路器后断开隔离开关。送电时，与上述操作程序相反。"},{"id":"short-16","t":"short","seq":"16","kp":"电工基础","d":"易","q":"变压器的铁芯为什么要接地?","a":"答：运行中变压器的铁芯及其他附件都处于绕组周围的电场内，如不接地，铁芯及其他附件必然感应一定的电压，在外加电压的作用下，当感应电压超过对地放电电压时，就会产生放电现象。为了避免变压器的内部放电，所以要将铁芯接地。"},{"id":"short-17","t":"short","seq":"17","kp":"","d":"","q":"3.电路中所示，已知R1=5Ω，R2=10Ω，计算C点的电位。","a":"解:由Uab=Ua―Ub"},{"id":"short-18","t":"short","seq":"18","kp":"电工基础","d":"难","q":"什么叫绝缘油的电气绝缘强度试验？","a":"答：绝缘油的电气绝缘强度，即测量绝缘油的瞬时击穿电压值的试验。把绝缘油置于标准油杯中，在电极间施加工频电压，并以一定的速度逐渐升压，直至电极间的油隙击穿为止。该电压即为绝缘油的击穿电压，单位KV也可换算为击穿场强，单位kV/cm。"},{"id":"short-19","t":"short","seq":"19","kp":"电工基础","d":"易","q":"什么是变压器的绝缘吸收比？","a":"答：在检修维护变压器时，需要测定变压器的绝缘吸收比，它等于 60 秒所测量的绝缘电阻值与 15 秒所测的绝缘电阻值之比即R 60/ B 15 用吸收比可以进行一步判断绝缘是否潮湿，污秽或有局部缺陷，规程规定在10~30 ℃时， 35~60kV 绕组不低于 1.2 ， 110~330kV 绕组不低于 1.3。"},{"id":"short-20","t":"short","seq":"20","kp":"供电安全工作规程","d":"易","q":"供电工作人员参加作业必须具备的条件？","a":"1.供电工作人员每年检查一次身体，对不适合从事高压设备运行和检修作业的人员要及时调整。"},{"id":"short-21","t":"short","seq":"21","kp":"电工基础","d":"难","q":"电力变压器的有功功率损耗包括哪两部分","a":"有功功率损耗是由两部分组成：一部分是铁芯的中有功功率损耗，即铁损；另一部分是变压器在负荷时其一、二次绕组中产生的有功功率损耗，即铜损。"},{"id":"short-22","t":"short","seq":"22","kp":"电工基础","d":"中","q":"什么是高压断路器控制回路 ？","a":"高压断路器控制回路：指控制(操作)高压断路器分、合闸的回路。电磁操作机构只能采用直流操作电源，弹簧操作机构和手动操作机构可交直流两用，但一般采用交流操作电源。"},{"id":"short-23","t":"short","seq":"23","kp":"电工基础","d":"中","q":"简述应用楞次定律判断感生电流的方向的步骤？","a":"1）首先要看一看穿过闭合线圈的磁通量是什么方向；"},{"id":"short-24","t":"short","seq":"24","kp":"电工基础","d":"中","q":"低压验电器的使用要求有哪些？","a":"1）验电器使用前应在确有电源处测试检查，确认验电器良好后方可使用"},{"id":"short-25","t":"short","seq":"25","kp":"电工基础","d":"易","q":"简述检修的分类？","a":"答：检修分为：日常巡检、小修、大修、故障修、专项修、试验。"},{"id":"short-26","t":"short","seq":"26","kp":"电工基础","d":"易","q":"什么是预防性试验？","a":"答：为了发现运行中设备的隐患，预防事故发生或设备损坏，对设备进行的检查 、试验或监测工作，也包括取油样或气体进行检测。"},{"id":"short-27","t":"short","seq":"27","kp":"电工基础","d":"易","q":"35kV开关柜分哪几类?","a":"答：A型柜：环网进/出线柜，B型柜：馈线开关柜（牵引变、配电变、跟随所电源），C型柜：35kV母线分段（含母线提升）开关柜等，交流35kV负荷开关柜（含母线提升）用于跟随所，所有跟随所采用同一柜型。"},{"id":"short-28","t":"short","seq":"28","kp":"电工基础","d":"易","q":"变压器的作用和原理？","a":"答：变压器是一种通过改变电压而传输交流电能的静止感应电器。它根据电磁感应的原理，把某一等级的交流电压变换成另一等级的交流电压，以满足不同负荷的需要，在电力系统中，变压器占有极其重要的地位。"},{"id":"short-29","t":"short","seq":"29","kp":"电工基础","d":"中","q":"变电所采用哪三级控制方式？","a":"答：变电所控制采用三级控制方式，即控制中心远方控制、所内控制信号盘/计算机集中控制、设备本体控制，三种控制方式相互闭锁，以达到安全控制的目的。"},{"id":"short-30","t":"short","seq":"30","kp":"电工基础","d":"中","q":"交直流系统中直流电源的作用是什么？","a":"答：在各类发电厂及变电站中，为控制控制类负荷和动力类负荷提供不间断的直流电源。"},{"id":"short-31","t":"short","seq":"31","kp":"电工基础","d":"易","q":"整流机组的作用？","a":"答：在牵引变电所内通过整流变压器将AC33kV降到AC1180V，经整流器转换成DC1500V向接触网供电。牵引变电所内，由整流变压器和整流器组成整流机组。"},{"id":"short-32","t":"short","seq":"32","kp":"电工基础","d":"难","q":"杂散电流监测系统由哪些部分构成？","a":"答：杂散电流监测系统由监测装置、传感器、参比电极及结构钢筋监测点等构成，隧道、车站结构钢筋作为监测网使用。"},{"id":"short-33","t":"short","seq":"33","kp":"电工基础","d":"易","q":"电流的方向是如何规定的？自由电子运动的方向和电流方向有何关系？","a":"正电荷的运动方向规定为电流的方向，它与自由电子运动的方向相反。"},{"id":"short-34","t":"short","seq":"34","kp":"电工基础","d":"易","q":"导体、绝缘体、半导体是怎样区分的?","a":"导电性能良好的物体叫做导体，如各种金属。几乎不能传导电荷的物体叫绝缘体，如云母、陶瓷等。介于导体和绝缘体之间的-类物体叫半导体，如氧化铜、硅等。"},{"id":"short-35","t":"short","seq":"35","kp":"电工基础","d":"易","q":"串、并联电路中，电流、电压的关系是怎样的?","a":"串联电路中，电流处处相等，总电压等于各元件上电压降之和；在并联电路中，各支路两端电压相等，总电流等于各支路电流之和。"},{"id":"short-36","t":"short","seq":"36","kp":"电工基础","d":"易","q":"使用万用表应注意什么?","a":"(1)根据测量对象将转换开关转至所需挡位上。"},{"id":"short-37","t":"short","seq":"37","kp":"电工基础","d":"易","q":"使用钳形电流表时应注意些什么?","a":"使用钳形 电流表时，应注意钳形电流表的电压等级。测量时戴绝缘手套，站在绝缘垫上，不得触及其他设备，以防短路或接地。观测表计时，要特别注意保持头部与带电部分的安全距离。"},{"id":"short-38","t":"short","seq":"38","kp":"电工基础","d":"易","q":"GIS成套设备主要由哪些电气一次元件构成?","a":"由断路器、隔离开关、接地开关、电流互感器、电压互感器、避雷器、母线(包括主母线和分支母线)和终端构成。"}];
+const BY_ID = new Map(BANK.map(q => [q.id, q]));
+const TYPE_LABEL = {fill:"填空", single:"单选", multi:"多选", tf:"判断", short:"简答", essay:"论述"};
+const DIFF_CLASS = {"易":"d1", "较易":"d2", "中等":"d3", "较难":"d4", "难":"d5"};
+const STORE_KEY = "bpq-new.v1";
+const SESSION_KEY = "bpq-new.session.v1";
+let lastSession = null;
+
+/* ---------------- 本地存储 ---------------- */
+const DEFAULT_STORE = {wrong:{}, fav:{}, stats:{answered:0, correct:0}, filters:null, study:false, hidden:{}, autoNext:true};
+let store = loadStore();
+
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return JSON.parse(JSON.stringify(DEFAULT_STORE));
+    const s = JSON.parse(raw);
+    return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STORE)), s || {});
+  }catch(e){ return JSON.parse(JSON.stringify(DEFAULT_STORE)); }
+}
+function saveStore(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){}
+}
+function loadSession(){
+  try{
+    const raw = localStorage.getItem(SESSION_KEY);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || !Array.isArray(s.deck) || !s.deck.length) return null;
+    if(!s.deck.some(id => BY_ID.has(id))) return null;
+    return s;
+  }catch(e){ return null; }
+}
+function saveSession(){
+  try{
+    if(!S.deck.length) return;
+    localStorage.setItem(SESSION_KEY, JSON.stringify({
+      deck: S.deck, idx: S.idx, ans: S.ans,
+      wasWrong: S.wasWrongPractice, study: S.study, ts: Date.now()
+    }));
+  }catch(e){}
+}
+function clearSession(){
+  try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+}
+
+/* ---------------- 会话状态 ---------------- */
+const S = {
+  deck: [], idx: 0, ans: {},
+  order: "seq",
+  types: new Set(), kps: new Set(), diffs: new Set(),
+  count: 20,
+  wasWrongPractice: false,
+  study: false
+};
+const ALL_TYPES = ["single","multi","tf","fill","short","essay"];
+const ALL_DIFFS = ["易","较易","中等","较难","难"];
+const HAS_KP = BANK.some(q => q.kp);
+
+/* ---------------- 工具 ---------------- */
+const $ = id => document.getElementById(id);
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+function norm(s){
+  return String(s == null ? "" : s)
+    .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+    .replace(/[\s\u3000]/g, "")
+    .replace(/[，,。．.、；;：:！!？?（）()“”"'‘’《》<>【】\[\]{}—－\-_/\\|~～]/g, "")
+    .toLowerCase();
+}
+function matchBlank(user, expect){
+  const u = norm(user), e = norm(expect);
+  if(!u || !e) return false;
+  if(u === e) return true;
+  if(e.length >= 2 && u.includes(e)) return true;
+  return false;
+}
+function shuffle(a){
+  const r = a.slice();
+  for(let i = r.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+  return r;
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+function showScreen(name){
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+  const el = $("scr-" + name);
+  if(el) el.classList.add("active");
+  window.scrollTo(0, 0);
+  document.querySelector(".navbar") && (document.querySelector(".navbar").style.display = name === "quiz" ? "" : "none");
+  const js = $("jumpSheet"); if(js) js.style.display = "none";
+}
+
+/* ---------------- 首页 ---------------- */
+function uniqueKps(){
+  const m = new Map();
+  BANK.forEach(q => { if(q.kp) m.set(q.kp, (m.get(q.kp) || 0) + 1); });
+  return Array.from(m.entries()).sort((a, b) => b[1] - a[1]);
+}
+function chipHTML(label, count, on){
+  return `<button class="chip ${on ? "on" : ""}" data-val="${esc(label)}">${esc(label)}${count != null ? `<small>${count}</small>` : ""}</button>`;
+}
+function renderHome(){
+  lastSession = loadSession();
+  if(lastSession){
+    const total = lastSession.deck.length;
+    const done = Object.values(lastSession.ans || {}).filter(a => a && a.done).length;
+    $("resumeBox").style.display = "";
+    $("resumeMeta").textContent = `已答 ${done} / 共 ${total} 题 · 上次停在第 ${Math.min((lastSession.idx || 0) + 1, total)} 题`;
+  } else {
+    $("resumeBox").style.display = "none";
+  }
+  const counts = {};
+  BANK.forEach(q => counts[q.t] = (counts[q.t] || 0) + 1);
+  $("bankSummary").innerHTML = `共 ${BANK.length} 题 · ` +
+    ALL_TYPES.filter(t => counts[t]).map(t => `${TYPE_LABEL[t]} ${counts[t]}`).join(" · ") +
+    "<br>答错进错题本（需手动移除） · 想反复看的题点收藏";
+
+  $("stTotal").textContent = BANK.length;
+  $("stDone").textContent = store.stats.answered;
+  $("stRate").textContent = store.stats.answered ? Math.round(store.stats.correct / store.stats.answered * 100) + "%" : "—";
+  const wc = Object.keys(store.wrong).length;
+  const fc = Object.keys(store.fav).length;
+  $("stWrong").textContent = wc;
+  $("wrongCount").textContent = wc;
+  $("wrongCount").classList.toggle("zero", wc === 0);
+  $("favCount").textContent = fc;
+  $("favCount").classList.toggle("zero", fc === 0);
+  $("btnWrongHome").disabled = false;
+
+  $("chipsTypes").innerHTML = ALL_TYPES.filter(t => counts[t]).map(t =>
+    chipHTML(TYPE_LABEL[t], counts[t], S.types.has(t))).join("");
+  const countOpts = [[10,"10 题"],[20,"20 题"],[30,"30 题"],[50,"50 题"],[9999,"全部"]];
+  $("chipsCount").innerHTML = countOpts.map(([v, l]) =>
+    `<button class="chip ${S.count === v ? "on" : ""}" data-count="${v}">${l}</button>`).join("");
+
+  document.querySelectorAll("#chipsTypes .chip").forEach(b => b.classList.toggle("on", S.types.has(typeOfLabel(b.dataset.val))));
+  document.querySelectorAll("#segMode button").forEach(b => b.classList.toggle("on", (b.dataset.mode === "study") === !!store.study));
+  $("hiddenCount").textContent = Object.keys(store.hidden).length;
+  document.querySelectorAll("#segAuto button").forEach(b => b.classList.toggle("on", (b.dataset.auto === "1") === store.autoNext));
+}
+function typeOfLabel(label){
+  return ALL_TYPES.find(t => TYPE_LABEL[t] === label) || label;
+}
+
+$("chipsTypes").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  const t = typeOfLabel(b.dataset.val);
+  S.types.has(t) ? S.types.delete(t) : S.types.add(t);
+  b.classList.toggle("on", S.types.has(t));
+});
+$("chipsCount").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  S.count = Number(b.dataset.count);
+  document.querySelectorAll("#chipsCount .chip").forEach(x => x.classList.toggle("on", x === b));
+});
+$("segOrder").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  S.order = b.dataset.order;
+  document.querySelectorAll("#segOrder button").forEach(x => x.classList.toggle("on", x === b));
+});
+$("segMode").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  store.study = b.dataset.mode === "study";
+  saveStore();
+  document.querySelectorAll("#segMode button").forEach(x => x.classList.toggle("on", x === b));
+  toast(store.study ? "学习模式：每道题直接显示答案" : "练习模式：答完再看答案");
+});
+
+$("btnStart").addEventListener("click", () => {
+  if(!S.types.size){ toast("至少选一种题型"); return; }
+  const pool = BANK.filter(q => S.types.has(q.t) && !store.hidden[q.id]);
+  if(!pool.length){ toast("当前筛选没有题目，换个条件试试"); return; }
+  let ids = S.order === "rand" ? shuffle(pool.map(q => q.id)) : pool.map(q => q.id);
+  if(S.count < ids.length) ids = ids.slice(0, S.count);
+  startQuiz(ids, false);
+});
+$("btnWrongHome").addEventListener("click", () => { renderWrong(); showScreen("wrong"); });
+$("btnSearch").addEventListener("click", openSearch);
+$("searchInput").addEventListener("input", e => renderSearch(e.target.value));
+$("btnHidden").addEventListener("click", () => { renderHidden(); showScreen("hidden"); });
+$("segAuto").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  store.autoNext = b.dataset.auto === "1";
+  saveStore();
+  document.querySelectorAll("#segAuto button").forEach(x => x.classList.toggle("on", x === b));
+  toast(store.autoNext ? "答对后 1 秒自动下一题" : "答对后停在本页");
+});
+$("btnFavHome").addEventListener("click", () => { renderFav(); showScreen("fav"); });
+$("btnReset").addEventListener("click", () => {
+  if(!confirm("确定清空答题统计、错题本和收藏夹吗？此操作不可恢复。")) return;
+  store = JSON.parse(JSON.stringify(DEFAULT_STORE));
+  clearSession(); lastSession = null;
+  saveStore(); renderHome(); toast("已重置");
+});
+
+/* ---------------- 开始练习 ---------------- */
+function startQuiz(ids, wasWrong){
+  if(!ids.length){ toast("没有可练习的题目"); return; }
+  S.deck = ids.slice();
+  S.idx = 0;
+  S.ans = {};
+  S.wasWrongPractice = !!wasWrong;
+  S.study = !!store.study;
+  saveSession();
+  showScreen("quiz");
+  renderQuiz();
+}
+function currentQ(){ return BY_ID.get(S.deck[S.idx]); }
+
+function resumeSession(){
+  if(!lastSession) lastSession = loadSession();
+  if(!lastSession){ toast("没有可继续的练习"); return; }
+  const deck = lastSession.deck.filter(id => BY_ID.has(id) && !store.hidden[id]);
+  if(!deck.length){
+    clearSession(); lastSession = null; renderHome(); toast("上次的题目已失效");
+    return;
+  }
+  S.deck = deck;
+  S.idx = Math.max(0, Math.min(Number(lastSession.idx) || 0, deck.length - 1));
+  S.ans = lastSession.ans || {};
+  S.wasWrongPractice = !!lastSession.wasWrong;
+  S.study = !!lastSession.study;
+  showScreen("quiz");
+  renderQuiz();
+  toast("已回到上次的位置");
+}
+
+function renderQuiz(){
+  const q = currentQ();
+  if(!q){ finish(); return; }  const answered = Object.values(S.ans).filter(a => a.done).length;
+  const correct = Object.values(S.ans).filter(a => a.done && a.ok).length;
+  $("pbar").style.width = (S.idx + 1) / S.deck.length * 100 + "%";
+  $("pnum").textContent = (S.idx + 1) + " / " + S.deck.length;
+  $("prate").textContent = S.study ? "学习模式 · 直接看答案" : "已答 " + answered + " · 正确 " + correct;
+  renderQuestion(q);
+  saveSession();
+  document.querySelector('[data-act="prev"]').disabled = S.idx === 0;
+  document.querySelector('[data-act="next"]').textContent = S.idx === S.deck.length - 1 ? "完成并结算" : "下一题";
+}
+
+function renderQuestion(q){
+  if(S.study && !(S.ans[q.id] && S.ans[q.id].revealed)) S.ans[q.id] = { revealed: true, study: true };
+  const st = S.ans[q.id] || null;
+  const done = !!st && st.done;
+  const badges = `<span class="badge t">${TYPE_LABEL[q.t]}</span>` +
+    (q.kp ? `<span class="badge">${esc(q.kp)}</span>` : "") +
+    `<span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>`;
+  let body = "";
+
+  if(q.t === "fill"){
+    body = fillStemHTML(q, st, done);
+    body += `<div class="qbtns">
+      ${!st || (!st.done && !st.revealed) ? `<button class="btn primary" style="margin:0;height:48px" data-act="checkFill">对答案</button>` : ""}
+      ${!st || (!st.done && !st.revealed) ? `<button class="btn ghost" style="flex:0 0 auto;height:48px" data-act="reveal">看答案</button>` : ""}
+    </div>`;
+  } else if(q.t === "single" || q.t === "multi"){
+    const locked = st && (st.done || st.revealed);
+    body = `<div class="stem">${stemHTML(q)}</div><div class="opts">`;
+    q.opts.forEach(o => {
+      if(!o.v) return;
+      let cls = "opt";
+      if(locked){
+        if(q.a.includes(o.k)) cls += " correct";
+        else if(st.picked && st.picked.includes(o.k)) cls += " wrong";
+      } else if(st && st.picked && st.picked.includes(o.k)){
+        cls += " picked";
+      }
+      body += `<button class="${cls}" data-act="pick" data-k="${o.k}" ${locked ? "disabled" : ""}>
+        <span class="letter">${o.k}</span><span class="txt">${esc(o.v)}</span></button>`;
+    });
+    body += `</div>`;
+    body += `<div class="qbtns">
+      ${q.t === "multi" && !locked ? `<button class="btn primary" style="margin:0;height:48px" data-act="submitMulti">提交答案</button>` : ""}
+      ${!locked ? `<button class="btn ghost" style="flex:0 0 auto;height:48px" data-act="reveal">看答案</button>` : ""}
+    </div>`;
+  } else if(q.t === "tf"){
+    const locked = st && (st.done || st.revealed);
+    const mark = k => {
+      if(locked){
+        if(q.a === k) return "correct";
+        if(st.picked === k) return "wrong";
+        return "";
+      }
+      return st && st.picked === k ? "picked" : "";
+    };
+    body = `<div class="stem">${stemHTML(q)}</div>
+      <div class="opts">
+        <button class="opt ${mark("T")}" data-act="pickTF" data-k="T" ${locked ? "disabled" : ""}>
+          <span class="letter">√</span><span class="txt">正确</span></button>
+        <button class="opt ${mark("F")}" data-act="pickTF" data-k="F" ${locked ? "disabled" : ""}>
+          <span class="letter">×</span><span class="txt">错误</span></button>
+      </div>`;
+    body += `<div class="qbtns">${!locked ? `<button class="btn ghost" style="flex:0 0 auto;height:48px" data-act="reveal">看答案</button>` : ""}</div>`;
+  } else {
+    body = `<div class="stem">${stemHTML(q)}</div>
+      <textarea class="textarea" id="selfAnswer" placeholder="可以先在草稿区写下你的答案（不评分，仅自我对照）">${st && st.note ? esc(st.note) : ""}</textarea>
+      <div class="qbtns">
+        ${(!st || !st.revealed) ? `<button class="btn primary" style="margin:0;height:48px" data-act="reveal">查看参考答案</button>` : ""}
+      </div>`;
+    if(st && st.revealed && !st.done && !S.study){
+      body += `<div class="qbtns">
+        <button class="btn" style="height:48px;background:linear-gradient(180deg,#25a06a,#128a56);color:#fff" data-act="selfOK">我答对了</button>
+        <button class="btn ghost" style="flex:0 0 auto;height:48px" data-act="selfNO">没答对</button>
+      </div>`;
+    }
+  }
+
+  const isFav = !!store.fav[q.id];
+  $("qcard").innerHTML = `<div class="qhead">
+      <div class="badges">${badges}</div>
+      <div class="qacts">
+        <button class="fav-btn ${isFav ? "on" : ""}" data-act="fav" aria-pressed="${isFav}">${isFav ? "★ 已收藏" : "☆ 收藏"}</button>
+        <button class="hide-btn" data-act="hide">✕ 不再显示</button>
+      </div>
+    </div>
+    ${q.img ? `<img class="qimg" src="${q.img}" alt="题目配图">` : ""}${body}<div id="fbSlot"></div>`;
+  if(st && st.revealed) renderFeedback(q, st);
+  saveSession();
+}
+
+function stemHTML(q){
+  return esc(q.q).replace(/\n/g, "<br>");
+}
+function displayStem(q){
+  if(q.t === "fill") return esc(q.q).replace(/\n/g, "<br>").replace(BLANK_RE, '<span class="ph"></span>');
+  return stemHTML(q);
+}
+const BLANK_RE = /\u3000{2,}| {2,}|_{3,}|＿{2,}/g;
+
+function fillStemHTML(q, st, done){
+  const locked = st && (st.done || st.revealed);
+  const inline = q.blanks > 0 && q.parts && q.parts.length === q.blanks;
+  const html = esc(q.q).replace(/\n/g, "<br>");
+  if(inline){
+    const segs = html.split(BLANK_RE);
+    const makeInput = k => {
+      const val = (S.study && q.parts && q.parts[k]) ? q.parts[k] : (st && st.inputs ? st.inputs[k] : "");
+      let cls = "fill";
+      if(done) cls += st.perBlank && st.perBlank[k] ? " ok" : " bad";
+      else if(S.study) cls += " ok";
+      const exp = (q.parts && q.parts[k]) ? q.parts[k] : "";
+      const w = Math.min(12, Math.max(4, exp.length * 0.95 + 1.8));
+      return `<input class="${cls}" data-fill="${k}" value="${esc(val)}" style="width:${w.toFixed(1)}em" ${locked ? "disabled" : ""} autocomplete="off" spellcheck="false">`;
+    };
+    let out = segs[0] || "";
+    for(let k = 0; k < segs.length - 1; k++){
+      let nxt = segs[k + 1] || "";
+      let tail = "";
+      const pm = nxt.match(/^[、，。；：,.;:]+/);
+      if(pm){ tail = pm[0]; nxt = nxt.slice(tail.length); segs[k + 1] = nxt; }
+      out += `<span class="nw">${makeInput(k)}${tail}</span>` + segs[k + 1];
+    }
+    return `<div class="stem">${out}</div>
+      <div class="hintline" style="font-size:12.5px;color:#8892a6;margin-top:10px">共 ${q.blanks} 空，直接在空格处填写；同义表述可点“看答案”后自行核对。</div>`;
+  }
+  const html2 = html.replace(BLANK_RE, "＿＿＿");
+  const val = st && st.inputs ? st.inputs[0] : "";
+  let cls = "wide" + (done ? (st.perBlank && st.perBlank[0] ? " ok" : " bad") : "");
+  return `<div class="stem">${html2}</div>
+    <input class="${cls}" id="wideFill" value="${esc(val)}" placeholder="写出完整答案（多空可用顿号或空格分隔）" ${locked ? "disabled" : ""} autocomplete="off" spellcheck="false">`;
+}
+
+function answerLine(q){
+  if(q.t === "tf") return q.a === "T" ? "√ 正确" : "× 错误";
+  if(q.t === "single" || q.t === "multi"){
+    const opt = (q.opts || []).find(o => o.k === q.a);
+    return q.a + (opt && opt.v ? "．" + opt.v : "");
+  }
+  return q.a;
+}
+function answerTextHTML(q){
+  if(q.t === "fill") return `<div class="ans"><b>参考答案：</b>${esc(q.a)}</div>`;
+  if(q.t === "tf") return `<div class="ans"><b>正确答案：</b>${q.a === "T" ? "√ 正确" : "× 错误"}</div>`;
+  if(q.t === "single" || q.t === "multi") return `<div class="ans"><b>正确答案：</b>${esc(answerLine(q))}</div>`;
+  return `<div class="ans"><b>参考答案：</b>\n${esc(q.a)}</div>`;
+}
+
+function renderFeedback(q, st){
+  const slot = $("fbSlot");
+  if(!slot || !st || !st.revealed) return;
+  if(st.answered){
+    if(st.ok){
+      slot.innerHTML = `<div class="fb ok"><b>回答正确</b>${st.selfEval ? "" : answerTextHTML(q)}</div>`;
+    } else {
+      slot.innerHTML = `<div class="fb bad"><b>回答错误</b>${answerTextHTML(q)}${q.t === "fill" && st.perBlank ? `<div class="hint">逐空对照：${st.perBlank.map((v, i) => (v ? "✓" : "✗")).join(" ")}</div>` : ""}</div>`;
+    }
+    if(q.t === "short" || q.t === "essay"){
+      slot.innerHTML = `<div class="fb info"><b>参考答案</b>\n${esc(q.a)}</div>`;
+    }
+  } else {
+    slot.innerHTML = S.study
+      ? `<div class="fb info"><b>学习模式</b>${answerTextHTML(q)}</div>`
+      : `<div class="fb info">已显示答案（未计入答题记录）${answerTextHTML(q)}</div>`;
+  }
+}
+
+/* ---------------- 判定 ---------------- */
+function record(q, ok){
+  const st = S.ans[q.id];
+  if(!st || st.counted) return;
+  st.counted = true;
+  store.stats.answered += 1;
+  if(ok) store.stats.correct += 1;
+  if(!ok){
+    const w = store.wrong[q.id] || {n:0, ts:0};
+    w.n += 1; w.ts = Date.now(); w.ok = false;
+    store.wrong[q.id] = w;
+  } else if(store.wrong[q.id]){
+    store.wrong[q.id].ok = true;
+    toast("答对了，错题本里保留，可手动移除");
+  }
+  saveStore();
+}
+
+function judgePick(q, k){
+  const st = S.ans[q.id] || (S.ans[q.id] = {});
+  if(st.done || st.revealed) return;
+  if(q.t === "multi"){
+    st.picked = st.picked || [];
+    const at = st.picked.indexOf(k);
+    at >= 0 ? st.picked.splice(at, 1) : st.picked.push(k);
+    renderQuestion(q);
+    return;
+  }
+  st.picked = k;
+  st.done = true;
+  st.answered = true;
+  st.ok = k === q.a;
+  st.revealed = true;
+  record(q, st.ok);
+  if(st.ok) scheduleAutoNext();
+  renderQuiz();
+}
+
+function judgeMulti(q){
+  const st = S.ans[q.id] || (S.ans[q.id] = {});
+  if(st.done || st.revealed) return;
+  if(!st.picked || !st.picked.length){ toast("先选择答案再提交"); return; }
+  st.done = true; st.answered = true; st.revealed = true;
+  st.ok = st.picked.slice().sort().join("") === q.a.split("").sort().join("");
+  record(q, st.ok);
+  if(st.ok) scheduleAutoNext();
+  renderQuiz();
+}
+
+function judgeFill(q){
+  const st = S.ans[q.id] || (S.ans[q.id] = {});
+  if(st.done || st.revealed) return;
+  const inline = q.blanks > 0 && q.parts.length === q.blanks;
+  let inputs = [];
+  if(inline){
+    document.querySelectorAll("[data-fill]").forEach(inp => { inputs[Number(inp.dataset.fill)] = inp.value.trim(); });
+  } else {
+    const el = $("wideFill");
+    inputs = [el ? el.value.trim() : ""];
+  }
+  if(inputs.every(v => !v)){ toast("先填写答案"); return; }
+  st.inputs = inputs;
+  if(inline){
+    st.perBlank = q.parts.map((p, i) => matchBlank(inputs[i] || "", p));
+    st.ok = st.perBlank.every(Boolean);
+  } else {
+    const joined = q.parts.join("");
+    const u = norm(inputs[0]);
+    st.ok = norm(inputs[0]) === norm(q.a) || (q.parts.length > 1 ? q.parts.every(p => norm(inputs[0]).includes(norm(p))) : (u.includes(norm(joined)) || norm(joined).includes(u) && norm(joined).length <= 8));
+    st.perBlank = [st.ok];
+  }
+  st.done = true; st.answered = true; st.revealed = true; st.selfEval = false;
+  record(q, st.ok);
+  if(st.ok) scheduleAutoNext();
+  renderQuiz();
+}
+
+function reveal(q){
+  const st = S.ans[q.id] || (S.ans[q.id] = {});
+  if(st.done) return;
+  st.revealed = true;
+  renderQuestion(q);
+}
+
+function selfEval(q, ok){
+  const st = S.ans[q.id] || (S.ans[q.id] = {});
+  st.done = true; st.answered = true; st.revealed = true; st.ok = ok; st.selfEval = true;
+  record(q, ok);
+  if(ok) scheduleAutoNext();
+  renderQuiz();
+}
+
+/* ---------------- 事件 ---------------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if(el){
+    const act = el.dataset.act;
+    const q = currentQ();
+    switch(act){
+      case "pick": judgePick(q, el.dataset.k); return;
+      case "pickTF": judgePick(q, el.dataset.k); return;
+      case "submitMulti": judgeMulti(q); return;
+      case "checkFill": judgeFill(q); return;
+      case "reveal":
+        if(q.t === "short" || q.t === "essay"){
+          const st = S.ans[q.id] || (S.ans[q.id] = {});
+          const ta = $("selfAnswer");
+          if(ta) st.note = ta.value;
+          st.revealed = true;
+          renderQuestion(q);
+          return;
+        }
+        reveal(q); return;
+      case "selfOK": selfEval(q, true); return;
+      case "selfNO": selfEval(q, false); return;
+      case "prev": cancelAutoNext(); if(S.idx > 0){ S.idx--; renderQuiz(); } return;
+      case "next":
+        cancelAutoNext();
+        if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); } else { finish(); }
+        return;
+      case "home": cancelAutoNext(); showScreen("home"); renderHome(); return;
+      case "finish": finish(); return;
+      case "jump": openJump(); return;
+      case "closeJump": closeJump(); return;
+      case "resume": resumeSession(); return;
+      case "discard":
+        clearSession(); lastSession = null; renderHome(); toast("已放弃上次练习");
+        return;
+      case "again": startQuiz(S.deck.slice(), S.wasWrongPractice); return;
+      case "wrong": renderWrong(); showScreen("wrong"); return;
+      case "practiceWrong": practiceWrong(); return;
+      case "search": openSearch(); return;
+      case "practiceSearch": practiceSearch(); return;
+      case "hide": hideQuestion(q); return;
+      case "hidden": renderHidden(); showScreen("hidden"); return;
+      case "restoreAll": restoreAllHidden(); return;
+      case "fav": toggleFav(q); return;
+      case "practiceFav": practiceFav(); return;
+      case "clearFav":
+        if(!Object.keys(store.fav).length){ toast("收藏夹是空的"); return; }
+        if(confirm("确定清空收藏夹吗？")){ store.fav = {}; saveStore(); renderFav(); renderHome(); toast("收藏夹已清空"); }
+        return;
+      case "clearWrong":
+        if(!Object.keys(store.wrong).length){ toast("错题本是空的"); return; }
+        if(confirm("确定清空错题本吗？")){ store.wrong = {}; saveStore(); renderWrong(); renderHome(); toast("错题本已清空"); }
+        return;
+    }
+  }
+
+  const jc = e.target.closest("[data-jump]");
+  if(jc){
+    const i = Number(jc.dataset.jump);
+    if(i >= 0 && i < S.deck.length){ S.idx = i; closeJump(); renderQuiz(); }
+    return;
+  }
+  const hr = e.target.closest("[data-hrestore]");
+  if(hr){ restoreHidden(hr.dataset.hrestore); return; }
+  const so = e.target.closest("[data-search-open]");
+  if(so){ startQuiz([so.dataset.searchOpen], false); return; }
+  const wb = e.target.closest("[data-wtoggle]");
+  if(wb){ wb.closest(".witem").classList.toggle("open"); return; }
+  const rm = e.target.closest("[data-wdel]");
+  if(rm){
+    const id = rm.dataset.wdel;
+    delete store.wrong[id]; saveStore(); renderWrong(); renderHome(); toast("已移除");
+    return;
+  }
+  const fdel = e.target.closest("[data-fdel]");
+  if(fdel){
+    const id = fdel.dataset.fdel;
+    delete store.fav[id]; saveStore(); renderFav(); renderHome(); toast("已取消收藏");
+    return;
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if(!$("scr-quiz").classList.contains("active")) return;
+  const q = currentQ(); if(!q) return;
+  if(e.key === "Enter"){ e.preventDefault(); if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); } else finish(); }
+  if(e.key === "ArrowLeft" && S.idx > 0){ S.idx--; renderQuiz(); }
+  if(e.key === "ArrowRight"){ if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); } }
+  const map = {a:"A", b:"B", c:"C", d:"D", e:"E"};
+  const k = map[String(e.key).toLowerCase()];
+  if(k && (q.t === "single" || q.t === "multi")){ judgePick(q, k); }
+});
+
+/* ---------------- 题目跳转 ---------------- */
+function openJump(){
+  cancelAutoNext();
+  renderJump();
+  const sh = $("jumpSheet");
+  if(sh) sh.style.display = "";
+}
+function closeJump(){
+  const sh = $("jumpSheet");
+  if(sh) sh.style.display = "none";
+}
+function renderJump(){
+  const done = S.deck.filter(id => S.ans[id] && S.ans[id].done);
+  const okc = done.filter(id => S.ans[id].ok).length;
+  $("jumpMeta").textContent = `已答 ${done.length} / ${S.deck.length} · 正确 ${okc}`;
+  $("jumpGrid").innerHTML = S.deck.map((id, i) => {
+    const a = S.ans[id];
+    let cls = "jump-cell";
+    if(a && a.done) cls += a.ok ? " ok" : " bad";
+    if(i === S.idx) cls += " cur";
+    return `<button class="${cls}" data-jump="${i}">${i + 1}</button>`;
+  }).join("");
+}
+
+/* ---------------- 结算 ---------------- */
+function finish(){
+  clearSession(); lastSession = null;
+  if(S.study){ showScreen("home"); renderHome(); toast("学习模式结束"); return; }
+  const total = S.deck.length;
+  const doneIds = S.deck.filter(id => S.ans[id] && S.ans[id].done);
+  const correct = doneIds.filter(id => S.ans[id].ok).length;
+  const rate = doneIds.length ? Math.round(correct / doneIds.length * 100) : 0;
+  $("sumAnswered").textContent = doneIds.length + " / " + total;
+  $("sumCorrect").textContent = correct;
+  $("sumWrong").textContent = doneIds.length - correct;
+  $("sumRate").textContent = rate + "%";
+  $("ring").style.setProperty("--p", rate);
+  $("sumTip").textContent = rate >= 90 ? "状态不错，可以挑战更高难度。" : rate >= 60 ? "基础还在，错题过一遍再练。" : "错题已收录，建议先看错题本。";
+  showScreen("summary");
+}
+
+/* ---------------- 错题本 ---------------- */
+function renderWrong(){
+  const ids = Object.keys(store.wrong).sort((a, b) => (store.wrong[b].ts || 0) - (store.wrong[a].ts || 0));
+  $("wrongSub").textContent = `共 ${ids.length} 题 · 只有手动移除才会消失`;
+  if(!ids.length){
+    $("wlist").innerHTML = `<div class="empty"><div class="big">✓</div>错题本是空的<br><span style="font-size:12.5px">答错的题会自动收进这里</span></div>`;
+    return;
+  }
+  $("wlist").innerHTML = ids.map(id => {
+    const q = BY_ID.get(id);
+    if(!q) return "";
+    const w = store.wrong[id];
+    return `<div class="witem">
+      <div class="top">
+        <span class="badge t">${TYPE_LABEL[q.t]}</span>
+        <span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>
+        ${q.kp ? `<span class="badge">${esc(q.kp)}</span>` : ""}
+        ${w.n > 1 ? `<span class="badge d5">错 ${w.n} 次</span>` : ""}
+        ${w.ok ? `<span class="badge d1">已答对</span>` : ""}
+      </div>
+      <div class="q">${displayStem(q)}</div>
+      <div class="a">${esc(answerLine(q))}</div>
+      <div class="acts">
+        <button data-wtoggle="1">展开/收起答案</button>
+        <button class="del" data-wdel="${esc(id)}">移出错题本</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function practiceWrong(){
+  const ids = Object.keys(store.wrong);
+  if(!ids.length){ toast("错题本是空的，先去练几题吧"); return; }
+  startQuiz(shuffle(ids), true);
+}
+
+/* ---------------- 收藏夹 ---------------- */
+function toggleFav(q){
+  if(store.fav[q.id]){ delete store.fav[q.id]; toast("已取消收藏"); }
+  else { store.fav[q.id] = { ts: Date.now() }; toast("已收藏，可在收藏夹里反复看"); }
+  saveStore();
+  const btn = document.querySelector('[data-act="fav"]');
+  if(btn){
+    const on = !!store.fav[q.id];
+    btn.classList.toggle("on", on);
+    btn.textContent = on ? "★ 已收藏" : "☆ 收藏";
+    btn.setAttribute("aria-pressed", String(on));
+  }
+}
+
+function renderFav(){
+  const ids = Object.keys(store.fav).sort((a, b) => (store.fav[b].ts || 0) - (store.fav[a].ts || 0));
+  $("favSub").textContent = `共 ${ids.length} 题 · 答题时点右上角 ☆ 即可收藏`;
+  if(!ids.length){
+    $("flist").innerHTML = `<div class="empty"><div class="big">☆</div>收藏夹还是空的<br><span style="font-size:12.5px">答题时点题目右上角“收藏”，这里就会存下来</span></div>`;
+    return;
+  }
+  $("flist").innerHTML = ids.map(id => {
+    const q = BY_ID.get(id);
+    if(!q) return "";
+    return `<div class="witem">
+      <div class="top">
+        <span class="badge t">${TYPE_LABEL[q.t]}</span>
+        <span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>
+        ${q.kp ? `<span class="badge">${esc(q.kp)}</span>` : ""}
+      </div>
+      <div class="q">${displayStem(q)}</div>
+      <div class="a">${esc(answerLine(q))}</div>
+      <div class="acts">
+        <button data-wtoggle="1">展开/收起答案</button>
+        <button class="del" data-fdel="${esc(id)}">取消收藏</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function practiceFav(){
+  const ids = Object.keys(store.fav);
+  if(!ids.length){ toast("收藏夹是空的，先去答题时点收藏吧"); return; }
+  startQuiz(shuffle(ids), false);
+}
+
+/* ---------------- 搜索 ---------------- */
+let searchResults = [];
+
+function openSearch(){
+  showScreen("search");
+  const inp = $("searchInput");
+  if(inp){ inp.value = ""; }
+  renderSearch("");
+  if(inp) setTimeout(() => inp.focus(), 30);
+}
+
+function renderSearch(term){
+  const t = String(term || "").trim().replace(/^#/, "");
+  const box = $("slist");
+  if(!t){
+    $("searchSub").textContent = "输入题干关键词，或直接输入题号（如 12）";
+    box.innerHTML = `<div class="empty"><div class="big">🔍</div>输入关键词或题号开始搜索</div>`;
+    $("btnPracticeSearch").disabled = true;
+    $("btnPracticeSearch").textContent = "练习搜索结果";
+    searchResults = [];
+    return;
+  }
+  const isNum = /^\d+$/.test(t);
+  const low = t.toLowerCase();
+  const textHit = q => q.q.toLowerCase().includes(low) ||
+    (q.opts && q.opts.some(o => o.v && o.v.toLowerCase().includes(low)));
+  let hits;
+  if(isNum){
+    hits = BANK.filter(q => String(q.seq) === t);
+    if(!hits.length) hits = BANK.filter(textHit);
+  } else {
+    hits = BANK.filter(textHit);
+  }
+  searchResults = hits.filter(q => !store.hidden[q.id]).map(q => q.id);
+  $("searchSub").textContent = hits.length
+    ? (isNum ? `题号 ${t}：找到 ${hits.length} 题` : `找到 ${hits.length} 题`)
+    : "没有找到相关题目";
+  $("btnPracticeSearch").disabled = hits.length === 0;
+  $("btnPracticeSearch").textContent = hits.length ? `练习搜索结果（${hits.length} 题）` : "练习搜索结果";
+  if(!hits.length){
+    box.innerHTML = `<div class="empty"><div class="big">∅</div>没有找到，换个关键词或题号试试</div>`;
+    return;
+  }
+  const show = hits.slice(0, 80);
+  box.innerHTML = show.map(q => `<div class="witem">
+      <div class="top">
+        <span class="badge t">${TYPE_LABEL[q.t]}</span>
+        <span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>
+        <span class="badge">第 ${esc(q.seq)} 题</span>
+      </div>
+      <div class="q">${displayStem(q)}</div>
+      <div class="a">${esc(answerLine(q))}</div>
+      <div class="acts">
+        <button data-wtoggle="1">展开/收起答案</button>
+        <button data-search-open="${esc(q.id)}">单独练这题</button>
+      </div>
+    </div>`).join("") +
+    (hits.length > 80 ? `<div class="empty">只显示前 80 条（共 ${hits.length} 条），请把关键词写细一点</div>` : "");
+}
+
+function practiceSearch(){
+  if(!searchResults.length){ toast("先搜索出题目"); return; }
+  startQuiz(shuffle(searchResults.slice()), false);
+}
+
+/* ---------------- 隐藏与自动下一题 ---------------- */
+let autoTimer = null;
+
+function cancelAutoNext(){
+  if(autoTimer){ clearTimeout(autoTimer); autoTimer = null; }
+}
+
+function scheduleAutoNext(){
+  cancelAutoNext();
+  if(!store.autoNext || S.study) return;
+  autoTimer = setTimeout(() => {
+    autoTimer = null;
+    if(!$("scr-quiz").classList.contains("active")) return;
+    if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); }
+    else finish();
+  }, 1000);
+}
+
+function hideQuestion(q){
+  if(!q) return;
+  cancelAutoNext();
+  store.hidden[q.id] = Date.now();
+  if(store.wrong) delete store.wrong[q.id];
+  if(store.fav) delete store.fav[q.id];
+  saveStore();
+  toast("已隐藏，以后不会再出现");
+  if($("scr-quiz").classList.contains("active")){
+    if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); }
+    else finish();
+  }
+  renderHome();
+}
+
+function restoreHidden(id){
+  delete store.hidden[id];
+  saveStore();
+  renderHidden();
+  renderHome();
+  toast("已恢复");
+}
+
+function restoreAllHidden(){
+  if(!Object.keys(store.hidden).length){ toast("没有隐藏的题目"); return; }
+  if(!confirm("确定把所有隐藏的题都恢复吗？")) return;
+  store.hidden = {};
+  saveStore();
+  renderHidden();
+  renderHome();
+  toast("已全部恢复");
+}
+
+function renderHidden(){
+  const ids = Object.keys(store.hidden).sort((a, b) => (store.hidden[b] || 0) - (store.hidden[a] || 0));
+  $("hiddenSub").textContent = `已隐藏 ${ids.length} 题 · 恢复后会重新出现在练习和搜索里`;
+  if(!ids.length){
+    $("hlist").innerHTML = `<div class="empty"><div class="big">✓</div>没有隐藏的题目<br><span style="font-size:12.5px">答题时点“✕ 不再显示”，题目就会收进这里</span></div>`;
+    return;
+  }
+  $("hlist").innerHTML = ids.map(id => {
+    const q = BY_ID.get(id);
+    if(!q) return "";
+    return `<div class="witem">
+      <div class="top">
+        <span class="badge t">${TYPE_LABEL[q.t]}</span>
+        <span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>
+        <span class="badge">第 ${esc(q.seq)} 题</span>
+      </div>
+      <div class="q">${displayStem(q)}</div>
+      <div class="acts"><button data-hrestore="${esc(id)}">恢复显示</button></div>
+    </div>`;
+  }).join("");
+}
+
+/* ---------------- 初始化 ---------------- */
+S.types = new Set(ALL_TYPES);
+S.kps = new Set(uniqueKps().map(([k]) => k));
+S.diffs = new Set(ALL_DIFFS);
+renderHome();
+showScreen("home");
+</script>
+</body>
+</html>

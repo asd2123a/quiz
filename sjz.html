@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef3ff">
+<title>石家庄市轨道交通管理条例 · 题库刷题</title>
+<style>
+  :root{
+    --bg:#f2f5fb; --card:#ffffff; --ink:#18202f; --muted:#68738a;
+    --brand:#2b5bd7; --brand2:#1e40af; --ok:#0f9d58; --bad:#e5484d;
+    --line:#e4e9f4; --chip:#f7f9fe; --shadow:0 10px 30px rgba(23,43,99,.07);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 500px at 50% -160px,#dfe8ff 0%,rgba(223,232,255,0) 70%), var(--bg);
+    background-repeat:no-repeat;
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    font-size:16px; line-height:1.6;
+    min-height:100vh; min-height:100dvh;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .app{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+  .screen{display:none;animation:fade .22s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .hero{padding:10px 2px 16px}
+  .kicker{font-size:12px;letter-spacing:.18em;color:var(--brand);font-weight:700}
+  h1{font-size:27px;line-height:1.25;margin:6px 0 8px;letter-spacing:-.3px}
+  .sub{margin:0;color:var(--muted);font-size:13.5px;line-height:1.8}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:19px;letter-spacing:-.4px}
+  .stat span{font-size:11.5px;color:var(--muted)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 16px 18px;box-shadow:var(--shadow)}
+  .panel-title{font-size:13px;font-weight:700;color:#3d475c;margin:14px 0 8px}
+  .panel-title:first-child{margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:var(--chip);color:#4c576d;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:500;cursor:pointer;transition:.15s}
+  .chip.on{background:#e7efff;border-color:#b6c9fb;color:var(--brand2);font-weight:700}
+  .chip small{font-size:11px;font-weight:500;margin-left:4px;color:#7d8798;vertical-align:baseline}
+  .seg{display:inline-flex;background:#eef2fc;border-radius:12px;padding:3px;gap:3px}
+  .seg button{border:0;background:transparent;padding:8px 18px;border-radius:10px;font-size:14px;color:#5a6478;font-weight:600;cursor:pointer}
+  .seg button.on{background:#fff;color:var(--brand2);box-shadow:0 2px 8px rgba(23,43,99,.1)}
+  .btn{border:0;border-radius:14px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .08s, filter .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .btn:active{transform:scale(.985)}
+  .btn.primary{width:100%;height:52px;margin-top:18px;color:#fff;background:linear-gradient(180deg,#3d72ea,#2453c9);box-shadow:0 12px 24px rgba(43,91,215,.26)}
+  .btn.ghost{height:46px;padding:0 16px;background:#fff;border:1px solid var(--line);color:#3d475c;font-size:14.5px}
+  .btn.danger{height:46px;padding:0 16px;background:#fff;border:1px solid #f3cccc;color:#c33}
+  .btn.light{height:44px;padding:0 18px;background:#eef2fc;color:var(--brand2);font-size:14.5px}
+  .btn[disabled]{opacity:.45;pointer-events:none}
+  .row{display:flex;gap:10px;align-items:center}
+  .row.gap{margin-top:10px}
+  .row.gap .btn{flex:1}
+  .pill{display:inline-block;min-width:20px;padding:1px 6px;border-radius:999px;background:#ff5d5d;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+  .pill.zero{background:#cfd6e6}
+  /* ---------- quiz ---------- */
+  .topbar{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+  .icon-btn{width:40px;height:40px;flex:0 0 40px;border-radius:12px;border:1px solid var(--line);background:#fff;color:#3d475c;font-size:17px;cursor:pointer}
+  .progress{flex:1;min-width:0}
+  .bar{height:7px;border-radius:99px;background:#e2e8f6;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4b7bf0,#2b5bd7);transition:width .25s}
+  .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+  #scr-quiz{padding-bottom:96px}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:var(--shadow)}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .badge{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:8px;background:#eef2fc;color:#4a5b86}
+  .badge.t{background:#e8efff;color:#2453c9}
+  .badge:empty{display:none}
+  .badge.d1{background:#e9f8ef;color:#0b7a43}
+  .badge.d2{background:#eff7df;color:#5b7a12}
+  .badge.d3{background:#fff5e5;color:#a86400}
+  .badge.d4{background:#ffe9dc;color:#b15400}
+  .badge.d5{background:#fdeaea;color:#b3261e}
+  .qhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .qhead .badges{margin-bottom:0;flex:1}
+  .fav-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#7a8398;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;transition:.15s}
+  .fav-btn.on{color:#b97900;border-color:#f0d59a;background:#fff8e8}
+  .qimg{display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px}
+  .stem{font-size:17px;line-height:1.85;letter-spacing:.1px;word-break:break-word}
+  .stem .no{color:var(--muted);font-weight:700;margin-right:4px}
+  .opts{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+  .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-size:15.5px;line-height:1.55;color:#25304a;cursor:pointer;transition:.15s}
+  .opt .letter{flex:0 0 26px;height:26px;border-radius:50%;background:#eef2fc;color:#4a5b86;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .opt .txt{flex:1;word-break:break-word}
+  .opt:hover{border-color:#c6d4f5}
+  .opt.picked{border-color:#2b5bd7;background:#eef3ff}
+  .opt.picked .letter{background:#2b5bd7;color:#fff}
+  .opt.correct{border-color:#0f9d58;background:#edf9f1}
+  .opt.correct .letter{background:#0f9d58;color:#fff}
+  .opt.wrong{border-color:#e5484d;background:#fdeeee}
+  .opt.wrong .letter{background:#e5484d;color:#fff}
+  .opt[disabled]{cursor:default}
+  .nw{white-space:nowrap}
+  .fill{border:0;border-bottom:1.5px solid #a9c0f0;background:transparent;border-radius:6px 6px 0 0;font-family:inherit;font-size:.95em;color:#1b2a4a;padding:0 6px 1px;margin:0 2px;text-align:center;outline:none;vertical-align:baseline;height:1.6em}
+  .fill:focus{border-bottom-color:#2b5bd7;background:#eef3ff}
+  .fill:focus{border-bottom-color:#2b5bd7;background:#e9f0ff}
+  .fill.ok{border-bottom-color:#0f9d58;background:#eaf8ef}
+  .fill.bad{border-bottom-color:#e5484d;background:#fdeeee}
+  .wide{width:100%;margin-top:14px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:15px;line-height:1.7;resize:vertical;min-height:56px;outline:none}
+  .wide:focus{border-color:#2b5bd7;background:#fbfcff}
+  .textarea{width:100%;margin-top:14px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:15px;line-height:1.7;resize:vertical;min-height:96px;outline:none}
+  .textarea:focus{border-color:#2b5bd7}
+  .fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.8;white-space:pre-wrap;word-break:break-word;animation:fade .18s}
+  .fb.ok{background:#edf9f1;border:1px solid #c8ecd6;color:#0a6b3d}
+  .fb.bad{background:#fdf0f0;border:1px solid #f5cfcf;color:#a8231f}
+  .fb.info{background:#f4f7ff;border:1px solid #dbe4fb;color:#2c4272}
+  .fb b{font-weight:800}
+  .fb .ans{margin-top:4px;color:inherit;opacity:.95}
+  .fb .hint{margin-top:6px;font-size:12.5px;opacity:.72}
+  .qbtns{display:flex;gap:10px;margin-top:16px}
+  .qbtns .btn{flex:1;height:48px;font-size:15.5px}
+  .navbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .navbar .inner{max-width:760px;margin:0 auto;display:flex;gap:10px}
+  .navbar .btn{flex:1;height:46px;font-size:15px;border:1px solid var(--line);background:#fff;color:#3d475c}
+  .navbar .btn.next{background:linear-gradient(180deg,#3d72ea,#2453c9);color:#fff;border:0;box-shadow:0 8px 18px rgba(43,91,215,.24)}
+  .navbar .btn[disabled]{opacity:.4;pointer-events:none}
+  .sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+  .sheet-mask{position:absolute;inset:0;background:rgba(16,24,40,.42)}
+  .sheet-panel{position:relative;width:100%;max-width:760px;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:72vh;overflow:auto;box-shadow:0 -12px 40px rgba(16,24,40,.18)}
+  .sheet-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .sheet-head b{font-size:16px}
+  .sheet-head span{color:var(--muted);font-size:12.5px;flex:1}
+  .jump-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+  .jump-cell{height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#4a5568;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
+  .jump-cell.ok{background:#e9f8ef;border-color:#bfe8cd;color:#0b7a43}
+  .jump-cell.bad{background:#fdeeee;border-color:#f3cccc;color:#b3261e}
+  .jump-cell.cur{outline:2px solid #2b5bd7;outline-offset:1px}
+  /* ---------- summary ---------- */
+  .sumcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 18px;text-align:center;box-shadow:var(--shadow)}
+  .ring{width:132px;height:132px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--p)*1%), #e8edf9 0);position:relative}
+  .ring::after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+  .ring .v{position:relative;z-index:1;font-size:28px;font-weight:800;letter-spacing:-1px}
+  .ring .v small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.08em}
+  .sumgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 4px}
+  .sumgrid div{background:#f7f9fe;border-radius:12px;padding:9px 4px}
+  .sumgrid b{display:block;font-size:18px}
+  .sumgrid span{font-size:11.5px;color:var(--muted)}
+  /* ---------- wrong book ---------- */
+  .whead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:4px 2px 14px}
+  .whead h2{margin:0;font-size:22px;letter-spacing:-.3px}
+  .whead p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+  .wlist{display:flex;flex-direction:column;gap:10px}
+  .witem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+  .witem .top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+  .witem .q{font-size:15px;line-height:1.7;word-break:break-word}
+  .witem .q .ph{display:inline-block;width:4em;height:.9em;border-bottom:1.5px solid #c3d2ef;vertical-align:middle;margin:0 3px}
+  .witem .a{margin-top:10px;padding:10px 12px;background:#f6f8fe;border-radius:10px;font-size:14px;line-height:1.75;white-space:pre-wrap;display:none;word-break:break-word}
+  .witem.open .a{display:block}
+  .witem .acts{display:flex;gap:8px;margin-top:10px}
+  .witem .acts button{border:0;background:#f1f4fc;color:#55627d;border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .witem .acts button.del{background:#fdf0f0;color:#c33}
+  .empty{text-align:center;color:var(--muted);padding:56px 12px;font-size:14px}
+  .empty .big{font-size:40px;margin-bottom:10px}
+  .toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);background:rgba(24,32,47,.94);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:86vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .foot{text-align:center;color:#9aa4b8;font-size:11.5px;margin-top:18px;line-height:1.9}
+  .resume{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #cfdcfa;border-radius:16px;padding:12px 14px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .resume-info{flex:1;min-width:0}
+  .resume-info b{display:block;font-size:14.5px}
+  .resume-info span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .resume-acts{display:flex;gap:8px;flex:0 0 auto}
+  .resume-acts .btn{height:38px;padding:0 14px;font-size:13.5px}
+  .search-input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit;outline:none;background:#fff;color:var(--ink)}
+    .search-input:focus{border-color:#2b5bd7;box-shadow:0 0 0 4px rgba(43,91,215,.08)}
+  .qacts{display:flex;gap:6px;flex:0 0 auto}
+  .hide-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#8a93a8;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
+  .hide-btn:active{background:#f6f8fe}
+  @media (max-width:420px){
+    h1{font-size:23px}
+    .stem{font-size:16px}
+    .stats{gap:6px}
+    .stat b{font-size:17px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= 首页 ================= -->
+  <section id="scr-home" class="screen active">
+    <div class="hero">
+      <div class="kicker">石家庄轨道公司 · 管理条例题库</div>
+      <h1>理论考试刷题</h1>
+      <p class="sub" id="bankSummary"></p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stTotal">0</b><span>题库总题</span></div>
+      <div class="stat"><b id="stDone">0</b><span>累计答题</span></div>
+      <div class="stat"><b id="stRate">—</b><span>正确率</span></div>
+      <div class="stat"><b id="stWrong">0</b><span>错题本</span></div>
+    </div>
+
+    <div class="resume" id="resumeBox" style="display:none">
+      <div class="resume-info"><b>上次练习还没做完</b><span id="resumeMeta"></span></div>
+      <div class="resume-acts">
+        <button class="btn" data-act="resume">继续</button>
+        <button class="btn ghost" data-act="discard">放弃</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">题型</div>
+      <div class="chips" id="chipsTypes"></div>
+      <div class="panel-title">题量</div>
+      <div class="chips" id="chipsCount"></div>
+      <div class="panel-title">出题顺序</div>
+      <div class="seg" id="segOrder">
+        <button data-order="seq" class="on">顺序</button>
+        <button data-order="rand">随机</button>
+      </div>
+      <div class="panel-title">模式</div>
+      <div class="seg" id="segMode">
+        <button data-mode="practice" class="on">练习模式</button>
+        <button data-mode="study">学习模式（直接看答案）</button>
+      </div>
+      <div class="panel-title">答对后</div>
+      <div class="seg" id="segAuto">
+        <button data-auto="1" class="on">1 秒自动下一题</button>
+        <button data-auto="0">停在本页</button>
+      </div>
+      <button class="btn primary" id="btnStart">开始答题</button>
+      <button class="btn ghost" id="btnSearch" style="width:100%;margin-top:10px">🔍 搜索题目（题干 / 题号）</button>
+      <button class="btn ghost" id="btnHidden" style="width:100%;margin-top:8px;color:#8a93a8">已隐藏 <span id="hiddenCount">0</span> 题</button>
+      <div class="row gap">
+        <button class="btn ghost" id="btnWrongHome">错题本 <span class="pill zero" id="wrongCount">0</span></button>
+        <button class="btn ghost" id="btnFavHome">收藏夹 <span class="pill zero" id="favCount">0</span></button>
+      </div>
+      <button class="btn ghost" id="btnReset" style="width:100%;margin-top:8px;color:#8a93a8">重置全部数据</button>
+    </div>
+
+    <div class="foot">答案来自原题库 · 数据保存在本机浏览器 · 可离线使用</div>
+  </section>
+
+  <!-- ================= 答题 ================= -->
+  <section id="scr-quiz" class="screen">
+    <div class="topbar">
+      <button class="icon-btn" data-act="home" title="返回首页">←</button>
+      <div class="progress">
+        <div class="bar"><i id="pbar"></i></div>
+        <div class="meta"><span id="pnum">1 / 1</span><span id="prate">正确 0</span></div>
+      </div>
+      <button class="icon-btn" data-act="jump" title="跳转题目">☰</button>
+      <button class="icon-btn" data-act="finish" title="结束本次练习">✓</button>
+    </div>
+    <div id="qcard" class="qcard"></div>
+
+    <div id="jumpSheet" class="sheet" style="display:none">
+      <div class="sheet-mask" data-act="closeJump"></div>
+      <div class="sheet-panel">
+        <div class="sheet-head">
+          <b>跳转题目</b><span id="jumpMeta"></span>
+          <button class="icon-btn" data-act="closeJump" style="width:34px;height:34px;flex:0 0 34px">✕</button>
+        </div>
+        <div class="jump-grid" id="jumpGrid"></div>
+      </div>
+    </div>
+    <div class="navbar">
+      <div class="inner">
+        <button class="btn" data-act="prev">上一题</button>
+        <button class="btn next" data-act="next">下一题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 结算 ================= -->
+  <section id="scr-summary" class="screen">
+    <div class="sumcard">
+      <div class="kicker">本次练习完成</div>
+      <div class="ring" id="ring" style="--p:0"><div class="v"><span id="sumRate">0%</span><small>正确率</small></div></div>
+      <div class="sumgrid">
+        <div><b id="sumAnswered">0</b><span>已答</span></div>
+        <div><b id="sumCorrect">0</b><span>答对</span></div>
+        <div><b id="sumWrong">0</b><span>答错</span></div>
+      </div>
+      <p class="sub" id="sumTip" style="margin-top:12px"></p>
+      <div class="row gap" style="margin-top:18px">
+        <button class="btn ghost" data-act="home">回首页</button>
+        <button class="btn light" data-act="wrong">看错题本</button>
+      </div>
+      <button class="btn ghost" style="width:100%;margin-top:10px" data-act="again">再练一遍</button>
+    </div>
+  </section>
+
+  <!-- ================= 错题本 ================= -->
+  <section id="scr-wrong" class="screen">
+    <div class="whead">
+      <div>
+        <h2>错题本</h2>
+        <p id="wrongSub">共 0 题</p>
+      </div>
+      <button class="icon-btn" data-act="home" title="返回首页">←</button>
+    </div>
+    <div class="row gap" style="margin:0 0 14px">
+      <button class="btn ghost" style="flex:1" data-act="practiceWrong">开始错题练习</button>
+      <button class="btn danger" style="flex:0 0 auto" data-act="clearWrong">清空</button>
+    </div>
+    <div id="wlist" class="wlist"></div>
+  </section>
+
+  <!-- ================= 收藏夹 ================= -->
+  <section id="scr-fav" class="screen">
+    <div class="whead">
+      <div>
+        <h2>收藏夹</h2>
+        <p id="favSub">共 0 题</p>
+      </div>
+      <button class="icon-btn" data-act="home" title="返回首页">←</button>
+    </div>
+    <div class="row gap" style="margin:0 0 14px">
+      <button class="btn ghost" style="flex:1" data-act="practiceFav">开始收藏练习</button>
+      <button class="btn danger" style="flex:0 0 auto" data-act="clearFav">清空</button>
+    </div>
+    <div id="flist" class="wlist"></div>
+  </section>
+
+  <!-- ================= 搜索 ================= -->
+  <section id="scr-search" class="screen">
+    <div class="whead">
+      <div>
+        <h2>搜索题目</h2>
+        <p id="searchSub">输入题干关键词，或直接输入题号（如 12）</p>
+      </div>
+      <button class="icon-btn" data-act="home" title="返回首页">←</button>
+    </div>
+    <input id="searchInput" class="search-input" placeholder="输入关键词，或题号，例如：变压器 / 12" autocomplete="off" spellcheck="false">
+    <div class="row gap" style="margin:10px 0 14px">
+      <button class="btn ghost" style="flex:1" id="btnPracticeSearch" data-act="practiceSearch" disabled>练习搜索结果</button>
+    </div>
+    <div id="slist" class="wlist"></div>
+  </section>
+
+  <!-- ================= 已隐藏 ================= -->
+  <section id="scr-hidden" class="screen">
+    <div class="whead">
+      <div>
+        <h2>已隐藏</h2>
+        <p id="hiddenSub">隐藏的题不会再出现在练习和搜索里</p>
+      </div>
+      <button class="icon-btn" data-act="home" title="返回首页">←</button>
+    </div>
+    <div class="row gap" style="margin:0 0 14px">
+      <button class="btn ghost" style="flex:1" data-act="restoreAll">全部恢复</button>
+    </div>
+    <div id="hlist" class="wlist"></div>
+  </section>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const BANK = [{"id":"single-1","t":"single","seq":"1","kp":"","d":"","q":"石家庄市轨道交通管理条例属于__（　）__","a":"B","opts":[{"k":"A","v":"法律"},{"k":"B","v":"地方性法规"},{"k":"C","v":"政府规章"},{"k":"D","v":"其他规范性文件"}]},{"id":"single-2","t":"single","seq":"2","kp":"","d":"","q":"负责轨道交通规划、建设、运营和安全等管理工作的机构是__（　）__","a":"C","opts":[{"k":"A","v":"市交通运输局"},{"k":"B","v":"市住建局"},{"k":"C","v":"市轨道交通管理机构"},{"k":"D","v":"市轨道交通经营单位"}]},{"id":"single-3","t":"single","seq":"3","kp":"","d":"","q":"轨道交通经营单位由__（　）__依法确定，并依照本条例的授权实施行政处罚。","a":"D","opts":[{"k":"A","v":"市城乡规划局"},{"k":"B","v":"市交通运输局"},{"k":"C","v":"市国土局"},{"k":"D","v":"市人民政府"}]},{"id":"single-4","t":"single","seq":"4","kp":"","d":"","q":"轨道交通线网规划、用地控制规划由__（　）__会同市城乡规划行政主管部门组织编制，报市人民政府批准。","a":"B","opts":[{"k":"A","v":"轨道交通经营单位"},{"k":"B","v":"市轨道交通管理机构"},{"k":"C","v":"市国土局"},{"k":"D","v":"市发改委"}]},{"id":"single-5","t":"single","seq":"5","kp":"","d":"","q":"轨道交通建设规划由__（　）__会同市发展和改革、城乡规划等部门组织编制，按照规定程序报国家有关部门审批。","a":"B","opts":[{"k":"A","v":"轨道交通经营单位"},{"k":"B","v":"市轨道交通管理机构"},{"k":"C","v":"市国土局"},{"k":"D","v":"市住建局"}]},{"id":"single-6","t":"single","seq":"6","kp":"","d":"","q":"轨道交通年度建设计划和相关专项规划由__（　）__编制。","a":"B","opts":[{"k":"A","v":"轨道交通经营单位"},{"k":"B","v":"市轨道交通管理机构"},{"k":"C","v":"市国土局"},{"k":"D","v":"市住建局"}]},{"id":"single-7","t":"single","seq":"7","kp":"","d":"","q":"编制轨道交通规划，应当合理布局，统筹安排轨道交通不同线路之间，轨道交通与铁路、航空、公路和城市其他公共交通之间的换乘衔接，预留__（　）__用地。","a":"A","opts":[{"k":"A","v":"公共设施和紧急疏散"},{"k":"B","v":"摆摊设点"},{"k":"C","v":"广告宣传"},{"k":"D","v":"文娱活动"}]},{"id":"single-8","t":"single","seq":"8","kp":"","d":"","q":"轨道交通规划一经批准，不得擅自变更；确需变更的，应当__（　）__报批。","a":"A","opts":[{"k":"A","v":"按照原审批程序"},{"k":"B","v":"向住建部门"},{"k":"C","v":"向发改部门"},{"k":"D","v":"向国土部门"}]},{"id":"single-9","t":"single","seq":"9","kp":"","d":"","q":"市城乡规划、国土资源行政主管部门应当严格管理轨道交通设施用地控制规划范围内的土地，控制建设其他项目，确需新建、改建、扩建建（构）筑物以及其他市政公用设施的，应当书面征询的__（　）__意见。","a":"B","opts":[{"k":"A","v":"轨道交通经营单位"},{"k":"B","v":"市轨道交通管理机构"},{"k":"C","v":"市国土局"},{"k":"D","v":"市住建局"}]},{"id":"single-10","t":"single","seq":"10","kp":"","d":"","q":"轨道交通沿线及设施周边用地尚未出让或者划拨的，市城乡规划行政主管部门","a":"C","opts":[{"k":"A","v":"经交通部门同意后再行出让或划拨"},{"k":"B","v":"经发改部门同意后再行出让或划拨"},{"k":"C","v":"应当将整体设计要求纳入规划条件"},{"k":"D","v":"不得将整体设计要求纳入规划条件"}]},{"id":"single-11","t":"single","seq":"11","kp":"","d":"","q":"已经出让或者划拨的，建设项目因与轨道交通的出入口、地下空间、通风亭、冷却塔等设施整体设计造成建筑面积增加，可不计入土地出让合同约定或者规划条件规定的__（　）__计算范围。","a":"D","opts":[{"k":"A","v":"建筑密度"},{"k":"B","v":"建筑高度"},{"k":"C","v":"绿地率"},{"k":"D","v":"容积率"}]},{"id":"single-12","t":"single","seq":"12","kp":"","d":"","q":"城市规划确定的轨道交通设施用地，不得随意改变用途；确需改变用途的，应当__（　）__","a":"A","opts":[{"k":"A","v":"按照法定程序报批"},{"k":"B","v":"向规划部门报批"},{"k":"C","v":"向国土部门报批"},{"k":"D","v":"向发改部门报批"}]},{"id":"single-13","t":"single","seq":"13","kp":"","d":"","q":"轨道交通设施用地由市、县级人民政府以__（　）__方式供应。","a":"C","opts":[{"k":"A","v":"公开出让"},{"k":"B","v":"协议出让"},{"k":"C","v":"划拨"},{"k":"D","v":"作价入股"}]},{"id":"single-14","t":"single","seq":"14","kp":"","d":"","q":"轨道交通建设用地使用权实行地表、地上、地下立体分层登记制度，由__（　）__办理相关手续。","a":"D","opts":[{"k":"A","v":"城乡规划部门"},{"k":"B","v":"交通运输部门"},{"k":"C","v":"住建部门"},{"k":"D","v":"国土资源行政主管部门"}]},{"id":"single-15","t":"single","seq":"15","kp":"","d":"","q":"市人民政府根据轨道交通发展需要设立的轨道交通专项资金，并实行专账核算，不得挪用。专项资金使用接受_（　）___等部门的监督。","a":"C","opts":[{"k":"A","v":"市国土、规划"},{"k":"B","v":"市发改、住建"},{"k":"C","v":"市财政、审计"},{"k":"D","v":"市园林、交通"}]},{"id":"single-16","t":"single","seq":"16","kp":"","d":"","q":"__（　）__个人和组织依法投资轨道交通的建设和运营。","a":"C","opts":[{"k":"A","v":"奖励"},{"k":"B","v":"不允许"},{"k":"C","v":"鼓励"},{"k":"D","v":"不鼓励"}]},{"id":"single-17","t":"single","seq":"17","kp":"","d":"","q":"经市人民政府批准，在城乡规划确定的轨道交通用地范围及空间内，__（　）__可以进行资源综合开发，其收益应当用于轨道交通建设。","a":"A","opts":[{"k":"A","v":"轨道交通经营单位"},{"k":"B","v":"市轨道交通管理机构"},{"k":"C","v":"市国土局"},{"k":"D","v":"市住建局"}]},{"id":"single-18","t":"single","seq":"18","kp":"","d":"","q":"轨道交通站点周边建（构）筑物需要与轨道交通连通的，其所有权人应当征得__（　）__同意，并承担相关费用。","a":"A","opts":[{"k":"A","v":"轨道交通经营单位"},{"k":"B","v":"市轨道交通管理机构"},{"k":"C","v":"市国土局"},{"k":"D","v":"市住建局"}]},{"id":"single-19","t":"single","seq":"19","kp":"","d":"","q":"规划为经营性用途的土地，涉及轨道交通项目安全的，可以采取__（　）__方式出让，按照综合条件最佳者得的原则确定受让人。","a":"A","opts":[{"k":"A","v":"招标"},{"k":"B","v":"拍卖"},{"k":"C","v":"挂牌"},{"k":"D","v":"协议"}]},{"id":"single-20","t":"single","seq":"20","kp":"","d":"","q":"轨道交通参建单位应当采取__（　）__，减少和防止轨道交通对上方、周围已有建（构）筑物和市政基础设施的影响和危害。","a":"B","opts":[{"k":"A","v":"环保措施"},{"k":"B","v":"安全防范措施"},{"k":"C","v":"卫生措施"},{"k":"D","v":"监督措施"}]},{"id":"single-21","t":"single","seq":"21","kp":"","d":"","q":"轨道交通建设需要移植树木或者占用绿地的，轨道交通经营单位应当组织__（　）__等部门共同论证并优化方案。","a":"B","opts":[{"k":"A","v":"市发改"},{"k":"B","v":"市园林"},{"k":"C","v":"市规划"},{"k":"D","v":"市住建"}]},{"id":"single-22","t":"single","seq":"22","kp":"","d":"","q":"轨道交通建设需要移植树木或者占用绿地的，市园林行政主管部门负责组织树木移植和绿地恢复工作，所需费用由__（　）__承担。","a":"A","opts":[{"k":"A","v":"轨道交通经营单位"},{"k":"B","v":"市园林部门"},{"k":"C","v":"市国土部门"},{"k":"D","v":"市住建部门"}]},{"id":"single-23","t":"single","seq":"23","kp":"","d":"","q":"轨道交通建设需要迁移市政基础设施的，产权单位应当按照轨道交通经营单位要求完成迁移，除另有约定外，所需费用由__（　）__承担。","a":"A","opts":[{"k":"A","v":"轨道交通经营单位"},{"k":"B","v":"产权单位"},{"k":"C","v":"市国土部门"},{"k":"D","v":"市住建部门"}]},{"id":"single-24","t":"single","seq":"24","kp":"","d":"","q":"轨道交通建设需要迁移市政基础设施的，因产权单位或者规划要求提高现行标准或者增加相关管线容量、数量的，增加的费用由__（　）__承担。","a":"B","opts":[{"k":"A","v":"轨道交通经营单位"},{"k":"B","v":"产权单位"},{"k":"C","v":"市国土部门"},{"k":"D","v":"市住建部门"}]},{"id":"single-25","t":"single","seq":"25","kp":"","d":"","q":"轨道交通经营单位应当合理安排施工场地，压缩围挡面积，减少或避免轨道交通工程施工对城市交通造成的影响。确需占用路面的，轨道交通经营单位应当向__（　）__报告。____应当组织制定交通疏解方案，并提前在公众媒体上发布。","a":"C","opts":[{"k":"A","v":"市规划部门"},{"k":"B","v":"市发改部门"},{"k":"C","v":"公安机关交通管理部门"},{"k":"D","v":"市住建部门"}]},{"id":"single-26","t":"single","seq":"26","kp":"","d":"","q":"轨道交通经营单位应当收集、整理工程档案，工程验收合格后及时移交__（　）__。","a":"C","opts":[{"k":"A","v":"市规划部门"},{"k":"B","v":"市发改部门"},{"k":"C","v":"市城乡建设档案管理机构"},{"k":"D","v":"市住建部门"}]},{"id":"single-27","t":"single","seq":"27","kp":"","d":"","q":"因地质条件等特殊情况确需调整控制保护区和重点保护区范围的，由轨道交通经营单位提出方案，经市城乡规划行政主管部门审核，报__（　）__批准后执行。","a":"A","opts":[{"k":"A","v":"市人民政府"},{"k":"B","v":"市发改部门"},{"k":"C","v":"公安机关"},{"k":"D","v":"轨道交通经营单位"}]},{"id":"single-28","t":"single","seq":"28","kp":"","d":"","q":"地下车站和隧道结构外边线外侧__（　）__为轨道交通控制保护区。","a":"B","opts":[{"k":"A","v":"地下车站和隧道结构外边线外侧5米内；"},{"k":"B","v":"地下车站和隧道结构外边线外侧50米内；"},{"k":"C","v":"地下车站和隧道结构外边线外侧500米内；"},{"k":"D","v":"地下车站和隧道结构外边线外侧1000米内"}]},{"id":"single-29","t":"single","seq":"29","kp":"","d":"","q":"地下车站和隧道结构外边线外侧__（　）__为轨道交通重点保护区。","a":"A","opts":[{"k":"A","v":"地下车站和隧道结构外边线外侧5米内；"},{"k":"B","v":"地下车站和隧道结构外边线外侧50米内；"},{"k":"C","v":"地下车站和隧道结构外边线外侧500米内；"},{"k":"D","v":"地下车站和隧道结构外边线外侧1000米内"}]},{"id":"single-30","t":"single","seq":"30","kp":"","d":"","q":"在控制保护区内进行爆破、顶进等作业，对轨道交通建设、运营有较大影响的，安全防护方案应当通过__（　）__，并委托专业机构进行动态监测。","a":"D","opts":[{"k":"A","v":"规划报批"},{"k":"B","v":"轨道交通管理机构同意"},{"k":"C","v":"住建部门同意"},{"k":"D","v":"专家论证"}]},{"id":"single-31","t":"single","seq":"31","kp":"","d":"","q":"在控制保护区内进行爆破、顶进等作业，施工过程中对轨道交通设施造成损坏的，轨道交通经营单位负责按原技术标准恢复，所需费用由__（　）__承担。","a":"C","opts":[{"k":"A","v":"住建部门"},{"k":"B","v":"规划部门"},{"k":"C","v":"作业单位"},{"k":"D","v":"轨道交通经营单位"}]},{"id":"single-32","t":"single","seq":"32","kp":"","d":"","q":"重点保护区内不得进行与轨道交通工程无关的建设活动，__（　）__除外。","a":"B","opts":[{"k":"A","v":"经园林部门批准的园林工程"},{"k":"B","v":"经规划批准的市政工程"},{"k":"C","v":"经发改部门批准的住宅项目"},{"k":"D","v":"经住建部门批准的商业项目"}]},{"id":"single-33","t":"single","seq":"33","kp":"","d":"","q":"重点保护区内工程的施工方案由__（　）__会同有关行政主管部门组织论证，安全防护方案由作业单位会同轨道交通经营单位制定。","a":"D","opts":[{"k":"A","v":"国土部门"},{"k":"B","v":"规划部门"},{"k":"C","v":"住建部门"},{"k":"D","v":"市轨道交通管理机构"}]},{"id":"single-34","t":"single","seq":"34","kp":"","d":"","q":"高架线路桥下空间__（　）__非法占用。","a":"B","opts":[{"k":"A","v":"可以"},{"k":"B","v":"不得"},{"k":"C","v":"经批准可以"},{"k":"D","v":"允许"}]},{"id":"single-35","t":"single","seq":"35","kp":"","d":"","q":"轨道交通确需改变运营计划的，应提前报__（　）__批准，并向公众公告。","a":"A","opts":[{"k":"A","v":"市轨道交通管理机构"},{"k":"B","v":"轨道交通经营单位"},{"k":"C","v":"发改部门"},{"k":"D","v":"交通运输部门"}]},{"id":"single-36","t":"single","seq":"36","kp":"","d":"","q":"__（　）__应当加强对轨道交通设施的维护，定期检查，及时维修，确保轨道交通设施运行安全。","a":"B","opts":[{"k":"A","v":"市轨道交通管理机构"},{"k":"B","v":"轨道交通经营单位"},{"k":"C","v":"发改部门"},{"k":"D","v":"交通运输部门"}]},{"id":"single-37","t":"single","seq":"37","kp":"","d":"","q":"__（　）__应当对轨道交通设施关键部位和关键设备进行监测和评估，及时发现并消除安全隐患。沿线相关单位和个人应当予以支持和配合。","a":"A","opts":[{"k":"A","v":"轨道交通经营单位"},{"k":"B","v":"交通运输部门"},{"k":"C","v":"规划部门"},{"k":"D","v":"国土部门"}]},{"id":"single-38","t":"single","seq":"38","kp":"","d":"","q":"轨道交通控制保护区和重点保护区内地下管线，__（　）__应当定期巡查和维护，轨道交通经营单位应当予以配合，共享管线基本信息。","a":"D","opts":[{"k":"A","v":"发改部门"},{"k":"B","v":"人民政府"},{"k":"C","v":"规划部门"},{"k":"D","v":"其产权（管理）单位"}]},{"id":"single-39","t":"single","seq":"39","kp":"","d":"","q":"市轨道交通管理机构应当对轨道交通经营单位的__（　）__进行考核评估，及时公布考核评估结果，接受社会监督。","a":"A","opts":[{"k":"A","v":"服务质量"},{"k":"B","v":"安保人员"},{"k":"C","v":"列车情况"},{"k":"D","v":"乘车环境"}]},{"id":"single-40","t":"single","seq":"40","kp":"","d":"","q":"轨道交通票价实行__（　）__定价，票价应当符合本市经济社会发展水平。","a":"C","opts":[{"k":"A","v":"轨道交通经营单位"},{"k":"B","v":"交通运输部门"},{"k":"C","v":"政府"},{"k":"D","v":"市场"}]},{"id":"single-41","t":"single","seq":"41","kp":"","d":"","q":"轨道交通经营单位应当向市轨道交通管理机构定期报告__（　）__。调整运营计划需报市轨道交通管理机构备案。","a":"B","opts":[{"k":"A","v":"建设情况"},{"k":"B","v":"运营情况"},{"k":"C","v":"验收情况"},{"k":"D","v":"筹集资金情况"}]},{"id":"single-42","t":"single","seq":"42","kp":"","d":"","q":"轨道交通经营单位应当按照运营服务规范向乘客作出__（　）__。","a":"D","opts":[{"k":"A","v":"价格承诺"},{"k":"B","v":"安全建设承诺"},{"k":"C","v":"质量承诺"},{"k":"D","v":"服务承诺"}]},{"id":"single-43","t":"single","seq":"43","kp":"","d":"","q":"__（　）__应当建立、落实公共卫生管理制度，运营环境应当符合国家规定标准。","a":"A","opts":[{"k":"A","v":"轨道交通经营单位"},{"k":"B","v":"交通运输部门"},{"k":"C","v":"政府"},{"k":"D","v":"住建部门"}]},{"id":"single-44","t":"single","seq":"44","kp":"","d":"","q":"轨道交通经营单位应当在车站配备    （　）     ，车站工作人员应当掌握必要的急救知识和技能。","a":"C","opts":[{"k":"A","v":"母乳室"},{"k":"B","v":"化妆室"},{"k":"C","v":"急救箱"},{"k":"D","v":"更衣室"}]},{"id":"single-45","t":"single","seq":"45","kp":"","d":"","q":"轨道交通经营单位应当建立     （　）   ，公开投诉电话，接受乘客投诉。","a":"C","opts":[{"k":"A","v":"批评与自我批评制度"},{"k":"B","v":"安全质量监督制度"},{"k":"C","v":"投诉受理制度"},{"k":"D","v":"环境保护制度"}]},{"id":"single-46","t":"single","seq":"46","kp":"","d":"","q":"轨道交通经营单位对乘客投诉应当自受理之日起  （　）    个工作日内作出答复。","a":"D","opts":[{"k":"A","v":"3"},{"k":"B","v":"5"},{"k":"C","v":"7"},{"k":"D","v":"10"}]},{"id":"single-47","t":"single","seq":"47","kp":"","d":"","q":"投诉人对轨道交通经营单位的答复有异议的，可以向  （　）   投诉。","a":"B","opts":[{"k":"A","v":"轨道交通经营"},{"k":"B","v":"市轨道交通管理机构"},{"k":"C","v":"交通运输部门"},{"k":"D","v":"公安部门"}]},{"id":"single-48","t":"single","seq":"48","kp":"","d":"","q":"乘客应当遵守轨道交通乘客守则及相关规定，接受、配合__（　）_ 的管理，共同维护乘车秩序和环境卫生。","a":"A","opts":[{"k":"A","v":"轨道交通经营单位工作人员"},{"k":"B","v":"交通运输部门工作人员"},{"k":"C","v":"国土部门工作人员"},{"k":"D","v":"住建部门工作人员"}]},{"id":"single-49","t":"single","seq":"49","kp":"","d":"","q":"禁止进站的物品目录，由     （　）    会同市轨道交通管理机构公告。","a":"A","opts":[{"k":"A","v":"公安机关"},{"k":"B","v":"交通运输部门"},{"k":"C","v":"住建部门"},{"k":"D","v":"国土部门"}]},{"id":"single-50","t":"single","seq":"50","kp":"","d":"","q":"（　）     有权对乘客携带的物品进行安全检查。","a":"C","opts":[{"k":"A","v":"交通运输部门"},{"k":"B","v":"住建部门"},{"k":"C","v":"轨道交通经营单位"},{"k":"D","v":"规划部门"}]},{"id":"single-51","t":"single","seq":"51","kp":"","d":"","q":"（　）  应当加强对乘车秩序的管理。对违反规定的乘客，可以拒绝其进站、乘车。","a":"C","opts":[{"k":"A","v":"交通运输部门"},{"k":"B","v":"住建部门"},{"k":"C","v":"轨道交通经营单位"},{"k":"D","v":"规划部门"}]},{"id":"single-52","t":"single","seq":"52","kp":"","d":"","q":"轨道交通运营区域内设置广告和商业网点，在轨道交通设施范围内拍摄电影、电视剧或者广告等，应当征得  （　）   同意。","a":"C","opts":[{"k":"A","v":"交通运输部门"},{"k":"B","v":"住建部门"},{"k":"C","v":"轨道交通经营单位"},{"k":"D","v":"规划部门"}]},{"id":"single-53","t":"single","seq":"53","kp":"","d":"","q":"轨道交通运营区域内设置广告和商业网点的，    （　）   应当加强对其设施的安全检查和日常维护。","a":"A","opts":[{"k":"A","v":"广告和商业网点设置单位"},{"k":"B","v":"公安消防部门"},{"k":"C","v":"轨道交通经营单位"},{"k":"D","v":"安监部门"}]},{"id":"single-54","t":"single","seq":"54","kp":"","d":"","q":"市轨道交通管理机构应当指导和监督  （　）    的安全生产工作。","a":"B","opts":[{"k":"A","v":"国土部门"},{"k":"B","v":"轨道交通经营单位"},{"k":"C","v":"规划部门"},{"k":"D","v":"住建部门"}]},{"id":"single-55","t":"single","seq":"55","kp":"","d":"","q":"市人民政府应当组织有关行政主管部门和市轨道交通管理机构制定市轨道交通突发事件  （　）   ，建立应急处置联动机制。","a":"B","opts":[{"k":"A","v":"处理原则"},{"k":"B","v":"应急预案"},{"k":"C","v":"处理制度"},{"k":"D","v":"处理方法"}]},{"id":"single-56","t":"single","seq":"56","kp":"","d":"","q":"（　）   应当制定本单位的轨道交通建设、运营突发事件应急处置方案，报市轨道交通管理机构备案，并定期组织应急演练。","a":"B","opts":[{"k":"A","v":"市轨道交通管理机构"},{"k":"B","v":"轨道交通经营单位"},{"k":"C","v":"交通运输部门"},{"k":"D","v":"住建部门"}]},{"id":"single-57","t":"single","seq":"57","kp":"","d":"","q":"遇有突发事件，轨道交通经营单位应当启动应急预案，及时予以处置，同时向   （　）    及有关部门报告；相关行政主管部门应当按照各自职责做好应急处置工作；乘客应当支持配合应急处置工作。","a":"A","opts":[{"k":"A","v":"市轨道交通管理机构"},{"k":"B","v":"园林部门"},{"k":"C","v":"交通运输部门"},{"k":"D","v":"住建部门"}]},{"id":"single-58","t":"single","seq":"58","kp":"","d":"","q":"因轨道交通设施发生故障等因素影响运行时，轨道交通经营单位应当及时排除故障，尽快恢复运行。暂时无法恢复运行的，轨道交通经营单位应当组织乘客疏散和换乘，同时报告  （　）    ，并向公众公告。","a":"A","opts":[{"k":"A","v":"市轨道交通管理机构"},{"k":"B","v":"轨道交通经营单位"},{"k":"C","v":"交通运输部门"},{"k":"D","v":"住建部门"}]},{"id":"single-59","t":"single","seq":"59","kp":"","d":"","q":"因节假日、大型活动等原因造成客流量明显上升的，轨道交通经营单位应当      （　）       。","a":"C","opts":[{"k":"A","v":"暂停运行"},{"k":"B","v":"不采取措施"},{"k":"C","v":"及时增加运力"},{"k":"D","v":"及时减少运力"}]},{"id":"single-60","t":"single","seq":"60","kp":"","d":"","q":"发生轨道交通客流量激增等危及运营安全的情况时，轨道交通经营单位可以采取     （　）      等临时措施，确保运营安全。","a":"D","opts":[{"k":"A","v":"允许乘客进站"},{"k":"B","v":"拒绝乘客进站"},{"k":"C","v":"乘客不限量进站"},{"k":"D","v":"乘客限量进站"}]},{"id":"single-61","t":"single","seq":"61","kp":"","d":"","q":"轨道交通经营单位应当建立   （　）   制度，及时向社会发布运营突发事件信息、应急处置信息及接驳换乘信息，正确引导公众舆论，相关媒体应当予以支持和配合。","a":"A","opts":[{"k":"A","v":"信息发布"},{"k":"B","v":"环境保护"},{"k":"C","v":"投诉"},{"k":"D","v":"质量管理"}]},{"id":"single-62","t":"single","seq":"62","kp":"","d":"","q":"发生轨道交通事故后，市   （　）  和相关单位应当按照国家相关规定及时予以处置，并向有关部门报告。","a":"A","opts":[{"k":"A","v":"轨道交通管理机构"},{"k":"B","v":"国土部门"},{"k":"C","v":"交通运输部门"},{"k":"D","v":"住建部门"}]},{"id":"single-63","t":"single","seq":"63","kp":"","d":"","q":"轨道交通建设、运营造成他人伤亡的，   （　）   应当依法承担责任。","a":"A","opts":[{"k":"A","v":"轨道交通经营单位"},{"k":"B","v":"国土部门"},{"k":"C","v":"交通运输部门"},{"k":"D","v":"住建部门"}]},{"id":"single-64","t":"single","seq":"64","kp":"","d":"","q":"市有关行政主管部门、轨道交通管理机构和轨道交通经营单位的工作人员，违背规定，构成犯罪的，依法    （　）    ：","a":"D","opts":[{"k":"A","v":"警告"},{"k":"B","v":"记过"},{"k":"C","v":"降级或者撤职"},{"k":"D","v":"追究刑事责任"}]},{"id":"single-65","t":"single","seq":"65","kp":"","d":"","q":"轨道交通参建单位未采取有效措施严格控制粉尘、废水、废气、噪音、振动对周边环境的污染和危害，由    （　）   限期改正。","a":"B","opts":[{"k":"A","v":"市园林部门"},{"k":"B","v":"市环保行政主管部门"},{"k":"C","v":"市公安部门"},{"k":"D","v":"市国土部门"}]},{"id":"single-66","t":"single","seq":"66","kp":"","d":"","q":"轨道交通经营单位未按规定进行验收、试运行、试运营的，由    （　）   对轨道交通经营单位处以五万元以上十五万元以下罚款；对主要负责人处上一年年收入百分之三十的罚款。","a":"D","opts":[{"k":"A","v":"市住建部门"},{"k":"B","v":"市环保行政主管部门"},{"k":"C","v":"市公安部门"},{"k":"D","v":"市轨道交通管理机构"}]},{"id":"single-67","t":"single","seq":"67","kp":"","d":"","q":"高架线路桥下空间非法占用的，由    （　）   责令限期改正。","a":"D","opts":[{"k":"A","v":"市规划部门"},{"k":"B","v":"市环保行政主管部门"},{"k":"C","v":"市公安部门"},{"k":"D","v":"市轨道交通管理机构"}]},{"id":"single-68","t":"single","seq":"68","kp":"","d":"","q":"轨道交通经营单位未按照运营服务规范向乘客作出服务承诺的，由   （　）    责令限期改正，予以警告；拒不改正的，可处一万元以下罚款。","a":"B","opts":[{"k":"A","v":"市规划部门"},{"k":"B","v":"市轨道交通管理机构"},{"k":"C","v":"市公安部门"},{"k":"D","v":"市轨道交通经营单位"}]},{"id":"single-69","t":"single","seq":"69","kp":"","d":"","q":"对于逃票乘客，轨道交通经营单位可视其情节加收最高不超过出闸站线网单程最高票价   （　）  倍的票款。","a":"C","opts":[{"k":"A","v":"二"},{"k":"B","v":"三"},{"k":"C","v":"五"},{"k":"D","v":"十"}]},{"id":"single-70","t":"single","seq":"70","kp":"","d":"","q":"乘客携带违禁品进站和乘车的，由    （　）    责令改正；拒不改正的，可处五十元以上一百五十元以下罚款；情节严重的，由公安机关依法处理。","a":"A","opts":[{"k":"A","v":"市轨道交通经营单位"},{"k":"B","v":"环保部门"},{"k":"C","v":"市公安部门"},{"k":"D","v":"城管部门"}]},{"id":"single-71","t":"single","seq":"71","kp":"","d":"","q":"轨道交通经营单未制定应急处置方案和未定期组织应急演练的，由    （　）    责令限期改正，逾期不改正的，处三万元以上十万元以下罚款；构成犯罪的，依法追究刑事责任。","a":"B","opts":[{"k":"A","v":"市发改部门"},{"k":"B","v":"市轨道交通管理机构"},{"k":"C","v":"市园林部门"},{"k":"D","v":"市轨道交通经营单位"}]},{"id":"single-72","t":"single","seq":"72","kp":"","d":"","q":"违反本条例规定的行为，其他法律、法规规定行政处罚的，依照其规定进行处罚；造成财产损失或者其他损害的，依法承担 （　） 责任。","a":"B","opts":[{"k":"A","v":"行政"},{"k":"B","v":"民事"},{"k":"C","v":"刑事"},{"k":"D","v":"罚款"}]},{"id":"single-73","t":"single","seq":"73","kp":"","d":"","q":"违反本条例规定的行为，其他法律、法规规定行政处罚的，依照其规定进行处罚；构成犯罪的，依法追究  （　）   责任。","a":"C","opts":[{"k":"A","v":"行政"},{"k":"B","v":"民事"},{"k":"C","v":"刑事"},{"k":"D","v":"罚款"}]},{"id":"single-74","t":"single","seq":"74","kp":"","d":"","q":"石家庄市轨道交通管理条例自  （　）   年6月1日起施行。","a":"C","opts":[{"k":"A","v":"2015"},{"k":"B","v":"2016"},{"k":"C","v":"2017"},{"k":"D","v":"2018"}]},{"id":"single-75","t":"single","seq":"75","kp":"","d":"","q":"施工单位应当在施工现场显著位置设置   （　）  ，标明项目基本情况，接受公众监督。","a":"A","opts":[{"k":"A","v":"公示牌"},{"k":"B","v":"警告牌"},{"k":"C","v":"警戒线"},{"k":"D","v":"围挡"}]},{"id":"single-76","t":"single","seq":"76","kp":"","d":"","q":"指导和监督轨道交通运营活动的机构是  （　）","a":"D","opts":[{"k":"A","v":"住建部门"},{"k":"B","v":"规划部门"},{"k":"C","v":"国土部门"},{"k":"D","v":"市轨道交通管理机构"}]},{"id":"single-77","t":"single","seq":"77","kp":"","d":"","q":"下列哪些是允许进站乘车的物品  （　）","a":"D","opts":[{"k":"A","v":"腐蚀性物品"},{"k":"B","v":"管制刀具"},{"k":"C","v":"枪械弹药"},{"k":"D","v":"导盲犬"}]},{"id":"single-78","t":"single","seq":"78","kp":"","d":"","q":"（　）  应当正确使用电扶梯、自动售检票机等设备，造成损坏的应当予以赔偿。","a":"B","opts":[{"k":"A","v":"社会团体"},{"k":"B","v":"乘客"},{"k":"C","v":"单位"},{"k":"D","v":"组织"}]},{"id":"single-79","t":"single","seq":"79","kp":"","d":"","q":"轨道交通建设必须坚持先    （　）  、后设计、再施工的原则，严格执行国家基本建设程序。","a":"A","opts":[{"k":"A","v":"勘察"},{"k":"B","v":"检测"},{"k":"C","v":"监测"},{"k":"D","v":"验收"}]},{"id":"single-80","t":"single","seq":"80","kp":"","d":"","q":"下列效力层级最高的是      （　）","a":"C","opts":[{"k":"A","v":"地方规章"},{"k":"B","v":"地方性法规"},{"k":"C","v":"法律"},{"k":"D","v":"规范性文件"}]},{"id":"single-81","t":"single","seq":"81","kp":"","d":"","q":"轨道交通建设使用地表、地上、地下空间，相邻的建（构）筑物、市政管线和土地的所有权人、使用权人   （　）   。","a":"C","opts":[{"k":"A","v":"应当阻挠"},{"k":"B","v":"可以阻挠"},{"k":"C","v":"应当提供便利"},{"k":"D","v":"不得提供便利"}]},{"id":"single-82","t":"single","seq":"82","kp":"","d":"","q":"轨道交通站点周边建（构）筑物需要与轨道交通连通的，由   （　）   承担费用。","a":"A","opts":[{"k":"A","v":"周边建（构）筑物的所有权人"},{"k":"B","v":"国土部门"},{"k":"C","v":"规划部门"},{"k":"D","v":"轨道交通管理机构"}]},{"id":"single-83","t":"single","seq":"83","kp":"","d":"","q":"轨道交通建设需要移植树木的，应尽可能  （　）   移植数量。","a":"B","opts":[{"k":"A","v":"增加"},{"k":"B","v":"减少"},{"k":"C","v":"提高"},{"k":"D","v":"维持"}]},{"id":"single-84","t":"single","seq":"84","kp":"","d":"","q":"轨道交通涉及树木移植的，审批部门是  （　）","a":"D","opts":[{"k":"A","v":"市国土部门"},{"k":"B","v":"市规划部门"},{"k":"C","v":"市水务部门"},{"k":"D","v":"市园林行政主管部门"}]},{"id":"single-85","t":"single","seq":"85","kp":"","d":"","q":"与轨道交通相配套的市政工程，   （　）  列入市城建计划，与轨道交通设施同步设计、同步建设。","a":"A","opts":[{"k":"A","v":"应当"},{"k":"B","v":"不得"},{"k":"C","v":"不需要"},{"k":"D","v":"不允许"}]},{"id":"single-86","t":"single","seq":"86","kp":"","d":"","q":"轨道交通沿线设立控制保护区和重点保护区，    （　）","a":"A","opts":[{"k":"A","v":"应设置边界标志"},{"k":"B","v":"不设任何标志"},{"k":"C","v":"可选择是否设置边界标志"},{"k":"D","v":"由交通运输部门决定是否设置标志"}]},{"id":"single-87","t":"single","seq":"87","kp":"","d":"","q":"重点保护区内   （　）    ，经规划批准的市政工程除外。","a":"B","opts":[{"k":"A","v":"可以进行与轨道交通工程无关的任何建设活动"},{"k":"B","v":"不得进行与轨道交通工程无关的建设活动"},{"k":"C","v":"可以修建住宅"},{"k":"D","v":"不可以修建住宅"}]},{"id":"single-88","t":"single","seq":"88","kp":"","d":"","q":"承担法律责任的方式主要有三类，不包括    （　）","a":"D","opts":[{"k":"A","v":"民事责任"},{"k":"B","v":"刑事责任"},{"k":"C","v":"行政责任"},{"k":"D","v":"赔偿责任"}]},{"id":"single-89","t":"single","seq":"89","kp":"","d":"","q":"下列不属于行政处分的是    （　）","a":"C","opts":[{"k":"A","v":"警告"},{"k":"B","v":"记过"},{"k":"C","v":"民事赔偿"},{"k":"D","v":"降级"}]},{"id":"single-90","t":"single","seq":"90","kp":"","d":"","q":"轨道交通涉及树木移植的，   （　）     负责组织树木移植和绿地恢复工作。","a":"A","opts":[{"k":"A","v":"市园林行政主管部门"},{"k":"B","v":"城管部门"},{"k":"C","v":"公安部门"},{"k":"D","v":"卫生部门"}]},{"id":"single-91","t":"single","seq":"91","kp":"","d":"","q":"轨道交通确需改变运营计划的，应提前报市轨道交通管理机构批准，       （　）","a":"A","opts":[{"k":"A","v":"并向公众公告"},{"k":"B","v":"无需公告"},{"k":"C","v":"并报国务院批准"},{"k":"D","v":"并经省政府批准"}]},{"id":"single-92","t":"single","seq":"92","kp":"","d":"","q":"以下说法错误的是    （　）","a":"D","opts":[{"k":"A","v":"条例所称轨道交通，是指市域快轨、地铁、轻轨、有轨电车等城市轨道公共客运系统。"},{"k":"B","v":"本条例所称轨道交通设施包括轨道、路基、桥梁、隧道、车站"},{"k":"C","v":"条例调整的范围包括规划、建设、用地、投资与土地综合开发、运营、安全"},{"k":"D","v":"石家庄市轨道交通管理条例属于地方政府规章"}]},{"id":"single-93","t":"single","seq":"93","kp":"","d":"","q":"以下说法错误的是    （　）","a":"D","opts":[{"k":"A","v":"城市轨道交通实行特许经营。"},{"k":"B","v":"轨道交通经营单位由市人民政府依法确定"},{"k":"C","v":"轨道交通经营单位依照本条例的授权实施行政处罚"},{"k":"D","v":"轨道交通票价实行市场调节价。"}]},{"id":"single-94","t":"single","seq":"94","kp":"","d":"","q":"关于轨道交通用地说法正确的是  （　）","a":"C","opts":[{"k":"A","v":"轨道交通设施用地通过公开出让方式供应"},{"k":"B","v":"轨道交通设施用地可以任意改变用途"},{"k":"C","v":"轨道交通建设用地使用权实行分层登记制度"},{"k":"D","v":"轨道交通建设用地由规划部门办理土地登记手续"}]},{"id":"single-95","t":"single","seq":"95","kp":"","d":"","q":"以下说法错误的是     （　）","a":"C","opts":[{"k":"A","v":"市人民政府根据轨道交通发展需要设立的轨道交通专项资金"},{"k":"B","v":"轨道交通专项资金，实行专账核算，不得挪用。"},{"k":"C","v":"轨道交通建设和运营不能享受政策支持和资金补贴"},{"k":"D","v":"鼓励个人和组织依法投资轨道交通的建设和运营"}]},{"id":"single-96","t":"single","seq":"96","kp":"","d":"","q":"以下说法错误的是   （　）","a":"C","opts":[{"k":"A","v":"市轨道交通管理机构应当建立健全监督管理制度，指导和监督轨道交通运营活动。"},{"k":"B","v":"市轨道交通管理机构应当对轨道交通经营单位的服务质量进行考核评估"},{"k":"C","v":"市轨道交通管理机构应当制定票价"},{"k":"D","v":"列车因故延误或推迟的，轨道交通经营单位应当及时向公众公告"}]},{"id":"single-97","t":"single","seq":"97","kp":"","d":"","q":"以下说法错误的是  （　）","a":"D","opts":[{"k":"A","v":"轨道交通经营单位应当向市轨道交通管理机构定期报告运营情况"},{"k":"B","v":"轨道交通经营单位调整运营计划需报市轨道交通管理机构备案"},{"k":"C","v":"轨道交通经营单位应当建立、落实公共卫生管理制度"},{"k":"D","v":"轨道交通经营单位不接受乘客投诉"}]},{"id":"single-98","t":"single","seq":"98","kp":"","d":"","q":"以下说法错误的是   （　）","a":"C","opts":[{"k":"A","v":"轨道交通经营单位应当建立信息发布制度，及时向社会发布运营突发事件信息、应急处置信息及接驳换乘信息。"},{"k":"B","v":"发生轨道交通事故后，市轨道交通管理机构和相关单位应当按照国家相关规定及时予以处置，并向有关部门报告。"},{"k":"C","v":"因轨道交通设施发生故障等因素影响运行时，轨道交通经营单位应当及时排除故障，尽快恢复运行。暂时无法恢复运行的，轨道交通经营单位应当组织乘客疏散和换乘，无需向公众公告。"},{"k":"D","v":"轨道交通建设、运营造成他人伤亡的，轨道交通经营单位应当依法承担责任。"}]},{"id":"single-99","t":"single","seq":"99","kp":"","d":"","q":"未按照条例规定进行验收、试运行和试运营的，由市轨道交通管理机构对轨道交通经营单位处五万元以上十五万元以下罚款；对主要负责人处上一年年收入百分之  （　）  的罚款。","a":"B","opts":[{"k":"A","v":"二十"},{"k":"B","v":"三十"},{"k":"C","v":"四十"},{"k":"D","v":"五十"}]},{"id":"single-100","t":"single","seq":"100","kp":"","d":"","q":"进站乘车时，不属于禁止携带的物品的是  （　）","a":"C","opts":[{"k":"A","v":"管制刀具"},{"k":"B","v":"充气气球"},{"k":"C","v":"符合行李规范的折叠自行车"},{"k":"D","v":"烟花爆竹"}]},{"id":"single-101","t":"single","seq":"101","kp":"","d":"","q":"编制轨道交通规划，应当遵循的原则   （　）","a":"A","opts":[{"k":"A","v":"快捷、畅通、便民的原"},{"k":"B","v":"缓解主要交通干线压力的原则"},{"k":"C","v":"考虑综合客流量的原则"},{"k":"D","v":"公平正义的原则"}]},{"id":"single-102","t":"single","seq":"102","kp":"","d":"","q":"在地铁施工过程中应当在施工现场显著位置设置公示牌，标明项目名称、工期、承建单位等项目情况的单位是  （　）","a":"B","opts":[{"k":"A","v":"建设单位"},{"k":"B","v":"施工单位"},{"k":"C","v":"市建设工程管理部门"},{"k":"D","v":"监理单位"}]},{"id":"single-103","t":"single","seq":"103","kp":"","d":"","q":"车站出入口、通风亭、疏散通道结构外边线外侧多少米   范围内，禁止存放爆炸性、易燃性、毒害性、腐蚀性、放射性及传染病的病原体等危险物品  （　）","a":"B","opts":[{"k":"A","v":"30米"},{"k":"B","v":"50米"},{"k":"C","v":"60米"},{"k":"D","v":"70米"}]},{"id":"single-104","t":"single","seq":"104","kp":"","d":"","q":"车站站前广场、出入口多少米范围内，禁止摆摊设点、乱停车辆、揽客拉客、派发物品等行为，保障乘客通行和紧急疏散（　）","a":"B","opts":[{"k":"A","v":"5米"},{"k":"B","v":"10米"},{"k":"C","v":"15米"},{"k":"D","v":"20米"}]},{"id":"single-105","t":"single","seq":"105","kp":"","d":"","q":"未按要求在控制保护区内进行取土、地面堆卸载作业的，由市轨道交通管理机构责令限期改正；逾期不改正的，可对单位处五万元以上    万元以下的罚款，对个人处三千元以上     元以下的罚款。（　）","a":"C","opts":[{"k":"A","v":"二十，三万"},{"k":"B","v":"二十，一万"},{"k":"C","v":"十五，一万"},{"k":"D","v":"十五万，三万"}]},{"id":"multi-1","t":"multi","seq":"1","kp":"","d":"","q":"石家庄市轨道交通管理条例的适用范围包括本行政区域内轨道交通的    （　）     。","a":"ABC","opts":[{"k":"A","v":"规划"},{"k":"B","v":"建设"},{"k":"C","v":"运营"},{"k":"D","v":"效率"}]},{"id":"multi-2","t":"multi","seq":"2","kp":"","d":"","q":"轨道交通设施包括    （　）    。","a":"ABD","opts":[{"k":"A","v":"轨道"},{"k":"B","v":"车辆"},{"k":"C","v":"人行天桥"},{"k":"D","v":"控制中心"}]},{"id":"multi-3","t":"multi","seq":"3","kp":"","d":"","q":"轨道交通应当遵循的原则主要包括   （　）     。","a":"ABD","opts":[{"k":"A","v":"统一规划"},{"k":"B","v":"多元投资"},{"k":"C","v":"注重效率"},{"k":"D","v":"安全运营"}]},{"id":"multi-4","t":"multi","seq":"4","kp":"","d":"","q":"市人民政府有关部门、市轨道交通管理机构应当利用  （　）      等媒体，做好轨道交通的宣传和教育工作。","a":"ACD","opts":[{"k":"A","v":"广播电视"},{"k":"B","v":"讲座"},{"k":"C","v":"网络"},{"k":"D","v":"新闻出版"}]},{"id":"multi-5","t":"multi","seq":"5","kp":"","d":"","q":"（　）   应当支持轨道交通建设，推动轨道交通事业健康发展。","a":"BCD","opts":[{"k":"A","v":"儿童"},{"k":"B","v":"公民"},{"k":"C","v":"法人"},{"k":"D","v":"其他社会组织"}]},{"id":"multi-6","t":"multi","seq":"6","kp":"","d":"","q":"轨道交通规划包括     （　）   等规划。","a":"ABC","opts":[{"k":"A","v":"线网规划"},{"k":"B","v":"建设规划"},{"k":"C","v":"用地控制规划"},{"k":"D","v":"乡村规划"}]},{"id":"multi-7","t":"multi","seq":"7","kp":"","d":"","q":"轨道交通建设使用    （　）    空间，相邻的建（构）筑物、市政管线和土地的所有权人、使用权人应当提供便利。","a":"ACD","opts":[{"k":"A","v":"地表"},{"k":"B","v":"涵洞"},{"k":"C","v":"地上"},{"k":"D","v":"地下"}]},{"id":"multi-8","t":"multi","seq":"8","kp":"","d":"","q":"轨道交通建设资金实行   （　）     筹集相结合。","a":"BCD","opts":[{"k":"A","v":"单一筹集"},{"k":"B","v":"政府投入"},{"k":"C","v":"多渠道、"},{"k":"D","v":"多元化"}]},{"id":"multi-9","t":"multi","seq":"9","kp":"","d":"","q":"轨道交通站点周边特定区域的经营性土地，经市人民政府批准纳入轨道交通用地控制范围，其土地出让净收益用于轨道交通   （　） 。","a":"ABC","opts":[{"k":"A","v":"建设"},{"k":"B","v":"运营"},{"k":"C","v":"偿还债务"},{"k":"D","v":"投资"}]},{"id":"multi-10","t":"multi","seq":"10","kp":"","d":"","q":"轨道交通经营单位对与轨道交通设施结构上不可分割、工程上必须统一实施的项目，应当统一   （　）     。","a":"ACD","opts":[{"k":"A","v":"规划"},{"k":"B","v":"报批"},{"k":"C","v":"建设"},{"k":"D","v":"开发"}]},{"id":"multi-11","t":"multi","seq":"11","kp":"","d":"","q":"施工单位应当在施工现场显著位置设置公示牌，标明项目  （　）          等项目情况，接受公众监督。","a":"BCD","opts":[{"k":"A","v":"土地性质"},{"k":"B","v":"项目名称"},{"k":"C","v":"工期"},{"k":"D","v":"承建单位"}]},{"id":"multi-12","t":"multi","seq":"12","kp":"","d":"","q":"轨道交通参建单位应当按照国家有关规定，采取有效措施严格控制   （　）   对周边环境的污染和危害。","a":"ABC","opts":[{"k":"A","v":"粉尘"},{"k":"B","v":"废水、废气"},{"k":"C","v":"噪音、振动"},{"k":"D","v":"核污染"}]},{"id":"multi-13","t":"multi","seq":"13","kp":"","d":"","q":"与轨道交通相配套的市政工程，应当列入市城建计划，与轨道交通设施    （　）  。","a":"AB","opts":[{"k":"A","v":"同步设计"},{"k":"B","v":"同步建设"},{"k":"C","v":"同步验收"},{"k":"D","v":"同步使用"}]},{"id":"multi-14","t":"multi","seq":"14","kp":"","d":"","q":"轨道交通建设工程完工后，轨道交通经营单位应当按照国家规定进行验收、 （　）  。试运营验收合格后，方可交付正式运营。","a":"AB","opts":[{"k":"A","v":"试运行"},{"k":"B","v":"试运营"},{"k":"C","v":"正式运行"},{"k":"D","v":"正式运营"}]},{"id":"multi-15","t":"multi","seq":"15","kp":"","d":"","q":"根据国家有关规定，轨道交通沿线设立   （　）  。","a":"CD","opts":[{"k":"A","v":"人文保护区"},{"k":"B","v":"自然保护区"},{"k":"C","v":"控制保护区"},{"k":"D","v":"重点保护区"}]},{"id":"multi-16","t":"multi","seq":"16","kp":"","d":"","q":"在控制保护区内进行新建、改建、扩建或者拆除建（构）筑物的，作业单位应当制定  （　）   ，在征得市轨道交通管理机构同意后方可施工。","a":"BC","opts":[{"k":"A","v":"作业计划"},{"k":"B","v":"专项施工方案"},{"k":"C","v":"安全防护方案"},{"k":"D","v":"作业目标"}]},{"id":"multi-17","t":"multi","seq":"17","kp":"","d":"","q":"重点保护区内禁止下列行为和   （　）   。","a":"ABC","opts":[{"k":"A","v":"焚烧废弃物"},{"k":"B","v":"放养牲畜"},{"k":"C","v":"倾倒垃圾、渣土及其他有害物质；"},{"k":"D","v":"站立停留"}]},{"id":"multi-18","t":"multi","seq":"18","kp":"","d":"","q":"（　）   应当实行全封闭管理，道路、铁路等通行需要除外。","a":"ABCD","opts":[{"k":"A","v":"轨道交通地面线路"},{"k":"B","v":"高架线路桥下空间"},{"k":"C","v":"车辆段"},{"k":"D","v":"停车场"}]},{"id":"multi-19","t":"multi","seq":"19","kp":"","d":"","q":"轨道交通工程进行   （　）  等作业的，应当制定安全防护方案，报市轨道交通管理机构批准。","a":"ABCD","opts":[{"k":"A","v":"改建、扩建"},{"k":"B","v":"设备设施重大养护维修"},{"k":"C","v":"更新改造"},{"k":"D","v":"系统调试"}]},{"id":"multi-20","t":"multi","seq":"20","kp":"","d":"","q":"市轨道交通管理机构应当制定轨道交通   （　）   ，建立健全监督管理制度，指导和监督轨道交通运营活动。","a":"BC","opts":[{"k":"A","v":"建设计划"},{"k":"B","v":"运营服务规范"},{"k":"C","v":"乘客守则"},{"k":"D","v":"验收规范"}]},{"id":"multi-21","t":"multi","seq":"21","kp":"","d":"","q":"轨道交通经营单位工作人员应当  （　）        。","a":"ACD","opts":[{"k":"A","v":"佩戴标志"},{"k":"B","v":"着便装"},{"k":"C","v":"态度文明"},{"k":"D","v":"服务规范"}]},{"id":"multi-22","t":"multi","seq":"22","kp":"","d":"","q":"（　）    等岗位的工作人员须经考试合格后方可持证上岗。","a":"ABD","opts":[{"k":"A","v":"驾驶员"},{"k":"B","v":"调度员"},{"k":"C","v":"售票员"},{"k":"D","v":"行车值班员"}]},{"id":"multi-23","t":"multi","seq":"23","kp":"","d":"","q":"乘客应当持有效车票（卡）或者有效证件乘车，不得 （　）  乘车；超程乘车的，应当补交超程部分的票款。","a":"ABCD","opts":[{"k":"A","v":"无车票（卡）"},{"k":"B","v":"持无效车票（卡）"},{"k":"C","v":"冒用他人乘车证件"},{"k":"D","v":"持伪造证件"}]},{"id":"multi-24","t":"multi","seq":"24","kp":"","d":"","q":"禁止携带下列物品进站和乘车      （　）    ：","a":"AB","opts":[{"k":"A","v":"爆炸性、易燃性、毒害性、腐蚀性、放射性及传染病的病原体等危险物品；"},{"k":"B","v":"易污损、有严重异味或者无包装易碎的物品"},{"k":"C","v":"导盲犬"},{"k":"D","v":"军警犬"}]},{"id":"multi-25","t":"multi","seq":"25","kp":"","d":"","q":"依据条例规定，下列哪些是禁止的、影响轨道交通公共秩序、公共场所容貌和环境卫生的行为    （　）","a":"ABCD","opts":[{"k":"A","v":"吸烟"},{"k":"B","v":"随地吐痰"},{"k":"C","v":"躺卧"},{"k":"D","v":"捡拾废品"}]},{"id":"multi-26","t":"multi","seq":"26","kp":"","d":"","q":"依据条例规定，下列哪些是禁止的、危害轨道交通运营安全的行为：（　）","a":"ABCD","opts":[{"k":"A","v":"遮盖、污损、擅自移动各种标志"},{"k":"B","v":"损坏轨道、隧道、车站、车辆、路基、护坡、排水沟等设施"},{"k":"C","v":"拦截列车，阻断运输，强行上下车；"},{"k":"D","v":"攀爬、翻越、推挤或损坏围墙、栏杆、护网、闸机、列车等"}]},{"id":"multi-27","t":"multi","seq":"27","kp":"","d":"","q":"（　）   应当由其监护人或者在健康成年人的陪护下进站乘车。","a":"BCD","opts":[{"k":"A","v":"少先队员"},{"k":"B","v":"精神病人"},{"k":"C","v":"智障者"},{"k":"D","v":"学龄前儿童"}]},{"id":"multi-28","t":"multi","seq":"28","kp":"","d":"","q":"轨道交通经营单位有权劝阻   （　）  进站乘车。","a":"AC","opts":[{"k":"A","v":"患有危及他人健康的传染病患者"},{"k":"B","v":"残疾人"},{"k":"C","v":"着装不文明者"},{"k":"D","v":"染发人员"}]},{"id":"multi-29","t":"multi","seq":"29","kp":"","d":"","q":"车站站前广场、出入口10米范围内，禁止   （　）  等行为，保障乘客通行和紧急疏散。","a":"ABCD","opts":[{"k":"A","v":"摆摊设点"},{"k":"B","v":"乱停车辆、"},{"k":"C","v":"揽客拉客"},{"k":"D","v":"派发物品"}]},{"id":"multi-30","t":"multi","seq":"30","kp":"","d":"","q":"轨道交通经营单位应当按照有关规定建立健全   （　）  ，设置安全管理机构、配备专职管理人员。","a":"AD","opts":[{"k":"A","v":"安全生产管理制度"},{"k":"B","v":"审计制度"},{"k":"C","v":"财务制度"},{"k":"D","v":"操作规程"}]},{"id":"multi-31","t":"multi","seq":"31","kp":"","d":"","q":"公民和法人应当自觉维护轨道交通安全秩序，不得        （　）        。","a":"BCD","opts":[{"k":"A","v":"乱扔垃圾"},{"k":"B","v":"侵害国家财产安全"},{"k":"C","v":"侵害公民人身、财产安全"},{"k":"D","v":"影响他人出行"}]},{"id":"multi-32","t":"multi","seq":"32","kp":"","d":"","q":"市轨道交通管理机构应当根据市轨道交通突发事件应急预案制定轨道交通    （　）   突发事件应急预案，其他有关行政主管部门应当根据各自职责，制定相应的应急预案，报市人民政府批准后实施。","a":"AB","opts":[{"k":"A","v":"建设"},{"k":"B","v":"运营"},{"k":"C","v":"资源开发"},{"k":"D","v":"征迁"}]},{"id":"multi-33","t":"multi","seq":"33","kp":"","d":"","q":"市有关行政主管部门、轨道交通管理机构和轨道交通经营单位的工作人员，违背规定接受的行政处分包括  （　）","a":"ABCD","opts":[{"k":"A","v":"警告"},{"k":"B","v":"记过"},{"k":"C","v":"记大过"},{"k":"D","v":"降级或者撤职"}]},{"id":"multi-34","t":"multi","seq":"34","kp":"","d":"","q":"（　）   等轨道交通的建设、运营、管理参照本条例执行。","a":"CD","opts":[{"k":"A","v":"高铁"},{"k":"B","v":"飞机"},{"k":"C","v":"磁悬浮"},{"k":"D","v":"单轨系统"}]},{"id":"multi-35","t":"multi","seq":"35","kp":"","d":"","q":"本条例所称轨道交通，是指   （　）     等城市轨道公共客运系统。","a":"ABCD","opts":[{"k":"A","v":"市域快轨"},{"k":"B","v":"地铁"},{"k":"C","v":"轻轨"},{"k":"D","v":"有轨电车"}]},{"id":"multi-36","t":"multi","seq":"36","kp":"","d":"","q":"市人民政府应当加强对轨道交通工作的统一领导，建立综合协调机制，统筹解决轨道交通   （　）     等重大事项。","a":"ABCD","opts":[{"k":"A","v":"规划"},{"k":"B","v":"建设"},{"k":"C","v":"运营"},{"k":"D","v":"安全"}]},{"id":"multi-37","t":"multi","seq":"37","kp":"","d":"","q":"建设项目因与轨道交通的   （　）    等设施整体设计造成建筑面积增加，可不计入土地出让合同约定或者规划条件规定的容积率计算范围。","a":"ABCD","opts":[{"k":"A","v":"出入口"},{"k":"B","v":"地下空间"},{"k":"C","v":"通风亭"},{"k":"D","v":"冷却塔"}]},{"id":"multi-38","t":"multi","seq":"38","kp":"","d":"","q":"轨道交通建设用地使用权实行     （　）   立体分层登记制度，由国土资源行政主管部门办理相关手续。","a":"BCD","opts":[{"k":"A","v":"上空"},{"k":"B","v":"地表"},{"k":"C","v":"地上"},{"k":"D","v":"地下"}]},{"id":"multi-39","t":"multi","seq":"39","kp":"","d":"","q":"轨道交通     （　）     按照国家、省、市有关规定享受政策支持和资金补贴。","a":"AB","opts":[{"k":"A","v":"建设"},{"k":"B","v":"运营"},{"k":"C","v":"开发"},{"k":"D","v":"融资"}]},{"id":"multi-40","t":"multi","seq":"40","kp":"","d":"","q":"轨道交通工程     （　）   等活动应当遵守有关法律、法规，执行相关技术规范和标准，符合保护周围建（构）筑物、管线、文物以及其他相关设施的规定。","a":"ABCD","opts":[{"k":"A","v":"勘察"},{"k":"B","v":"设计"},{"k":"C","v":"施工"},{"k":"D","v":"监理"}]},{"id":"multi-41","t":"multi","seq":"41","kp":"","d":"","q":"控制保护区和重点保护区范围包括      （　）      。","a":"ACD","opts":[{"k":"A","v":"地表"},{"k":"B","v":"领空"},{"k":"C","v":"地上"},{"k":"D","v":"地下"}]},{"id":"multi-42","t":"multi","seq":"42","kp":"","d":"","q":"在控制保护区内进行下列   （　）    作业的，作业单位应当制定专项施工方案和安全防护方案，在征得市轨道交通管理机构同意后方可施工。","a":"ABCD","opts":[{"k":"A","v":"取土、地面堆卸载、基坑开挖"},{"k":"B","v":"爆破、桩基础、顶进、灌浆、锚杆"},{"k":"C","v":"修建塘堰、开挖河道水渠、疏浚河道、泄洪排水、采石挖沙、打井取水"},{"k":"D","v":"敷设市政管线或者设置跨线"}]},{"id":"multi-43","t":"multi","seq":"43","kp":"","d":"","q":"重点保护区内禁止下列的行为有    （　）","a":"ABCD","opts":[{"k":"A","v":"焚烧废弃物，放养牲畜"},{"k":"B","v":"排放污水，倾倒垃圾、渣土及其他有害物质"},{"k":"C","v":"堆放爆炸性、易燃性、毒害性、腐蚀性、放射性及传染病的病原体等危险物品"},{"k":"D","v":"损坏或者干扰轨道交通机电设备、电缆、通信信号系统"}]},{"id":"multi-44","t":"multi","seq":"44","kp":"","d":"","q":"轨道交通经营单位应当将列车     （　）   等信息公布于车站和列车内醒目位置。列车因故延误或推迟的，应当及时向公众公告。","a":"BCD","opts":[{"k":"A","v":"型号"},{"k":"B","v":"首末班车时间"},{"k":"C","v":"列车运行状况"},{"k":"D","v":"换乘提示"}]},{"id":"multi-45","t":"multi","seq":"45","kp":"","d":"","q":"列车运行中，应当在车厢内通过广播、电子显示屏等方式播报      （　）       。","a":"AB","opts":[{"k":"A","v":"站名"},{"k":"B","v":"文明提示语"},{"k":"C","v":"列车运行速度"},{"k":"D","v":"列车型号"}]},{"id":"multi-46","t":"multi","seq":"46","kp":"","d":"","q":"禁止在车厢内进食，但  （　）    除外。","a":"AC","opts":[{"k":"A","v":"婴儿"},{"k":"B","v":"少年"},{"k":"C","v":"特殊人群"},{"k":"D","v":"老人"}]},{"id":"multi-47","t":"multi","seq":"47","kp":"","d":"","q":"禁止在车站、车厢等轨道交通设施上   （　）  ，等。","a":"ABCD","opts":[{"k":"A","v":"涂写"},{"k":"B","v":"刻画"},{"k":"C","v":"擅自张贴、悬挂物品"},{"k":"D","v":"派发传单（广告）或礼品"}]},{"id":"multi-48","t":"multi","seq":"48","kp":"","d":"","q":"车站出入口、通风亭、疏散通道结构外边线外侧50米范围内，禁止存放      （　）      腐蚀性、及传染病的病原体等危险物品。","a":"ABCD","opts":[{"k":"A","v":"爆炸性"},{"k":"B","v":"易燃性"},{"k":"C","v":"毒害性"},{"k":"D","v":"放射性"}]},{"id":"multi-49","t":"multi","seq":"49","kp":"","d":"","q":"轨道交通沿线的县（市）区人民政府及开发区管理委员会应当配合做好轨道交通        （　）     、应急等相关工作。","a":"ABCD","opts":[{"k":"A","v":"规划"},{"k":"B","v":"建设"},{"k":"C","v":"运营"},{"k":"D","v":"安全"}]},{"id":"multi-50","t":"multi","seq":"50","kp":"","d":"","q":"下列哪些部门应当按其职责，做好轨道交通相关管理工作？ （　）","a":"ABCD","opts":[{"k":"A","v":"发展和改革"},{"k":"B","v":"城乡规划"},{"k":"C","v":"住房和城乡建设"},{"k":"D","v":"国土资源"}]},{"id":"short-1","t":"short","seq":"1","kp":"","d":"","q":"《石家庄市轨道交通管理条例》主要规定了轨道交通哪些方面的内容？可列举条例章节名称，至少四项。","a":"《条例》共七章七十九条，主要章节为：第一章 总则；第二章 规划与建设；第三章 保护区与设施保护；第四章 运营管理；第五章 安全应急；第六章 法律责任；第七章 附则。"},{"id":"short-2","t":"short","seq":"2","kp":"","d":"","q":"《石家庄市轨道交通管理条例》中轨道交通管理机构、轨道交通经营单位分别指什么机构，请说出具体名称。","a":"市轨道交通管理机构：指市人民政府确定的、负责轨道交通规划、建设、运营和安全管理工作的机构。轨道交通经营单位：指由市人民政府依法确定、负责轨道交通建设、运营和综合开发的单位，即石家庄市轨道交通集团有限责任公司（以市人民政府依法确定为准）。"},{"id":"short-3","t":"short","seq":"3","kp":"","d":"","q":"轨道交通设施都包括哪些？请列举至少五项。","a":"轨道交通设施包括：轨道、路基、桥梁、隧道、车站（含出入口、通风亭和冷却塔）、变电所、集中冷站、控制中心、车辆基地等土建工程；车辆、供电、通风空调、通信、信号、给排水、消防、防灾报警、环境设备监控、自动售检票、电梯、屏蔽门或者站台门、标志标识、乘客信息等系统设备；以及为保障运营和方便乘客设置的其他相关设施。"},{"id":"short-4","t":"short","seq":"4","kp":"","d":"","q":"轨道交通设施用地的供应方式是什么，与商业用地供应方式的区别？","a":"轨道交通设施用地由市、县级人民政府以划拨方式供应。商业用地属于经营性用地，应当以招标、拍卖、挂牌等出让方式取得并缴纳土地出让金；轨道交通设施用地属于城市基础设施用地，依法划拨，不按经营性用地出让。"},{"id":"short-5","t":"short","seq":"5","kp":"","d":"","q":"简要说明轨道交通建设涉及树木移植的程序，费用由谁承担？","a":"轨道交通建设需要移植树木或者占用绿地的，由轨道交通经营单位组织市园林等部门共同论证并优化方案，尽可能减少移植数量；由市园林行政主管部门审批并组织树木移植和绿地恢复工作，所需费用由轨道交通经营单位承担。"},{"id":"short-6","t":"short","seq":"6","kp":"","d":"","q":"《石家庄市轨道交通管理条例》禁止携带哪些物品进站和乘车？请列举至少三项。","a":"禁止携带下列物品进站和乘车：（一）除导盲犬和军警犬外的活体动物；（二）爆炸性、易燃性、毒害性、腐蚀性、放射性及传染病的病原体等危险物品；（三）除执行公务外的枪械弹药、管制刀具及各类攻击性器械；（四）易污损、有严重异味或者无包装易碎的物品，未能妥善包装的肉制品及其他妨碍公共卫生的物品；（五）充气气球、自行车（符合行李规范的除外）、尖锐物品等有安全隐患或者影响应急疏散的物品；（六）重量、体积、长度超过规定的物品；（七）其他影响运营安全的物品。"},{"id":"short-7","t":"short","seq":"7","kp":"","d":"","q":"《石家庄市轨道交通管理条例》禁止哪些影响轨道交通公共秩序、公共场所容貌和环境卫生的行为？请列举至少五种行为。","a":"禁止下列影响轨道交通公共秩序、公共场所容貌和环境卫生的行为：吸烟；随地吐痰、便溺；乱扔果皮、纸屑、烟头等废弃物；躺卧；乞讨、卖艺；散发小广告；捡拾废品；在车站、列车内涂写、刻画或者擅自张贴悬挂物品等。"},{"id":"short-8","t":"short","seq":"8","kp":"","d":"","q":"《石家庄市轨道交通管理条例》禁止哪些危害轨道交通运营安全的行为？请列举至少五种行为。","a":"禁止下列危害轨道交通运营安全的行为：拦截列车；擅自进入轨道、隧道等禁止进入的区域；攀爬、跨越护栏、护网；强行上下车；携带危险物品进站、乘车；在车站、列车内吸烟或者使用明火；损坏、擅自移动或者遮挡设施设备；在通风口、车站出入口五十米范围内存放危险物品等。"},{"id":"short-9","t":"short","seq":"9","kp":"","d":"","q":"车站出入口、通风亭、疏散通道结构外边线外侧50米范围内，禁止存放哪些危险物品？请列举至少三项。","a":"禁止存放爆炸性、易燃性、毒害性、腐蚀性、放射性及传染病的病原体等危险物品（列举其中三项即可，如：爆炸性物品、易燃性物品、毒害性物品）。"},{"id":"short-10","t":"short","seq":"10","kp":"","d":"","q":"依据《石家庄市轨道交通管理条例》的规定，轨道交通经营单位应当建立哪些制度，请至少列举两项。","a":"轨道交通经营单位应当建立：安全生产管理制度；运营服务规范并作出服务承诺；投诉受理制度（公开投诉电话、限期答复）；公共卫生管理制度；运营信息发布制度；突发事件应急处置方案并定期组织演练；进站安全检查制度等。"},{"id":"short-11","t":"short","seq":"11","kp":"","d":"","q":"在运营管理中，轨道交通管理机构有哪些职责或需要建立哪些制度，请至少列举一项。","a":"市轨道交通管理机构应当制定运营服务规范和乘客守则，建立健全监督管理制度，指导和监督轨道交通运营活动；对经营单位服务质量进行考核评估并公布结果；组织制定突发事件应急预案；受理乘客对经营单位答复有异议的投诉等。"},{"id":"short-12","t":"short","seq":"12","kp":"","d":"","q":"请列举《石家庄市轨道交通管理条例》对轨道交通经营单位工作人员着装、服务、上岗等应符合哪些规定？","a":"工作人员应当佩戴标志、统一着装、态度文明、服务规范；驾驶员、调度员、行车值班员等岗位的工作人员须经考试合格后方可持证上岗；车站工作人员应当掌握必要的急救知识和技能。"},{"id":"short-13","t":"short","seq":"13","kp":"","d":"","q":"轨道交通票价区间，由谁制定？","a":"轨道交通票价实行政府定价，由市人民政府（价格主管部门）按照定价程序制定和调整，票价应当符合本市经济社会发展水平。"},{"id":"short-14","t":"short","seq":"14","kp":"","d":"","q":"《石家庄市轨道交通管理条例》规定了哪些处罚主体，请列举至少三项。","a":"处罚主体主要包括：市轨道交通管理机构（对经营单位及有关违法行为实施行政处罚）；轨道交通经营单位（依照条例授权对乘客违法行为实施行政处罚）；公安机关（对携带危险品、扰乱秩序等行为依法处理）；其他依法负有监督管理职责的行政主管部门。"},{"id":"short-15","t":"short","seq":"15","kp":"","d":"","q":"简述在控制保护区内进行作业的要求。","a":"第三十三条 在控制保护区内进行下列作业的，作业单位应当制定专项施工方案和安全防护方案，在征得市轨道交通管理机构同意后方可施工：（一）新建、改建、扩建或者拆除建（构）筑物的；（二）取土、地面堆卸载、基坑开挖、爆破、桩基础、顶进、灌浆、锚杆作业；（三）修建塘堰、开挖河道水渠、疏浚河道、泄洪排水、采石挖沙、打井取水；（四）敷设市政管线或者设置跨线等；（五）其他可能影响轨道交通安全的作业。"}];
+const BY_ID = new Map(BANK.map(q => [q.id, q]));
+const TYPE_LABEL = {fill:"填空", single:"单选", multi:"多选", tf:"判断", short:"简答", essay:"论述"};
+const DIFF_CLASS = {"易":"d1", "较易":"d2", "中等":"d3", "较难":"d4", "难":"d5"};
+const STORE_KEY = "bpq-sjz.v1";
+const SESSION_KEY = "bpq-sjz.session.v1";
+let lastSession = null;
+
+/* ---------------- 本地存储 ---------------- */
+const DEFAULT_STORE = {wrong:{}, fav:{}, stats:{answered:0, correct:0}, filters:null, study:false, hidden:{}, autoNext:true};
+let store = loadStore();
+
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return JSON.parse(JSON.stringify(DEFAULT_STORE));
+    const s = JSON.parse(raw);
+    return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STORE)), s || {});
+  }catch(e){ return JSON.parse(JSON.stringify(DEFAULT_STORE)); }
+}
+function saveStore(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){}
+}
+function loadSession(){
+  try{
+    const raw = localStorage.getItem(SESSION_KEY);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || !Array.isArray(s.deck) || !s.deck.length) return null;
+    if(!s.deck.some(id => BY_ID.has(id))) return null;
+    return s;
+  }catch(e){ return null; }
+}
+function saveSession(){
+  try{
+    if(!S.deck.length) return;
+    localStorage.setItem(SESSION_KEY, JSON.stringify({
+      deck: S.deck, idx: S.idx, ans: S.ans,
+      wasWrong: S.wasWrongPractice, study: S.study, ts: Date.now()
+    }));
+  }catch(e){}
+}
+function clearSession(){
+  try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+}
+
+/* ---------------- 会话状态 ---------------- */
+const S = {
+  deck: [], idx: 0, ans: {},
+  order: "seq",
+  types: new Set(), kps: new Set(), diffs: new Set(),
+  count: 20,
+  wasWrongPractice: false,
+  study: false
+};
+const ALL_TYPES = ["single","multi","tf","fill","short","essay"];
+const ALL_DIFFS = ["易","较易","中等","较难","难"];
+const HAS_KP = BANK.some(q => q.kp);
+
+/* ---------------- 工具 ---------------- */
+const $ = id => document.getElementById(id);
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+function norm(s){
+  return String(s == null ? "" : s)
+    .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+    .replace(/[\s\u3000]/g, "")
+    .replace(/[，,。．.、；;：:！!？?（）()“”"'‘’《》<>【】\[\]{}—－\-_/\\|~～]/g, "")
+    .toLowerCase();
+}
+function matchBlank(user, expect){
+  const u = norm(user), e = norm(expect);
+  if(!u || !e) return false;
+  if(u === e) return true;
+  if(e.length >= 2 && u.includes(e)) return true;
+  return false;
+}
+function shuffle(a){
+  const r = a.slice();
+  for(let i = r.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+  return r;
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+function showScreen(name){
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+  const el = $("scr-" + name);
+  if(el) el.classList.add("active");
+  window.scrollTo(0, 0);
+  document.querySelector(".navbar") && (document.querySelector(".navbar").style.display = name === "quiz" ? "" : "none");
+  const js = $("jumpSheet"); if(js) js.style.display = "none";
+}
+
+/* ---------------- 首页 ---------------- */
+function uniqueKps(){
+  const m = new Map();
+  BANK.forEach(q => { if(q.kp) m.set(q.kp, (m.get(q.kp) || 0) + 1); });
+  return Array.from(m.entries()).sort((a, b) => b[1] - a[1]);
+}
+function chipHTML(label, count, on){
+  return `<button class="chip ${on ? "on" : ""}" data-val="${esc(label)}">${esc(label)}${count != null ? `<small>${count}</small>` : ""}</button>`;
+}
+function renderHome(){
+  lastSession = loadSession();
+  if(lastSession){
+    const total = lastSession.deck.length;
+    const done = Object.values(lastSession.ans || {}).filter(a => a && a.done).length;
+    $("resumeBox").style.display = "";
+    $("resumeMeta").textContent = `已答 ${done} / 共 ${total} 题 · 上次停在第 ${Math.min((lastSession.idx || 0) + 1, total)} 题`;
+  } else {
+    $("resumeBox").style.display = "none";
+  }
+  const counts = {};
+  BANK.forEach(q => counts[q.t] = (counts[q.t] || 0) + 1);
+  $("bankSummary").innerHTML = `共 ${BANK.length} 题 · ` +
+    ALL_TYPES.filter(t => counts[t]).map(t => `${TYPE_LABEL[t]} ${counts[t]}`).join(" · ") +
+    "<br>答错进错题本（需手动移除） · 想反复看的题点收藏";
+
+  $("stTotal").textContent = BANK.length;
+  $("stDone").textContent = store.stats.answered;
+  $("stRate").textContent = store.stats.answered ? Math.round(store.stats.correct / store.stats.answered * 100) + "%" : "—";
+  const wc = Object.keys(store.wrong).length;
+  const fc = Object.keys(store.fav).length;
+  $("stWrong").textContent = wc;
+  $("wrongCount").textContent = wc;
+  $("wrongCount").classList.toggle("zero", wc === 0);
+  $("favCount").textContent = fc;
+  $("favCount").classList.toggle("zero", fc === 0);
+  $("btnWrongHome").disabled = false;
+
+  $("chipsTypes").innerHTML = ALL_TYPES.filter(t => counts[t]).map(t =>
+    chipHTML(TYPE_LABEL[t], counts[t], S.types.has(t))).join("");
+  const countOpts = [[10,"10 题"],[20,"20 题"],[30,"30 题"],[50,"50 题"],[9999,"全部"]];
+  $("chipsCount").innerHTML = countOpts.map(([v, l]) =>
+    `<button class="chip ${S.count === v ? "on" : ""}" data-count="${v}">${l}</button>`).join("");
+
+  document.querySelectorAll("#chipsTypes .chip").forEach(b => b.classList.toggle("on", S.types.has(typeOfLabel(b.dataset.val))));
+  document.querySelectorAll("#segMode button").forEach(b => b.classList.toggle("on", (b.dataset.mode === "study") === !!store.study));
+  $("hiddenCount").textContent = Object.keys(store.hidden).length;
+  document.querySelectorAll("#segAuto button").forEach(b => b.classList.toggle("on", (b.dataset.auto === "1") === store.autoNext));
+}
+function typeOfLabel(label){
+  return ALL_TYPES.find(t => TYPE_LABEL[t] === label) || label;
+}
+
+$("chipsTypes").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  const t = typeOfLabel(b.dataset.val);
+  S.types.has(t) ? S.types.delete(t) : S.types.add(t);
+  b.classList.toggle("on", S.types.has(t));
+});
+$("chipsCount").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  S.count = Number(b.dataset.count);
+  document.querySelectorAll("#chipsCount .chip").forEach(x => x.classList.toggle("on", x === b));
+});
+$("segOrder").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  S.order = b.dataset.order;
+  document.querySelectorAll("#segOrder button").forEach(x => x.classList.toggle("on", x === b));
+});
+$("segMode").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  store.study = b.dataset.mode === "study";
+  saveStore();
+  document.querySelectorAll("#segMode button").forEach(x => x.classList.toggle("on", x === b));
+  toast(store.study ? "学习模式：每道题直接显示答案" : "练习模式：答完再看答案");
+});
+
+$("btnStart").addEventListener("click", () => {
+  if(!S.types.size){ toast("至少选一种题型"); return; }
+  const pool = BANK.filter(q => S.types.has(q.t) && !store.hidden[q.id]);
+  if(!pool.length){ toast("当前筛选没有题目，换个条件试试"); return; }
+  let ids = S.order === "rand" ? shuffle(pool.map(q => q.id)) : pool.map(q => q.id);
+  if(S.count < ids.length) ids = ids.slice(0, S.count);
+  startQuiz(ids, false);
+});
+$("btnWrongHome").addEventListener("click", () => { renderWrong(); showScreen("wrong"); });
+$("btnSearch").addEventListener("click", openSearch);
+$("searchInput").addEventListener("input", e => renderSearch(e.target.value));
+$("btnHidden").addEventListener("click", () => { renderHidden(); showScreen("hidden"); });
+$("segAuto").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  store.autoNext = b.dataset.auto === "1";
+  saveStore();
+  document.querySelectorAll("#segAuto button").forEach(x => x.classList.toggle("on", x === b));
+  toast(store.autoNext ? "答对后 1 秒自动下一题" : "答对后停在本页");
+});
+$("btnFavHome").addEventListener("click", () => { renderFav(); showScreen("fav"); });
+$("btnReset").addEventListener("click", () => {
+  if(!confirm("确定清空答题统计、错题本和收藏夹吗？此操作不可恢复。")) return;
+  store = JSON.parse(JSON.stringify(DEFAULT_STORE));
+  clearSession(); lastSession = null;
+  saveStore(); renderHome(); toast("已重置");
+});
+
+/* ---------------- 开始练习 ---------------- */
+function startQuiz(ids, wasWrong){
+  if(!ids.length){ toast("没有可练习的题目"); return; }
+  S.deck = ids.slice();
+  S.idx = 0;
+  S.ans = {};
+  S.wasWrongPractice = !!wasWrong;
+  S.study = !!store.study;
+  saveSession();
+  showScreen("quiz");
+  renderQuiz();
+}
+function currentQ(){ return BY_ID.get(S.deck[S.idx]); }
+
+function resumeSession(){
+  if(!lastSession) lastSession = loadSession();
+  if(!lastSession){ toast("没有可继续的练习"); return; }
+  const deck = lastSession.deck.filter(id => BY_ID.has(id) && !store.hidden[id]);
+  if(!deck.length){
+    clearSession(); lastSession = null; renderHome(); toast("上次的题目已失效");
+    return;
+  }
+  S.deck = deck;
+  S.idx = Math.max(0, Math.min(Number(lastSession.idx) || 0, deck.length - 1));
+  S.ans = lastSession.ans || {};
+  S.wasWrongPractice = !!lastSession.wasWrong;
+  S.study = !!lastSession.study;
+  showScreen("quiz");
+  renderQuiz();
+  toast("已回到上次的位置");
+}
+
+function renderQuiz(){
+  const q = currentQ();
+  if(!q){ finish(); return; }  const answered = Object.values(S.ans).filter(a => a.done).length;
+  const correct = Object.values(S.ans).filter(a => a.done && a.ok).length;
+  $("pbar").style.width = (S.idx + 1) / S.deck.length * 100 + "%";
+  $("pnum").textContent = (S.idx + 1) + " / " + S.deck.length;
+  $("prate").textContent = S.study ? "学习模式 · 直接看答案" : "已答 " + answered + " · 正确 " + correct;
+  renderQuestion(q);
+  saveSession();
+  document.querySelector('[data-act="prev"]').disabled = S.idx === 0;
+  document.querySelector('[data-act="next"]').textContent = S.idx === S.deck.length - 1 ? "完成并结算" : "下一题";
+}
+
+function renderQuestion(q){
+  if(S.study && !(S.ans[q.id] && S.ans[q.id].revealed)) S.ans[q.id] = { revealed: true, study: true };
+  const st = S.ans[q.id] || null;
+  const done = !!st && st.done;
+  const badges = `<span class="badge t">${TYPE_LABEL[q.t]}</span>` +
+    (q.kp ? `<span class="badge">${esc(q.kp)}</span>` : "") +
+    `<span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>`;
+  let body = "";
+
+  if(q.t === "fill"){
+    body = fillStemHTML(q, st, done);
+    body += `<div class="qbtns">
+      ${!st || (!st.done && !st.revealed) ? `<button class="btn primary" style="margin:0;height:48px" data-act="checkFill">对答案</button>` : ""}
+      ${!st || (!st.done && !st.revealed) ? `<button class="btn ghost" style="flex:0 0 auto;height:48px" data-act="reveal">看答案</button>` : ""}
+    </div>`;
+  } else if(q.t === "single" || q.t === "multi"){
+    const locked = st && (st.done || st.revealed);
+    body = `<div class="stem">${stemHTML(q)}</div><div class="opts">`;
+    q.opts.forEach(o => {
+      if(!o.v) return;
+      let cls = "opt";
+      if(locked){
+        if(q.a.includes(o.k)) cls += " correct";
+        else if(st.picked && st.picked.includes(o.k)) cls += " wrong";
+      } else if(st && st.picked && st.picked.includes(o.k)){
+        cls += " picked";
+      }
+      body += `<button class="${cls}" data-act="pick" data-k="${o.k}" ${locked ? "disabled" : ""}>
+        <span class="letter">${o.k}</span><span class="txt">${esc(o.v)}</span></button>`;
+    });
+    body += `</div>`;
+    body += `<div class="qbtns">
+      ${q.t === "multi" && !locked ? `<button class="btn primary" style="margin:0;height:48px" data-act="submitMulti">提交答案</button>` : ""}
+      ${!locked ? `<button class="btn ghost" style="flex:0 0 auto;height:48px" data-act="reveal">看答案</button>` : ""}
+    </div>`;
+  } else if(q.t === "tf"){
+    const locked = st && (st.done || st.revealed);
+    const mark = k => {
+      if(locked){
+        if(q.a === k) return "correct";
+        if(st.picked === k) return "wrong";
+        return "";
+      }
+      return st && st.picked === k ? "picked" : "";
+    };
+    body = `<div class="stem">${stemHTML(q)}</div>
+      <div class="opts">
+        <button class="opt ${mark("T")}" data-act="pickTF" data-k="T" ${locked ? "disabled" : ""}>
+          <span class="letter">√</span><span class="txt">正确</span></button>
+        <button class="opt ${mark("F")}" data-act="pickTF" data-k="F" ${locked ? "disabled" : ""}>
+          <span class="letter">×</span><span class="txt">错误</span></button>
+      </div>`;
+    body += `<div class="qbtns">${!locked ? `<button class="btn ghost" style="flex:0 0 auto;height:48px" data-act="reveal">看答案</button>` : ""}</div>`;
+  } else {
+    body = `<div class="stem">${stemHTML(q)}</div>
+      <textarea class="textarea" id="selfAnswer" placeholder="可以先在草稿区写下你的答案（不评分，仅自我对照）">${st && st.note ? esc(st.note) : ""}</textarea>
+      <div class="qbtns">
+        ${(!st || !st.revealed) ? `<button class="btn primary" style="margin:0;height:48px" data-act="reveal">查看参考答案</button>` : ""}
+      </div>`;
+    if(st && st.revealed && !st.done && !S.study){
+      body += `<div class="qbtns">
+        <button class="btn" style="height:48px;background:linear-gradient(180deg,#25a06a,#128a56);color:#fff" data-act="selfOK">我答对了</button>
+        <button class="btn ghost" style="flex:0 0 auto;height:48px" data-act="selfNO">没答对</button>
+      </div>`;
+    }
+  }
+
+  const isFav = !!store.fav[q.id];
+  $("qcard").innerHTML = `<div class="qhead">
+      <div class="badges">${badges}</div>
+      <div class="qacts">
+        <button class="fav-btn ${isFav ? "on" : ""}" data-act="fav" aria-pressed="${isFav}">${isFav ? "★ 已收藏" : "☆ 收藏"}</button>
+        <button class="hide-btn" data-act="hide">✕ 不再显示</button>
+      </div>
+    </div>
+    ${q.img ? `<img class="qimg" src="${q.img}" alt="题目配图">` : ""}${body}<div id="fbSlot"></div>`;
+  if(st && st.revealed) renderFeedback(q, st);
+  saveSession();
+}
+
+function stemHTML(q){
+  return esc(q.q).replace(/\n/g, "<br>");
+}
+function displayStem(q){
+  if(q.t === "fill") return esc(q.q).replace(/\n/g, "<br>").replace(BLANK_RE, '<span class="ph"></span>');
+  return stemHTML(q);
+}
+const BLANK_RE = /\u3000{2,}| {2,}|_{3,}|＿{2,}/g;
+
+function fillStemHTML(q, st, done){
+  const locked = st && (st.done || st.revealed);
+  const inline = q.blanks > 0 && q.parts && q.parts.length === q.blanks;
+  const html = esc(q.q).replace(/\n/g, "<br>");
+  if(inline){
+    const segs = html.split(BLANK_RE);
+    const makeInput = k => {
+      const val = (S.study && q.parts && q.parts[k]) ? q.parts[k] : (st && st.inputs ? st.inputs[k] : "");
+      let cls = "fill";
+      if(done) cls += st.perBlank && st.perBlank[k] ? " ok" : " bad";
+      else if(S.study) cls += " ok";
+      const exp = (q.parts && q.parts[k]) ? q.parts[k] : "";
+      const w = Math.min(12, Math.max(4, exp.length * 0.95 + 1.8));
+      return `<input class="${cls}" data-fill="${k}" value="${esc(val)}" style="width:${w.toFixed(1)}em" ${locked ? "disabled" : ""} autocomplete="off" spellcheck="false">`;
+    };
+    let out = segs[0] || "";
+    for(let k = 0; k < segs.length - 1; k++){
+      let nxt = segs[k + 1] || "";
+      let tail = "";
+      const pm = nxt.match(/^[、，。；：,.;:]+/);
+      if(pm){ tail = pm[0]; nxt = nxt.slice(tail.length); segs[k + 1] = nxt; }
+      out += `<span class="nw">${makeInput(k)}${tail}</span>` + segs[k + 1];
+    }
+    return `<div class="stem">${out}</div>
+      <div class="hintline" style="font-size:12.5px;color:#8892a6;margin-top:10px">共 ${q.blanks} 空，直接在空格处填写；同义表述可点“看答案”后自行核对。</div>`;
+  }
+  const html2 = html.replace(BLANK_RE, "＿＿＿");
+  const val = st && st.inputs ? st.inputs[0] : "";
+  let cls = "wide" + (done ? (st.perBlank && st.perBlank[0] ? " ok" : " bad") : "");
+  return `<div class="stem">${html2}</div>
+    <input class="${cls}" id="wideFill" value="${esc(val)}" placeholder="写出完整答案（多空可用顿号或空格分隔）" ${locked ? "disabled" : ""} autocomplete="off" spellcheck="false">`;
+}
+
+function answerLine(q){
+  if(q.t === "tf") return q.a === "T" ? "√ 正确" : "× 错误";
+  if(q.t === "single" || q.t === "multi"){
+    const opt = (q.opts || []).find(o => o.k === q.a);
+    return q.a + (opt && opt.v ? "．" + opt.v : "");
+  }
+  return q.a;
+}
+function answerTextHTML(q){
+  if(q.t === "fill") return `<div class="ans"><b>参考答案：</b>${esc(q.a)}</div>`;
+  if(q.t === "tf") return `<div class="ans"><b>正确答案：</b>${q.a === "T" ? "√ 正确" : "× 错误"}</div>`;
+  if(q.t === "single" || q.t === "multi") return `<div class="ans"><b>正确答案：</b>${esc(answerLine(q))}</div>`;
+  return `<div class="ans"><b>参考答案：</b>\n${esc(q.a)}</div>`;
+}
+
+function renderFeedback(q, st){
+  const slot = $("fbSlot");
+  if(!slot || !st || !st.revealed) return;
+  if(st.answered){
+    if(st.ok){
+      slot.innerHTML = `<div class="fb ok"><b>回答正确</b>${st.selfEval ? "" : answerTextHTML(q)}</div>`;
+    } else {
+      slot.innerHTML = `<div class="fb bad"><b>回答错误</b>${answerTextHTML(q)}${q.t === "fill" && st.perBlank ? `<div class="hint">逐空对照：${st.perBlank.map((v, i) => (v ? "✓" : "✗")).join(" ")}</div>` : ""}</div>`;
+    }
+    if(q.t === "short" || q.t === "essay"){
+      slot.innerHTML = `<div class="fb info"><b>参考答案</b>\n${esc(q.a)}</div>`;
+    }
+  } else {
+    slot.innerHTML = S.study
+      ? `<div class="fb info"><b>学习模式</b>${answerTextHTML(q)}</div>`
+      : `<div class="fb info">已显示答案（未计入答题记录）${answerTextHTML(q)}</div>`;
+  }
+}
+
+/* ---------------- 判定 ---------------- */
+function record(q, ok){
+  const st = S.ans[q.id];
+  if(!st || st.counted) return;
+  st.counted = true;
+  store.stats.answered += 1;
+  if(ok) store.stats.correct += 1;
+  if(!ok){
+    const w = store.wrong[q.id] || {n:0, ts:0};
+    w.n += 1; w.ts = Date.now(); w.ok = false;
+    store.wrong[q.id] = w;
+  } else if(store.wrong[q.id]){
+    store.wrong[q.id].ok = true;
+    toast("答对了，错题本里保留，可手动移除");
+  }
+  saveStore();
+}
+
+function judgePick(q, k){
+  const st = S.ans[q.id] || (S.ans[q.id] = {});
+  if(st.done || st.revealed) return;
+  if(q.t === "multi"){
+    st.picked = st.picked || [];
+    const at = st.picked.indexOf(k);
+    at >= 0 ? st.picked.splice(at, 1) : st.picked.push(k);
+    renderQuestion(q);
+    return;
+  }
+  st.picked = k;
+  st.done = true;
+  st.answered = true;
+  st.ok = k === q.a;
+  st.revealed = true;
+  record(q, st.ok);
+  if(st.ok) scheduleAutoNext();
+  renderQuiz();
+}
+
+function judgeMulti(q){
+  const st = S.ans[q.id] || (S.ans[q.id] = {});
+  if(st.done || st.revealed) return;
+  if(!st.picked || !st.picked.length){ toast("先选择答案再提交"); return; }
+  st.done = true; st.answered = true; st.revealed = true;
+  st.ok = st.picked.slice().sort().join("") === q.a.split("").sort().join("");
+  record(q, st.ok);
+  if(st.ok) scheduleAutoNext();
+  renderQuiz();
+}
+
+function judgeFill(q){
+  const st = S.ans[q.id] || (S.ans[q.id] = {});
+  if(st.done || st.revealed) return;
+  const inline = q.blanks > 0 && q.parts.length === q.blanks;
+  let inputs = [];
+  if(inline){
+    document.querySelectorAll("[data-fill]").forEach(inp => { inputs[Number(inp.dataset.fill)] = inp.value.trim(); });
+  } else {
+    const el = $("wideFill");
+    inputs = [el ? el.value.trim() : ""];
+  }
+  if(inputs.every(v => !v)){ toast("先填写答案"); return; }
+  st.inputs = inputs;
+  if(inline){
+    st.perBlank = q.parts.map((p, i) => matchBlank(inputs[i] || "", p));
+    st.ok = st.perBlank.every(Boolean);
+  } else {
+    const joined = q.parts.join("");
+    const u = norm(inputs[0]);
+    st.ok = norm(inputs[0]) === norm(q.a) || (q.parts.length > 1 ? q.parts.every(p => norm(inputs[0]).includes(norm(p))) : (u.includes(norm(joined)) || norm(joined).includes(u) && norm(joined).length <= 8));
+    st.perBlank = [st.ok];
+  }
+  st.done = true; st.answered = true; st.revealed = true; st.selfEval = false;
+  record(q, st.ok);
+  if(st.ok) scheduleAutoNext();
+  renderQuiz();
+}
+
+function reveal(q){
+  const st = S.ans[q.id] || (S.ans[q.id] = {});
+  if(st.done) return;
+  st.revealed = true;
+  renderQuestion(q);
+}
+
+function selfEval(q, ok){
+  const st = S.ans[q.id] || (S.ans[q.id] = {});
+  st.done = true; st.answered = true; st.revealed = true; st.ok = ok; st.selfEval = true;
+  record(q, ok);
+  if(ok) scheduleAutoNext();
+  renderQuiz();
+}
+
+/* ---------------- 事件 ---------------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if(el){
+    const act = el.dataset.act;
+    const q = currentQ();
+    switch(act){
+      case "pick": judgePick(q, el.dataset.k); return;
+      case "pickTF": judgePick(q, el.dataset.k); return;
+      case "submitMulti": judgeMulti(q); return;
+      case "checkFill": judgeFill(q); return;
+      case "reveal":
+        if(q.t === "short" || q.t === "essay"){
+          const st = S.ans[q.id] || (S.ans[q.id] = {});
+          const ta = $("selfAnswer");
+          if(ta) st.note = ta.value;
+          st.revealed = true;
+          renderQuestion(q);
+          return;
+        }
+        reveal(q); return;
+      case "selfOK": selfEval(q, true); return;
+      case "selfNO": selfEval(q, false); return;
+      case "prev": cancelAutoNext(); if(S.idx > 0){ S.idx--; renderQuiz(); } return;
+      case "next":
+        cancelAutoNext();
+        if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); } else { finish(); }
+        return;
+      case "home": cancelAutoNext(); showScreen("home"); renderHome(); return;
+      case "finish": finish(); return;
+      case "jump": openJump(); return;
+      case "closeJump": closeJump(); return;
+      case "resume": resumeSession(); return;
+      case "discard":
+        clearSession(); lastSession = null; renderHome(); toast("已放弃上次练习");
+        return;
+      case "again": startQuiz(S.deck.slice(), S.wasWrongPractice); return;
+      case "wrong": renderWrong(); showScreen("wrong"); return;
+      case "practiceWrong": practiceWrong(); return;
+      case "search": openSearch(); return;
+      case "practiceSearch": practiceSearch(); return;
+      case "hide": hideQuestion(q); return;
+      case "hidden": renderHidden(); showScreen("hidden"); return;
+      case "restoreAll": restoreAllHidden(); return;
+      case "fav": toggleFav(q); return;
+      case "practiceFav": practiceFav(); return;
+      case "clearFav":
+        if(!Object.keys(store.fav).length){ toast("收藏夹是空的"); return; }
+        if(confirm("确定清空收藏夹吗？")){ store.fav = {}; saveStore(); renderFav(); renderHome(); toast("收藏夹已清空"); }
+        return;
+      case "clearWrong":
+        if(!Object.keys(store.wrong).length){ toast("错题本是空的"); return; }
+        if(confirm("确定清空错题本吗？")){ store.wrong = {}; saveStore(); renderWrong(); renderHome(); toast("错题本已清空"); }
+        return;
+    }
+  }
+
+  const jc = e.target.closest("[data-jump]");
+  if(jc){
+    const i = Number(jc.dataset.jump);
+    if(i >= 0 && i < S.deck.length){ S.idx = i; closeJump(); renderQuiz(); }
+    return;
+  }
+  const hr = e.target.closest("[data-hrestore]");
+  if(hr){ restoreHidden(hr.dataset.hrestore); return; }
+  const so = e.target.closest("[data-search-open]");
+  if(so){ startQuiz([so.dataset.searchOpen], false); return; }
+  const wb = e.target.closest("[data-wtoggle]");
+  if(wb){ wb.closest(".witem").classList.toggle("open"); return; }
+  const rm = e.target.closest("[data-wdel]");
+  if(rm){
+    const id = rm.dataset.wdel;
+    delete store.wrong[id]; saveStore(); renderWrong(); renderHome(); toast("已移除");
+    return;
+  }
+  const fdel = e.target.closest("[data-fdel]");
+  if(fdel){
+    const id = fdel.dataset.fdel;
+    delete store.fav[id]; saveStore(); renderFav(); renderHome(); toast("已取消收藏");
+    return;
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if(!$("scr-quiz").classList.contains("active")) return;
+  const q = currentQ(); if(!q) return;
+  if(e.key === "Enter"){ e.preventDefault(); if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); } else finish(); }
+  if(e.key === "ArrowLeft" && S.idx > 0){ S.idx--; renderQuiz(); }
+  if(e.key === "ArrowRight"){ if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); } }
+  const map = {a:"A", b:"B", c:"C", d:"D", e:"E"};
+  const k = map[String(e.key).toLowerCase()];
+  if(k && (q.t === "single" || q.t === "multi")){ judgePick(q, k); }
+});
+
+/* ---------------- 题目跳转 ---------------- */
+function openJump(){
+  cancelAutoNext();
+  renderJump();
+  const sh = $("jumpSheet");
+  if(sh) sh.style.display = "";
+}
+function closeJump(){
+  const sh = $("jumpSheet");
+  if(sh) sh.style.display = "none";
+}
+function renderJump(){
+  const done = S.deck.filter(id => S.ans[id] && S.ans[id].done);
+  const okc = done.filter(id => S.ans[id].ok).length;
+  $("jumpMeta").textContent = `已答 ${done.length} / ${S.deck.length} · 正确 ${okc}`;
+  $("jumpGrid").innerHTML = S.deck.map((id, i) => {
+    const a = S.ans[id];
+    let cls = "jump-cell";
+    if(a && a.done) cls += a.ok ? " ok" : " bad";
+    if(i === S.idx) cls += " cur";
+    return `<button class="${cls}" data-jump="${i}">${i + 1}</button>`;
+  }).join("");
+}
+
+/* ---------------- 结算 ---------------- */
+function finish(){
+  clearSession(); lastSession = null;
+  if(S.study){ showScreen("home"); renderHome(); toast("学习模式结束"); return; }
+  const total = S.deck.length;
+  const doneIds = S.deck.filter(id => S.ans[id] && S.ans[id].done);
+  const correct = doneIds.filter(id => S.ans[id].ok).length;
+  const rate = doneIds.length ? Math.round(correct / doneIds.length * 100) : 0;
+  $("sumAnswered").textContent = doneIds.length + " / " + total;
+  $("sumCorrect").textContent = correct;
+  $("sumWrong").textContent = doneIds.length - correct;
+  $("sumRate").textContent = rate + "%";
+  $("ring").style.setProperty("--p", rate);
+  $("sumTip").textContent = rate >= 90 ? "状态不错，可以挑战更高难度。" : rate >= 60 ? "基础还在，错题过一遍再练。" : "错题已收录，建议先看错题本。";
+  showScreen("summary");
+}
+
+/* ---------------- 错题本 ---------------- */
+function renderWrong(){
+  const ids = Object.keys(store.wrong).sort((a, b) => (store.wrong[b].ts || 0) - (store.wrong[a].ts || 0));
+  $("wrongSub").textContent = `共 ${ids.length} 题 · 只有手动移除才会消失`;
+  if(!ids.length){
+    $("wlist").innerHTML = `<div class="empty"><div class="big">✓</div>错题本是空的<br><span style="font-size:12.5px">答错的题会自动收进这里</span></div>`;
+    return;
+  }
+  $("wlist").innerHTML = ids.map(id => {
+    const q = BY_ID.get(id);
+    if(!q) return "";
+    const w = store.wrong[id];
+    return `<div class="witem">
+      <div class="top">
+        <span class="badge t">${TYPE_LABEL[q.t]}</span>
+        <span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>
+        ${q.kp ? `<span class="badge">${esc(q.kp)}</span>` : ""}
+        ${w.n > 1 ? `<span class="badge d5">错 ${w.n} 次</span>` : ""}
+        ${w.ok ? `<span class="badge d1">已答对</span>` : ""}
+      </div>
+      <div class="q">${displayStem(q)}</div>
+      <div class="a">${esc(answerLine(q))}</div>
+      <div class="acts">
+        <button data-wtoggle="1">展开/收起答案</button>
+        <button class="del" data-wdel="${esc(id)}">移出错题本</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function practiceWrong(){
+  const ids = Object.keys(store.wrong);
+  if(!ids.length){ toast("错题本是空的，先去练几题吧"); return; }
+  startQuiz(shuffle(ids), true);
+}
+
+/* ---------------- 收藏夹 ---------------- */
+function toggleFav(q){
+  if(store.fav[q.id]){ delete store.fav[q.id]; toast("已取消收藏"); }
+  else { store.fav[q.id] = { ts: Date.now() }; toast("已收藏，可在收藏夹里反复看"); }
+  saveStore();
+  const btn = document.querySelector('[data-act="fav"]');
+  if(btn){
+    const on = !!store.fav[q.id];
+    btn.classList.toggle("on", on);
+    btn.textContent = on ? "★ 已收藏" : "☆ 收藏";
+    btn.setAttribute("aria-pressed", String(on));
+  }
+}
+
+function renderFav(){
+  const ids = Object.keys(store.fav).sort((a, b) => (store.fav[b].ts || 0) - (store.fav[a].ts || 0));
+  $("favSub").textContent = `共 ${ids.length} 题 · 答题时点右上角 ☆ 即可收藏`;
+  if(!ids.length){
+    $("flist").innerHTML = `<div class="empty"><div class="big">☆</div>收藏夹还是空的<br><span style="font-size:12.5px">答题时点题目右上角“收藏”，这里就会存下来</span></div>`;
+    return;
+  }
+  $("flist").innerHTML = ids.map(id => {
+    const q = BY_ID.get(id);
+    if(!q) return "";
+    return `<div class="witem">
+      <div class="top">
+        <span class="badge t">${TYPE_LABEL[q.t]}</span>
+        <span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>
+        ${q.kp ? `<span class="badge">${esc(q.kp)}</span>` : ""}
+      </div>
+      <div class="q">${displayStem(q)}</div>
+      <div class="a">${esc(answerLine(q))}</div>
+      <div class="acts">
+        <button data-wtoggle="1">展开/收起答案</button>
+        <button class="del" data-fdel="${esc(id)}">取消收藏</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function practiceFav(){
+  const ids = Object.keys(store.fav);
+  if(!ids.length){ toast("收藏夹是空的，先去答题时点收藏吧"); return; }
+  startQuiz(shuffle(ids), false);
+}
+
+/* ---------------- 搜索 ---------------- */
+let searchResults = [];
+
+function openSearch(){
+  showScreen("search");
+  const inp = $("searchInput");
+  if(inp){ inp.value = ""; }
+  renderSearch("");
+  if(inp) setTimeout(() => inp.focus(), 30);
+}
+
+function renderSearch(term){
+  const t = String(term || "").trim().replace(/^#/, "");
+  const box = $("slist");
+  if(!t){
+    $("searchSub").textContent = "输入题干关键词，或直接输入题号（如 12）";
+    box.innerHTML = `<div class="empty"><div class="big">🔍</div>输入关键词或题号开始搜索</div>`;
+    $("btnPracticeSearch").disabled = true;
+    $("btnPracticeSearch").textContent = "练习搜索结果";
+    searchResults = [];
+    return;
+  }
+  const isNum = /^\d+$/.test(t);
+  const low = t.toLowerCase();
+  const textHit = q => q.q.toLowerCase().includes(low) ||
+    (q.opts && q.opts.some(o => o.v && o.v.toLowerCase().includes(low)));
+  let hits;
+  if(isNum){
+    hits = BANK.filter(q => String(q.seq) === t);
+    if(!hits.length) hits = BANK.filter(textHit);
+  } else {
+    hits = BANK.filter(textHit);
+  }
+  searchResults = hits.filter(q => !store.hidden[q.id]).map(q => q.id);
+  $("searchSub").textContent = hits.length
+    ? (isNum ? `题号 ${t}：找到 ${hits.length} 题` : `找到 ${hits.length} 题`)
+    : "没有找到相关题目";
+  $("btnPracticeSearch").disabled = hits.length === 0;
+  $("btnPracticeSearch").textContent = hits.length ? `练习搜索结果（${hits.length} 题）` : "练习搜索结果";
+  if(!hits.length){
+    box.innerHTML = `<div class="empty"><div class="big">∅</div>没有找到，换个关键词或题号试试</div>`;
+    return;
+  }
+  const show = hits.slice(0, 80);
+  box.innerHTML = show.map(q => `<div class="witem">
+      <div class="top">
+        <span class="badge t">${TYPE_LABEL[q.t]}</span>
+        <span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>
+        <span class="badge">第 ${esc(q.seq)} 题</span>
+      </div>
+      <div class="q">${displayStem(q)}</div>
+      <div class="a">${esc(answerLine(q))}</div>
+      <div class="acts">
+        <button data-wtoggle="1">展开/收起答案</button>
+        <button data-search-open="${esc(q.id)}">单独练这题</button>
+      </div>
+    </div>`).join("") +
+    (hits.length > 80 ? `<div class="empty">只显示前 80 条（共 ${hits.length} 条），请把关键词写细一点</div>` : "");
+}
+
+function practiceSearch(){
+  if(!searchResults.length){ toast("先搜索出题目"); return; }
+  startQuiz(shuffle(searchResults.slice()), false);
+}
+
+/* ---------------- 隐藏与自动下一题 ---------------- */
+let autoTimer = null;
+
+function cancelAutoNext(){
+  if(autoTimer){ clearTimeout(autoTimer); autoTimer = null; }
+}
+
+function scheduleAutoNext(){
+  cancelAutoNext();
+  if(!store.autoNext || S.study) return;
+  autoTimer = setTimeout(() => {
+    autoTimer = null;
+    if(!$("scr-quiz").classList.contains("active")) return;
+    if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); }
+    else finish();
+  }, 1000);
+}
+
+function hideQuestion(q){
+  if(!q) return;
+  cancelAutoNext();
+  store.hidden[q.id] = Date.now();
+  if(store.wrong) delete store.wrong[q.id];
+  if(store.fav) delete store.fav[q.id];
+  saveStore();
+  toast("已隐藏，以后不会再出现");
+  if($("scr-quiz").classList.contains("active")){
+    if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); }
+    else finish();
+  }
+  renderHome();
+}
+
+function restoreHidden(id){
+  delete store.hidden[id];
+  saveStore();
+  renderHidden();
+  renderHome();
+  toast("已恢复");
+}
+
+function restoreAllHidden(){
+  if(!Object.keys(store.hidden).length){ toast("没有隐藏的题目"); return; }
+  if(!confirm("确定把所有隐藏的题都恢复吗？")) return;
+  store.hidden = {};
+  saveStore();
+  renderHidden();
+  renderHome();
+  toast("已全部恢复");
+}
+
+function renderHidden(){
+  const ids = Object.keys(store.hidden).sort((a, b) => (store.hidden[b] || 0) - (store.hidden[a] || 0));
+  $("hiddenSub").textContent = `已隐藏 ${ids.length} 题 · 恢复后会重新出现在练习和搜索里`;
+  if(!ids.length){
+    $("hlist").innerHTML = `<div class="empty"><div class="big">✓</div>没有隐藏的题目<br><span style="font-size:12.5px">答题时点“✕ 不再显示”，题目就会收进这里</span></div>`;
+    return;
+  }
+  $("hlist").innerHTML = ids.map(id => {
+    const q = BY_ID.get(id);
+    if(!q) return "";
+    return `<div class="witem">
+      <div class="top">
+        <span class="badge t">${TYPE_LABEL[q.t]}</span>
+        <span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>
+        <span class="badge">第 ${esc(q.seq)} 题</span>
+      </div>
+      <div class="q">${displayStem(q)}</div>
+      <div class="acts"><button data-hrestore="${esc(id)}">恢复显示</button></div>
+    </div>`;
+  }).join("");
+}
+
+/* ---------------- 初始化 ---------------- */
+S.types = new Set(ALL_TYPES);
+S.kps = new Set(uniqueKps().map(([k]) => k));
+S.diffs = new Set(ALL_DIFFS);
+renderHome();
+showScreen("home");
+</script>
+</body>
+</html>

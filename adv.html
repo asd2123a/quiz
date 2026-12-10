@@ -221,6 +221,11 @@
         <button data-auto="1" class="on">1 秒自动下一题</button>
         <button data-auto="0">停在本页</button>
       </div>
+      <div class="panel-title">解析</div>
+      <div class="seg" id="segAI">
+        <button data-ai="0" class="on">普通</button>
+        <button data-ai="1">解析版（答完自动出 AI 解析）</button>
+      </div>
       <button class="btn primary" id="btnStart">开始答题</button>
       <button class="btn ghost" id="btnSearch" style="width:100%;margin-top:10px">🔍 搜索题目（题干 / 题号）</button>
       <button class="btn ghost" id="btnHidden" style="width:100%;margin-top:8px;color:#8a93a8">已隐藏 <span id="hiddenCount">0</span> 题</button>
@@ -358,6 +363,16 @@ const TYPE_LABEL = {fill:"填空", single:"单选", multi:"多选", tf:"判断",
 const DIFF_CLASS = {"易":"d1", "较易":"d2", "中等":"d3", "较难":"d4", "难":"d5"};
 const STORE_KEY = "bpq-adv.v1";
 const SESSION_KEY = "bpq-adv.session.v1";
+const AI_ENDPOINT = "https://entire-rhinoceros-d6dvtn1c71ef65.service.tcloudbase.com/aiExplain";
+const AI_CACHE_KEY = "ai-cache-adv-v1";
+let aiRequested = new Set();
+const aiCache = (() => {
+  try { return new Map(Object.entries(JSON.parse(localStorage.getItem(AI_CACHE_KEY) || "{}"))); }
+  catch(e){ return new Map(); }
+})();
+function saveAiCache(){
+  try { localStorage.setItem(AI_CACHE_KEY, JSON.stringify(Object.fromEntries(aiCache))); } catch(e){}
+}
 let lastSession = null;
 
 /* ---------------- 本地存储 ---------------- */
@@ -501,6 +516,7 @@ function renderHome(){
   document.querySelectorAll("#segMode button").forEach(b => b.classList.toggle("on", (b.dataset.mode === "study") === !!store.study));
   $("hiddenCount").textContent = Object.keys(store.hidden).length;
   document.querySelectorAll("#segAuto button").forEach(b => b.classList.toggle("on", (b.dataset.auto === "1") === store.autoNext));
+  document.querySelectorAll("#segAI button").forEach(b => b.classList.toggle("on", (b.dataset.ai === "1") === !!store.aiMode));
 }
 function typeOfLabel(label){
   return ALL_TYPES.find(t => TYPE_LABEL[t] === label) || label;
@@ -543,6 +559,13 @@ $("btnFavHome").addEventListener("click", () => { renderFav(); showScreen("fav")
 $("btnSearch").addEventListener("click", openSearch);
 $("searchInput").addEventListener("input", e => renderSearch(e.target.value));
 $("btnHidden").addEventListener("click", () => { renderHidden(); showScreen("hidden"); });
+$("segAI").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  store.aiMode = b.dataset.ai === "1";
+  saveStore();
+  document.querySelectorAll("#segAI button").forEach(x => x.classList.toggle("on", x === b));
+  toast(store.aiMode ? "解析版：答完自动出 AI 解析，不自动翻页" : "普通模式");
+});
 $("segAuto").addEventListener("click", e => {
   const b = e.target.closest("button"); if(!b) return;
   store.autoNext = b.dataset.auto === "1";
@@ -565,6 +588,7 @@ function startQuiz(ids, wasWrong){
   S.ans = {};
   S.wasWrongPractice = !!wasWrong;
   S.study = !!store.study;
+  S.aiMode = !!store.aiMode;
   saveSession();
   showScreen("quiz");
   renderQuiz();
@@ -756,6 +780,53 @@ function renderFeedback(q, st){
       ? `<div class="fb info"><b>学习模式</b>${answerTextHTML(q)}</div>`
       : `<div class="fb info">已显示答案（未计入答题记录）${answerTextHTML(q)}</div>`;
   }
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<div class="qbtns"><button class="btn light" data-act="ai">🤖 AI 解析这道题</button></div><div id="aiBox"></div>`;
+  slot.appendChild(wrap);
+  if(store.aiMode){
+    if(aiCache.has(q.id)){
+      $("aiBox").innerHTML = `<div class="fb info"><b>AI 解析</b>\n${esc(aiCache.get(q.id))}</div>`;
+    } else if(!aiRequested.has(q.id)){
+      aiRequested.add(q.id);
+      askAI(q);
+    }
+  }
+}
+
+async function askAI(q){
+  const box = $("aiBox");
+  if(!box) return;
+  if(!AI_ENDPOINT){
+    box.innerHTML = `<div class="fb info">AI 解析还没接入：需要先部署云函数，并把地址填进题库配置。</div>`;
+    return;
+  }
+  if(aiCache.has(q.id)){
+    box.innerHTML = `<div class="fb info"><b>AI 解析</b>\n${esc(aiCache.get(q.id))}</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="fb info">AI 正在分析，请稍候…</div>`;
+  const st = S.ans[q.id] || {};
+  try{
+    const r = await fetch(AI_ENDPOINT, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        type: q.t,
+        question: q.q,
+        options: (q.opts || []).map(o => o.k + "、" + o.v),
+        answer: q.a,
+        picked: st.picked || ""
+      })
+    });
+    const d = await r.json();
+    const text = (d && (d.text || d.reply || d.answer)) || "";
+    if(!text) throw new Error("empty");
+    aiCache.set(q.id, text);
+    saveAiCache();
+    box.innerHTML = `<div class="fb info"><b>AI 解析</b>\n${esc(text)}</div>`;
+  }catch(e){
+    box.innerHTML = `<div class="fb bad">AI 解析失败，稍后再试；如果一直失败，可能是云函数或 Key 的问题。</div>`;
+  }
 }
 
 /* ---------------- 判定 ---------------- */
@@ -894,6 +965,7 @@ document.addEventListener("click", e => {
       case "search": openSearch(); return;
       case "practiceSearch": practiceSearch(); return;
       case "hide": hideQuestion(q); return;
+      case "ai": askAI(q); return;
       case "hidden": renderHidden(); showScreen("hidden"); return;
       case "restoreAll": restoreAllHidden(); return;
       case "clearFav":
@@ -1143,7 +1215,7 @@ function cancelAutoNext(){
 
 function scheduleAutoNext(){
   cancelAutoNext();
-  if(!store.autoNext || S.study) return;
+  if(!store.autoNext || S.study || store.aiMode) return;
   autoTimer = setTimeout(() => {
     autoTimer = null;
     if(!$("scr-quiz").classList.contains("active")) return;

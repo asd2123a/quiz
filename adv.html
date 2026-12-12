@@ -630,9 +630,11 @@ function renderQuestion(q){
   if(S.study && !(S.ans[q.id] && S.ans[q.id].revealed)) S.ans[q.id] = { revealed: true, study: true };
   const st = S.ans[q.id] || null;
   const done = !!st && st.done;
-  const badges = `<span class="badge t">${TYPE_LABEL[q.t]}</span>` +
-    (q.kp ? `<span class="badge">${esc(q.kp)}</span>` : "") +
-    `<span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>`;
+  const wq = store.wrong[q.id];
+  const badges = <span class="badge t"></span> +
+    (q.kp ? <span class="badge"></span> : "") +
+    <span class="badge "></span> +
+    (wq && wq.n ? <span class="badge d5">错  次</span> : "");
   let body = "";
 
   if(q.t === "fill"){
@@ -1090,7 +1092,11 @@ function renderWrong(){
 function practiceWrong(){
   const ids = Object.keys(store.wrong);
   if(!ids.length){ toast("错题本是空的，先去练几题吧"); return; }
-  startQuiz(shuffle(ids), true);
+  const sorted = ids.slice().sort((a, b) => {
+    const wa = store.wrong[a] || {}, wb = store.wrong[b] || {};
+    return (wb.n || 0) - (wa.n || 0) || (wb.ts || 0) - (wa.ts || 0);
+  });
+  startQuiz(sorted, true);
 }
 
 /* ---------------- 收藏夹 ---------------- */

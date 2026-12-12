@@ -260,9 +260,6 @@
           <button class="icon-btn" data-act="closeJump" style="width:34px;height:34px;flex:0 0 34px">✕</button>
         </div>
         <div class="jump-grid" id="jumpGrid"></div>
-        <div style="padding:12px 14px 16px">
-          <button class="btn danger" id="btnRemoveWrong" style="width:100%" data-act="removeWrong">从错题本移除这道题</button>
-        </div>
 
       </div>
     </div>
@@ -794,6 +791,22 @@ function renderFeedback(q, st){
     wqTip.textContent = "这道题累计错过 " + store.wrong[q.id].n + " 次";
     slot.appendChild(wqTip);
   }
+  if(st && st.answered && store.wrong[q.id]){
+    const rmBtn = document.createElement("button");
+    rmBtn.className = "btn ghost";
+    rmBtn.style.cssText = "margin-top:10px;font-size:12.5px;color:#c0392b;border-color:#f0d0d0";
+    rmBtn.textContent = "从错题本移除这道题";
+    rmBtn.addEventListener("click", function(){
+      if(confirm("把这道题从错题本移除？")){
+        delete store.wrong[q.id];
+        saveStore();
+        renderHome();
+        renderQuiz();
+        toast("已从错题本移除");
+      }
+    });
+    slot.appendChild(rmBtn);
+  }
   const wrap = document.createElement("div");
   wrap.innerHTML = `<div class="qbtns"><button class="btn light" data-act="ai">🤖 AI 解析这道题</button></div><div id="aiBox"></div>`;
   slot.appendChild(wrap);
@@ -966,25 +979,7 @@ document.addEventListener("click", e => {
         return;
       case "home": cancelAutoNext(); showScreen("home"); renderHome(); return;
       case "finish": finish(); return;
-      case "jump": openJump(); {
-        const cq = currentQ();
-        const rb = $("btnRemoveWrong");
-        if(rb) rb.style.display = (cq && store.wrong[cq.id]) ? "" : "none";
-      } return;
-      case "removeWrong": {
-        const rq = currentQ();
-        if(!rq || !store.wrong[rq.id]){ toast("这道题不在错题本里"); return; }
-        if(confirm("把这道题从错题本移除？")){
-          delete store.wrong[rq.id];
-          saveStore();
-          renderHome();
-          closeJump();
-          renderQuiz();
-          toast("已从错题本移除");
-        }
-        return;
-      }
-      
+      case "jump": openJump(); return;
       case "closeJump": closeJump(); return;
       case "resume": resumeSession(); return;
       case "discard":

@@ -1212,5 +1212,106 @@ S.diffs = new Set(ALL_DIFFS);
 renderHome();
 showScreen("home");
 </script>
+<script>
+(function () {
+  var AUTH = "https://entire-rhinoceros-d6dvtn1c71ef65.service.tcloudbase.com/auth";
+  var ID_KEY = "quiz_sync_id";
+
+  function ready(fn) {
+    if (document.readyState !== "loading") fn();
+    else document.addEventListener("DOMContentLoaded", fn);
+  }
+
+  ready(function () {
+    var btn = document.createElement("button");
+    btn.id = "syncBtn";
+    btn.textContent = "☁";
+    btn.title = "云同步";
+    btn.style.cssText = "position:fixed;right:16px;bottom:88px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid #dbe4fb;background:#fff;color:#2b5bd7;font-size:20px;box-shadow:0 8px 20px rgba(23,43,99,.15);cursor:pointer";
+    document.body.appendChild(btn);
+
+    var mask = document.createElement("div");
+    mask.id = "syncMask";
+    mask.style.cssText = "display:none;position:fixed;inset:0;z-index:70;background:rgba(16,24,40,.45);align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
+    mask.innerHTML =
+      '<div style="background:#fff;border-radius:16px;padding:20px;width:100%;max-width:360px">' +
+      '<div style="font-size:17px;font-weight:700;margin-bottom:6px">云同步</div>' +
+      '<div style="font-size:12.5px;color:#68738a;line-height:1.7;margin-bottom:12px">同一个同步码，手机和电脑就能共用记录。别和别人共用同一个码。</div>' +
+      '<input id="syncId" placeholder="同步码，例如 OWNER1" style="width:100%;padding:10px;border:1px solid #e4e9f4;border-radius:10px;font-size:16px;outline:none;text-transform:uppercase">' +
+      '<div id="syncMsg" style="font-size:12.5px;color:#68738a;margin-top:10px;line-height:1.6"> </div>' +
+      '<div style="display:flex;gap:8px;margin-top:14px">' +
+      '<button id="syncUp" style="flex:1;height:42px;border:0;border-radius:10px;background:#2b5bd7;color:#fff;font-size:14px;font-weight:600">上传记录</button>' +
+      '<button id="syncDown" style="flex:1;height:42px;border:0;border-radius:10px;background:#eef3ff;color:#2b5bd7;font-size:14px;font-weight:600">下载记录</button>' +
+      '</div>' +
+      '<button id="syncClose" style="width:100%;height:38px;margin-top:8px;border:0;border-radius:10px;background:#f4f6fb;color:#68738a;font-size:13.5px">关闭</button>' +
+      '</div>';
+    document.body.appendChild(mask);
+
+    var input = mask.querySelector("#syncId");
+    var msg = mask.querySelector("#syncMsg");
+
+    function show() {
+      mask.style.display = "flex";
+      input.value = localStorage.getItem(ID_KEY) || "";
+      msg.textContent = "";
+    }
+    function hide() { mask.style.display = "none"; }
+    function sid() {
+      var v = (input.value || "").trim().toUpperCase();
+      if (v) localStorage.setItem(ID_KEY, v);
+      return v;
+    }
+    function post(payload) {
+      return fetch(AUTH, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.json(); });
+    }
+    function snapshot() {
+      return {
+        wrong: store.wrong, fav: store.fav, hidden: store.hidden,
+        stats: store.stats, study: store.study, autoNext: store.autoNext, aiMode: store.aiMode
+      };
+    }
+
+    btn.addEventListener("click", show);
+    mask.querySelector("#syncClose").addEventListener("click", hide);
+    mask.addEventListener("click", function (e) { if (e.target === mask) hide(); });
+
+    mask.querySelector("#syncUp").addEventListener("click", function () {
+      var id = sid();
+      if (!id) { msg.textContent = "先填同步码"; return; }
+      msg.textContent = "上传中…";
+      post({ op: "sync", action: "save", id: id, data: JSON.stringify(snapshot()) }).then(function (d) {
+        msg.textContent = d && d.ok ? "已上传到云端（" + new Date().toLocaleTimeString() + "）" : ("失败：" + ((d && d.error) || "未知"));
+      }).catch(function () { msg.textContent = "网络错误"; });
+    });
+
+    mask.querySelector("#syncDown").addEventListener("click", function () {
+      var id = sid();
+      if (!id) { msg.textContent = "先填同步码"; return; }
+      msg.textContent = "下载中…";
+      post({ op: "sync", action: "load", id: id }).then(function (d) {
+        if (!d || !d.ok) { msg.textContent = "失败：" + ((d && d.error) || "未知"); return; }
+        var data = d.data;
+        if (typeof data === "string") { try { data = JSON.parse(data); } catch (e) { data = null; } }
+        if (!data) { msg.textContent = "云端数据格式不对"; return; }
+        if (data.wrong) store.wrong = data.wrong;
+        if (data.fav) store.fav = data.fav;
+        if (data.hidden) store.hidden = data.hidden;
+        if (data.stats) store.stats = data.stats;
+        if (typeof data.study === "boolean") store.study = data.study;
+        if (typeof data.autoNext === "boolean") store.autoNext = data.autoNext;
+        if (typeof data.aiMode === "boolean") store.aiMode = data.aiMode;
+        saveStore();
+        if (typeof renderHome === "function") renderHome();
+        msg.textContent = "已下载并合并，返回首页看看";
+      }).catch(function () { msg.textContent = "网络错误"; });
+    });
+  });
+})();
+
+</script>
 </body>
 </html>

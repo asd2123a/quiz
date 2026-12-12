@@ -1248,7 +1248,7 @@ showScreen("home");
 (function () {
   var AUTH = "https://entire-rhinoceros-d6dvtn1c71ef65.service.tcloudbase.com/auth";
   var ID_KEY = "quiz_sync_id";
-  var AI_KEY = "ai-cache-adv-v1";
+  var AI_KEYS = ["ai-cache-adv-v1", "ai-cache-mid-v1"];
   var BANKS = {
     "bpq.v1":     { name: "变配电", session: "bpq.session.v1" },
     "bpq-mid.v1": { name: "中级",   session: "bpq-mid.session.v1" },
@@ -1327,8 +1327,11 @@ showScreen("home");
         var s = readJSON(BANKS[k].session);
         if (s) sessions[BANKS[k].session] = s;
       }
-      var ai = null;
-      try { var raw = localStorage.getItem(AI_KEY); if (raw) ai = JSON.parse(raw); } catch (e) {}
+      var ai = {};
+      for (var m = 0; m < AI_KEYS.length; m++) {
+        try { var raw = localStorage.getItem(AI_KEYS[m]); if (raw) ai[AI_KEYS[m]] = JSON.parse(raw); } catch (e) {}
+      }
+      if (!Object.keys(ai).length) ai = null;
       return { wrong: wrong, rest: rest, sessions: sessions, ai: ai };
     }
 
@@ -1359,7 +1362,15 @@ showScreen("home");
         }
       }
       if (data.ai) {
-        try { localStorage.setItem(AI_KEY, JSON.stringify(data.ai)); res.ai = Object.keys(data.ai).length; } catch (e) {}
+        var named = false;
+        for (var ak0 in data.ai) { if (ak0.indexOf("ai-cache-") === 0) named = true; }
+        if (named) {
+          for (var ak in data.ai) {
+            try { localStorage.setItem(ak, JSON.stringify(data.ai[ak])); res.ai += Object.keys(data.ai[ak]).length; } catch (e) {}
+          }
+        } else {
+          try { localStorage.setItem("ai-cache-adv-v1", JSON.stringify(data.ai)); res.ai = Object.keys(data.ai).length; } catch (e) {}
+        }
       }
       return res;
     }

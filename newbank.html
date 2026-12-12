@@ -1218,12 +1218,12 @@ showScreen("home");
   var AUTH = "https://entire-rhinoceros-d6dvtn1c71ef65.service.tcloudbase.com/auth";
   var ID_KEY = "quiz_sync_id";
   var BANKS = {
-    "bpq.v1": "变配电",
-    "bpq-mid.v1": "中级",
-    "bpq-adv.v1": "高级",
-    "bpq-sjz.v1": "条例",
-    "bpq-new.v1": "新增题",
-    "bpq-v2.v1": "新版"
+    "bpq.v1":     { name: "变配电", session: "bpq.session.v1" },
+    "bpq-mid.v1": { name: "中级",   session: "bpq-mid.session.v1" },
+    "bpq-adv.v1": { name: "高级",   session: "bpq-adv.session.v1" },
+    "bpq-sjz.v1": { name: "条例",   session: "bpq-sjz.session.v1" },
+    "bpq-new.v1": { name: "新增题", session: "bpq-new.session.v1" },
+    "bpq-v2.v1":  { name: "新版",   session: "bpq-v2.session.v1" }
   };
 
   function ready(fn) {
@@ -1245,8 +1245,8 @@ showScreen("home");
     mask.innerHTML =
       '<div style="background:#fff;border-radius:16px;padding:20px;width:100%;max-width:360px">' +
       '<div style="font-size:17px;font-weight:700;margin-bottom:6px">云同步（全部题库）</div>' +
-      '<div style="font-size:12.5px;color:#68738a;line-height:1.7;margin-bottom:12px">一次同步所有题库的错题本、收藏、进度。同一个同步码才能互通，别和别人共用。</div>' +
-      '<input id="syncId" placeholder="同步码，例如 OWNER1" style="width:100%;padding:10px;border:1px solid #e4e9f4;border-radius:10px;font-size:16px;outline:none;text-transform:uppercase">' +
+      '<div style="font-size:12.5px;color:#68738a;line-height:1.7;margin-bottom:12px">一次同步所有题库的错题本、收藏、进度，以及上次没做完的练习。同一个同步码才能互通，别和别人共用。</div>' +
+      '<input id="syncId" placeholder="同步码，例如 111" style="width:100%;padding:10px;border:1px solid #e4e9f4;border-radius:10px;font-size:16px;outline:none;text-transform:uppercase">' +
       '<div id="syncMsg" style="font-size:12.5px;color:#68738a;margin-top:10px;line-height:1.6"> </div>' +
       '<div style="display:flex;gap:8px;margin-top:14px">' +
       '<button id="syncUp" style="flex:1;height:42px;border:0;border-radius:10px;background:#2b5bd7;color:#fff;font-size:14px;font-weight:600">上传全部</button>' +
@@ -1277,23 +1277,33 @@ showScreen("home");
         body: JSON.stringify(payload)
       }).then(function (r) { return r.json(); });
     }
-    function snapshot() {
-      var out = {};
-      for (var k in BANKS) {
-        try {
-          var v = localStorage.getItem(k);
-          if (v) out[k] = JSON.parse(v);
-        } catch (e) {}
-      }
-      return out;
+    function readJSON(k) {
+      try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; }
     }
-    function apply(all) {
-      var n = 0;
-      for (var k in all) {
-        if (!BANKS[k]) continue;
-        try { localStorage.setItem(k, JSON.stringify(all[k])); n++; } catch (e) {}
+    function snapshot() {
+      var banks = {}, sessions = {};
+      for (var k in BANKS) {
+        var d = readJSON(k);
+        if (d) banks[k] = d;
+        var s = readJSON(BANKS[k].session);
+        if (s) sessions[BANKS[k].session] = s;
       }
-      return n;
+      return { banks: banks, sessions: sessions };
+    }
+    function apply(data) {
+      var n = 0, m = 0;
+      if (data.banks) {
+        for (var k in data.banks) {
+          if (!BANKS[k]) continue;
+          try { localStorage.setItem(k, JSON.stringify(data.banks[k])); n++; } catch (e) {}
+        }
+      }
+      if (data.sessions) {
+        for (var s in data.sessions) {
+          try { localStorage.setItem(s, JSON.stringify(data.sessions[s])); m++; } catch (e) {}
+        }
+      }
+      return { banks: n, sessions: m };
     }
 
     btn.addEventListener("click", show);
@@ -1303,11 +1313,14 @@ showScreen("home");
     mask.querySelector("#syncUp").addEventListener("click", function () {
       var id = sid();
       if (!id) { msg.textContent = "先填同步码"; return; }
-      var banks = snapshot();
-      var count = Object.keys(banks).length;
-      msg.textContent = "上传中（" + count + " 个题库）…";
-      post({ op: "sync", action: "save", id: id, data: JSON.stringify({ v: 2, banks: banks }) }).then(function (d) {
-        msg.textContent = d && d.ok ? ("已上传 " + count + " 个题库（" + new Date().toLocaleTimeString() + "）") : ("失败：" + ((d && d.error) || "未知"));
+      var snap = snapshot();
+      var nb = Object.keys(snap.banks).length;
+      var ns = Object.keys(snap.sessions).length;
+      msg.textContent = "上传中（" + nb + " 个题库 / " + ns + " 个进行中练习）…";
+      post({ op: "sync", action: "save", id: id, data: JSON.stringify({ v: 3, banks: snap.banks, sessions: snap.sessions }) }).then(function (d) {
+        msg.textContent = d && d.ok
+          ? ("已上传 " + nb + " 个题库、" + ns + " 个未完成练习（" + new Date().toLocaleTimeString() + "）")
+          : ("失败：" + ((d && d.error) || "未知"));
       }).catch(function () { msg.textContent = "网络错误"; });
     });
 
@@ -1320,11 +1333,10 @@ showScreen("home");
         var data = d.data;
         if (typeof data === "string") { try { data = JSON.parse(data); } catch (e) { data = null; } }
         if (!data) { msg.textContent = "云端数据格式不对"; return; }
-        var n = 0;
-        if (data.banks) n = apply(data.banks);
-        if (!n) { msg.textContent = "云端没有可用的题库记录"; return; }
-        msg.textContent = "已写回 " + n + " 个题库，正在刷新…";
-        setTimeout(function () { location.reload(); }, 800);
+        var r = apply(data);
+        if (!r.banks && !r.sessions) { msg.textContent = "云端没有可用记录"; return; }
+        msg.textContent = "已写回 " + r.banks + " 个题库、" + r.sessions + " 个未完成练习，正在刷新…";
+        setTimeout(function () { location.reload(); }, 900);
       }).catch(function () { msg.textContent = "网络错误"; });
     });
   });

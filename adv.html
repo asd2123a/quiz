@@ -631,10 +631,10 @@ function renderQuestion(q){
   const st = S.ans[q.id] || null;
   const done = !!st && st.done;
   const wq = store.wrong[q.id];
-  const badges = <span class="badge t"></span> +
-    (q.kp ? <span class="badge"></span> : "") +
-    <span class="badge "></span> +
-    (wq && wq.n ? <span class="badge d5">错  次</span> : "");
+  const badges = `<span class="badge t">${TYPE_LABEL[q.t]}</span>` +
+    (q.kp ? `<span class="badge">${esc(q.kp)}</span>` : "") +
+    `<span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>` +
+    (wq && wq.n ? `<span class="badge d5">错 ${wq.n} 次</span>` : "");
   let body = "";
 
   if(q.t === "fill"){

@@ -56,7 +56,6 @@
   <div class="syncbox">
     <b>☁ 云同步（两个题库一起）</b>
     <p>同一个同步码，手机和电脑互通。上传会同时传两个题库的错题本、收藏、进度；下载会同时写回两个题库。</p>
-    <input id="sid" placeholder="同步码，例如 OWNER1">
     <div class="btns">
       <button class="up" id="up">上传两个题库</button>
       <button class="down" id="down">下载并合并</button>
@@ -70,19 +69,18 @@
 (function(){
   var AUTH = "https://entire-rhinoceros-d6dvtn1c71ef65.service.tcloudbase.com/auth";
   var K_ADV = "bpq-adv.v1", K_NEW = "bpq-v2.v1", K_ID = "quiz_sync_id";
-  var sidEl = document.getElementById("sid"), msg = document.getElementById("msg");
-  sidEl.value = localStorage.getItem(K_ID) || "OWNER1";
+  var CODE = "OWNER1";
+  var msg = document.getElementById("msg");
 
   function read(k){ try { return JSON.parse(localStorage.getItem(k) || "null"); } catch(e){ return null; } }
   function write(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
-  function id(){ var v=(sidEl.value||"").trim().toUpperCase(); if(v) localStorage.setItem(K_ID,v); return v; }
 
   function post(p){
     return fetch(AUTH,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)}).then(function(r){return r.json();});
   }
 
   document.getElementById("up").addEventListener("click", function(){
-    var code = id(); if(!code){ msg.textContent="先填同步码"; return; }
+    var code = CODE;
     var data = { adv: read(K_ADV), newv: read(K_NEW), ts: Date.now() };
     msg.textContent = "上传中…";
     post({op:"sync",action:"save",id:code,data:JSON.stringify(data)}).then(function(d){
@@ -91,7 +89,7 @@
   });
 
   document.getElementById("down").addEventListener("click", function(){
-    var code = id(); if(!code){ msg.textContent="先填同步码"; return; }
+    var code = CODE;
     msg.textContent = "下载中…";
     post({op:"sync",action:"load",id:code}).then(function(d){
       if(!d || !d.ok){ msg.textContent="失败："+((d&&d.error)||"未知"); return; }

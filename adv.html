@@ -786,7 +786,7 @@ function renderFeedback(q, st){
   const wrap = document.createElement("div");
   wrap.innerHTML = `<div class="qbtns"><button class="btn light" data-act="ai">🤖 AI 解析这道题</button></div><div id="aiBox"></div>`;
   slot.appendChild(wrap);
-  if(store.aiMode){
+  if(store.aiMode || (st.answered && !st.ok)){
     if(aiCache.has(q.id)){
       $("aiBox").innerHTML = `<div class="fb info"><b>AI 解析</b>\n${esc(aiCache.get(q.id))}</div>`;
     } else if(!aiRequested.has(q.id)){

@@ -1250,6 +1250,7 @@ showScreen("home");
 (function () {
   var AUTH = "https://entire-rhinoceros-d6dvtn1c71ef65.service.tcloudbase.com/auth";
   var ID_KEY = "quiz_sync_id";
+  var AI_KEY = "ai-cache-adv-v1";
   var BANKS = {
     "bpq.v1":     { name: "变配电", session: "bpq.session.v1" },
     "bpq-mid.v1": { name: "中级",   session: "bpq-mid.session.v1" },
@@ -1314,14 +1315,15 @@ showScreen("home");
       try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; }
     }
     function snapshot() {
-      var banks = {}, sessions = {};
+      var banks = {}, sessions = {}, ai = null;
       for (var k in BANKS) {
         var d = readJSON(k);
         if (d) banks[k] = d;
         var s = readJSON(BANKS[k].session);
         if (s) sessions[BANKS[k].session] = s;
       }
-      return { banks: banks, sessions: sessions };
+      try { var raw = localStorage.getItem(AI_KEY); if (raw) ai = JSON.parse(raw); } catch (e) {}
+      return { banks: banks, sessions: sessions, ai: ai };
     }
     function apply(data) {
       var n = 0, m = 0;
@@ -1336,7 +1338,11 @@ showScreen("home");
           try { localStorage.setItem(s, JSON.stringify(data.sessions[s])); m++; } catch (e) {}
         }
       }
-      return { banks: n, sessions: m };
+      var ai = 0;
+      if (data.ai) {
+        try { localStorage.setItem(AI_KEY, JSON.stringify(data.ai)); ai = Object.keys(data.ai).length; } catch (e) {}
+      }
+      return { banks: n, sessions: m, ai: ai };
     }
 
     btn.addEventListener("click", show);
@@ -1349,10 +1355,15 @@ showScreen("home");
       var snap = snapshot();
       var nb = Object.keys(snap.banks).length;
       var ns = Object.keys(snap.sessions).length;
-      msg.textContent = "上传中（" + nb + " 个题库 / " + ns + " 个进行中练习）…";
-      post({ op: "sync", action: "save", id: id, data: JSON.stringify({ v: 3, banks: snap.banks, sessions: snap.sessions }) }).then(function (d) {
+      var na = snap.ai ? Object.keys(snap.ai).length : 0;
+      var payload = { v: 4, banks: snap.banks, sessions: snap.sessions, ai: snap.ai };
+      var str = JSON.stringify(payload);
+      var skipped = false;
+      if (str.length > 1500000 && snap.ai) { delete payload.ai; str = JSON.stringify(payload); skipped = true; }
+      msg.textContent = "上传中（" + nb + " 个题库 / " + ns + " 个进行中练习" + (na && !skipped ? " / " + na + " 条 AI 解析" : "") + "）…";
+      post({ op: "sync", action: "save", id: id, data: str }).then(function (d) {
         msg.textContent = d && d.ok
-          ? ("已上传 " + nb + " 个题库、" + ns + " 个未完成练习（" + new Date().toLocaleTimeString() + "）")
+          ? ("已上传 " + nb + " 个题库、" + ns + " 个未完成练习" + (na && !skipped ? "、" + na + " 条 AI 解析" : "") + (skipped ? "；AI 缓存太大，本次已跳过" : "") + "（" + new Date().toLocaleTimeString() + "）")
           : ("失败：" + ((d && d.error) || "未知"));
       }).catch(function () { msg.textContent = "网络错误"; });
     });
@@ -1368,7 +1379,7 @@ showScreen("home");
         if (!data) { msg.textContent = "云端数据格式不对"; return; }
         var r = apply(data);
         if (!r.banks && !r.sessions) { msg.textContent = "云端没有可用记录"; return; }
-        msg.textContent = "已写回 " + r.banks + " 个题库、" + r.sessions + " 个未完成练习，正在刷新…";
+        msg.textContent = "已写回 " + r.banks + " 个题库、" + r.sessions + " 个未完成练习" + (r.ai ? "、" + r.ai + " 条 AI 解析" : "") + "，正在刷新…";
         setTimeout(function () { location.reload(); }, 900);
       }).catch(function () { msg.textContent = "网络错误"; });
     });

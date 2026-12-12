@@ -298,7 +298,8 @@
       <button class="btn ghost" style="flex:1" data-act="practiceWrong">开始错题练习</button>
       <button class="btn danger" style="flex:0 0 auto" data-act="clearWrong">清空</button>
     </div>
-    <div id="wlist" class="wlist"></div>
+        <div class="seg" id="wtypeTabs" style="margin:0 0 12px;flex-wrap:wrap"></div>
+<div id="wlist" class="wlist"></div>
   </section>
 
   <!-- ================= 收藏夹 ================= -->
@@ -989,11 +990,35 @@ function finish(){
 }
 
 /* ---------------- 错题本 ---------------- */
+document.addEventListener("click", function(e){
+  const b = e.target.closest("[data-wtype]");
+  if(!b) return;
+  wrongType = b.dataset.wtype || "";
+  renderWrong();
+});
+
+let wrongType = "";
+function wrongIdsOf(filter){
+  let ids = Object.keys(store.wrong);
+  if(filter) ids = ids.filter(id => { const q = BY_ID.get(id); return q && q.t === filter; });
+  return ids;
+}
 function renderWrong(){
-  const ids = Object.keys(store.wrong).sort((a, b) => (store.wrong[b].ts || 0) - (store.wrong[a].ts || 0));
-  $("wrongSub").textContent = `共 ${ids.length} 题 · 只有手动移除才会消失`;
+  const all = wrongIdsOf("");
+  const order = ["single","multi","tf","fill","short"];
+  const tabs = [["", "全部"]].concat(order.filter(t => wrongIdsOf(t).length).map(t => [t, TYPE_LABEL[t] || t]));
+  const tabBox = $("wtypeTabs");
+  if(tabBox){
+    tabBox.innerHTML = tabs.map(([t, label]) =>
+      `<button data-wtype="${t}" class="${wrongType === t ? "on" : ""}">${label} ${wrongIdsOf(t).length}</button>`
+    ).join("");
+  }
+  const ids = wrongIdsOf(wrongType).sort((a, b) =>
+    (store.wrong[b].n || 0) - (store.wrong[a].n || 0) || (store.wrong[b].ts || 0) - (store.wrong[a].ts || 0)
+  );
+  $("wrongSub").textContent = `共 ${all.length} 题${wrongType ? " · 当前只看 " + (TYPE_LABEL[wrongType] || wrongType) : ""} · 只有手动移除才会消失`;
   if(!ids.length){
-    $("wlist").innerHTML = `<div class="empty"><div class="big">✓</div>错题本是空的<br><span style="font-size:12.5px">答错的题会自动收进这里</span></div>`;
+    $("wlist").innerHTML = `<div class="empty"><div class="big">✓</div>${wrongType ? "这一类还没有错题" : "错题本是空的"}<br><span style="font-size:12.5px">答错的题会自动收进这里</span></div>`;
     return;
   }
   $("wlist").innerHTML = ids.map(id => {
@@ -1005,7 +1030,7 @@ function renderWrong(){
         <span class="badge t">${TYPE_LABEL[q.t]}</span>
         <span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>
         ${q.kp ? `<span class="badge">${esc(q.kp)}</span>` : ""}
-        ${w.n > 1 ? `<span class="badge d5">错 ${w.n} 次</span>` : ""}
+        ${w.n >= 1 ? `<span class="badge d5">错 ${w.n} 次</span>` : ""}
         ${w.ok ? `<span class="badge d1">已答对</span>` : ""}
       </div>
       <div class="q">${displayStem(q)}</div>
@@ -1019,14 +1044,15 @@ function renderWrong(){
 }
 
 function practiceWrong(){
-  const ids = Object.keys(store.wrong);
-  if(!ids.length){ toast("错题本是空的，先去练几题吧"); return; }
+  const ids = wrongIdsOf(wrongType);
+  if(!ids.length){ toast(wrongType ? "这一类还没有错题" : "错题本是空的，先去练几题吧"); return; }
   const sorted = ids.slice().sort((a, b) => {
     const wa = store.wrong[a] || {}, wb = store.wrong[b] || {};
     return (wb.n || 0) - (wa.n || 0) || (wb.ts || 0) - (wa.ts || 0);
   });
   startQuiz(sorted, true);
 }
+
 
 /* ---------------- 收藏夹 ---------------- */
 function toggleFav(q){

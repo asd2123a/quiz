@@ -615,7 +615,7 @@ function renderQuestion(q){
   const badges = `<span class="badge t">${TYPE_LABEL[q.t]}</span>` +
     (q.kp ? `<span class="badge">${esc(q.kp)}</span>` : "") +
     `<span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>` +
-    (wq && wq.n ? `<span class="badge d5">错 ${wq.n} 次</span>` : "");
+    (st && st.answered && wq && wq.n ? `<span class="badge d5">错 ${wq.n} 次</span>` : "");
   let body = "";
 
   if(q.t === "fill"){
@@ -762,6 +762,13 @@ function renderFeedback(q, st){
     slot.innerHTML = S.study
       ? `<div class="fb info"><b>学习模式</b>${answerTextHTML(q)}</div>`
       : `<div class="fb info">已显示答案（未计入答题记录）${answerTextHTML(q)}</div>`;
+  }
+
+  if(st && st.answered && store.wrong[q.id]){
+    const wqTip = document.createElement("div");
+    wqTip.className = "hint";
+    wqTip.textContent = "这道题累计错过 " + store.wrong[q.id].n + " 次";
+    slot.appendChild(wqTip);
   }
 }
 

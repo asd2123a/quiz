@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef3ff">
+<title>企业文化与规章制度 · 刷题</title>
+<style>
+  :root{
+    --bg:#f2f5fb; --card:#ffffff; --ink:#18202f; --muted:#68738a;
+    --brand:#2b5bd7; --brand2:#1e40af; --ok:#0f9d58; --bad:#e5484d;
+    --line:#e4e9f4; --chip:#f7f9fe; --shadow:0 10px 30px rgba(23,43,99,.07);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 500px at 50% -160px,#dfe8ff 0%,rgba(223,232,255,0) 70%), var(--bg);
+    background-repeat:no-repeat;
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    font-size:16px; line-height:1.6;
+    min-height:100vh; min-height:100dvh;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .app{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+  .screen{display:none;animation:fade .22s ease}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .hero{padding:10px 2px 16px}
+  .kicker{font-size:12px;letter-spacing:.18em;color:var(--brand);font-weight:700}
+  h1{font-size:27px;line-height:1.25;margin:6px 0 8px;letter-spacing:-.3px}
+  .sub{margin:0;color:var(--muted);font-size:13.5px;line-height:1.8}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:19px;letter-spacing:-.4px}
+  .stat span{font-size:11.5px;color:var(--muted)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 16px 18px;box-shadow:var(--shadow)}
+  .panel-title{font-size:13px;font-weight:700;color:#3d475c;margin:14px 0 8px}
+  .panel-title:first-child{margin-top:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:var(--chip);color:#4c576d;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:500;cursor:pointer;transition:.15s}
+  .chip.on{background:#e7efff;border-color:#b6c9fb;color:var(--brand2);font-weight:700}
+  .chip small{font-size:11px;font-weight:500;margin-left:4px;color:#7d8798;vertical-align:baseline}
+  .seg{display:inline-flex;background:#eef2fc;border-radius:12px;padding:3px;gap:3px}
+  .seg button{border:0;background:transparent;padding:8px 18px;border-radius:10px;font-size:14px;color:#5a6478;font-weight:600;cursor:pointer}
+  .seg button.on{background:#fff;color:var(--brand2);box-shadow:0 2px 8px rgba(23,43,99,.1)}
+  .btn{border:0;border-radius:14px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .08s, filter .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .btn:active{transform:scale(.985)}
+  .btn.primary{width:100%;height:52px;margin-top:18px;color:#fff;background:linear-gradient(180deg,#3d72ea,#2453c9);box-shadow:0 12px 24px rgba(43,91,215,.26)}
+  .btn.ghost{height:46px;padding:0 16px;background:#fff;border:1px solid var(--line);color:#3d475c;font-size:14.5px}
+  .btn.danger{height:46px;padding:0 16px;background:#fff;border:1px solid #f3cccc;color:#c33}
+  .btn.light{height:44px;padding:0 18px;background:#eef2fc;color:var(--brand2);font-size:14.5px}
+  .btn[disabled]{opacity:.45;pointer-events:none}
+  .row{display:flex;gap:10px;align-items:center}
+  .row.gap{margin-top:10px}
+  .row.gap .btn{flex:1}
+  .pill{display:inline-block;min-width:20px;padding:1px 6px;border-radius:999px;background:#ff5d5d;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+  .pill.zero{background:#cfd6e6}
+  /* ---------- quiz ---------- */
+  .topbar{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+  .icon-btn{width:40px;height:40px;flex:0 0 40px;border-radius:12px;border:1px solid var(--line);background:#fff;color:#3d475c;font-size:17px;cursor:pointer}
+  .progress{flex:1;min-width:0}
+  .bar{height:7px;border-radius:99px;background:#e2e8f6;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4b7bf0,#2b5bd7);transition:width .25s}
+  .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+  #scr-quiz{padding-bottom:96px}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;box-shadow:var(--shadow)}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .badge{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:8px;background:#eef2fc;color:#4a5b86}
+  .badge.t{background:#e8efff;color:#2453c9}
+  .badge:empty{display:none}
+  .badge.d1{background:#e9f8ef;color:#0b7a43}
+  .badge.d2{background:#eff7df;color:#5b7a12}
+  .badge.d3{background:#fff5e5;color:#a86400}
+  .badge.d4{background:#ffe9dc;color:#b15400}
+  .badge.d5{background:#fdeaea;color:#b3261e}
+  .qhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .qhead .badges{margin-bottom:0;flex:1}
+  .fav-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#7a8398;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;transition:.15s}
+  .fav-btn.on{color:#b97900;border-color:#f0d59a;background:#fff8e8}
+  .qimg{display:block;max-width:100%;height:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px}
+  .stem{font-size:17px;line-height:1.85;letter-spacing:.1px;word-break:break-word}
+  .stem .no{color:var(--muted);font-weight:700;margin-right:4px}
+  .opts{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+  .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-size:15.5px;line-height:1.55;color:#25304a;cursor:pointer;transition:.15s}
+  .opt .letter{flex:0 0 26px;height:26px;border-radius:50%;background:#eef2fc;color:#4a5b86;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .opt .txt{flex:1;word-break:break-word}
+  .opt:hover{border-color:#c6d4f5}
+  .opt.picked{border-color:#2b5bd7;background:#eef3ff}
+  .opt.picked .letter{background:#2b5bd7;color:#fff}
+  .opt.correct{border-color:#0f9d58;background:#edf9f1}
+  .opt.correct .letter{background:#0f9d58;color:#fff}
+  .opt.wrong{border-color:#e5484d;background:#fdeeee}
+  .opt.wrong .letter{background:#e5484d;color:#fff}
+  .opt[disabled]{cursor:default}
+  .nw{white-space:nowrap}
+  .fill{border:0;border-bottom:1.5px solid #a9c0f0;background:transparent;border-radius:6px 6px 0 0;font-family:inherit;font-size:.95em;color:#1b2a4a;padding:0 6px 1px;margin:0 2px;text-align:center;outline:none;vertical-align:baseline;height:1.6em}
+  .fill:focus{border-bottom-color:#2b5bd7;background:#eef3ff}
+  .fill:focus{border-bottom-color:#2b5bd7;background:#e9f0ff}
+  .fill.ok{border-bottom-color:#0f9d58;background:#eaf8ef}
+  .fill.bad{border-bottom-color:#e5484d;background:#fdeeee}
+  .wide{width:100%;margin-top:14px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:15px;line-height:1.7;resize:vertical;min-height:56px;outline:none}
+  .wide:focus{border-color:#2b5bd7;background:#fbfcff}
+  .textarea{width:100%;margin-top:14px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:15px;line-height:1.7;resize:vertical;min-height:96px;outline:none}
+  .textarea:focus{border-color:#2b5bd7}
+  .fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.8;white-space:pre-wrap;word-break:break-word;animation:fade .18s}
+  .fb.ok{background:#edf9f1;border:1px solid #c8ecd6;color:#0a6b3d}
+  .fb.bad{background:#fdf0f0;border:1px solid #f5cfcf;color:#a8231f}
+  .fb.info{background:#f4f7ff;border:1px solid #dbe4fb;color:#2c4272}
+  .fb b{font-weight:800}
+  .fb .ans{margin-top:4px;color:inherit;opacity:.95}
+  .fb .hint{margin-top:6px;font-size:12.5px;opacity:.72}
+  .qbtns{display:flex;gap:10px;margin-top:16px}
+  .qbtns .btn{flex:1;height:48px;font-size:15.5px}
+  .navbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .navbar .inner{max-width:760px;margin:0 auto;display:flex;gap:10px}
+  .navbar .btn{flex:1;height:46px;font-size:15px;border:1px solid var(--line);background:#fff;color:#3d475c}
+  .navbar .btn.next{background:linear-gradient(180deg,#3d72ea,#2453c9);color:#fff;border:0;box-shadow:0 8px 18px rgba(43,91,215,.24)}
+  .navbar .btn[disabled]{opacity:.4;pointer-events:none}
+  .sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+  .sheet-mask{position:absolute;inset:0;background:rgba(16,24,40,.42)}
+  .sheet-panel{position:relative;width:100%;max-width:760px;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:72vh;overflow:auto;box-shadow:0 -12px 40px rgba(16,24,40,.18)}
+  .sheet-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .sheet-head b{font-size:16px}
+  .sheet-head span{color:var(--muted);font-size:12.5px;flex:1}
+  .jump-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+  .jump-cell{height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#4a5568;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
+  .jump-cell.ok{background:#e9f8ef;border-color:#bfe8cd;color:#0b7a43}
+  .jump-cell.bad{background:#fdeeee;border-color:#f3cccc;color:#b3261e}
+  .jump-cell.cur{outline:2px solid #2b5bd7;outline-offset:1px}
+  /* ---------- summary ---------- */
+  .sumcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 18px;text-align:center;box-shadow:var(--shadow)}
+  .ring{width:132px;height:132px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--p)*1%), #e8edf9 0);position:relative}
+  .ring::after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%}
+  .ring .v{position:relative;z-index:1;font-size:28px;font-weight:800;letter-spacing:-1px}
+  .ring .v small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.08em}
+  .sumgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 4px}
+  .sumgrid div{background:#f7f9fe;border-radius:12px;padding:9px 4px}
+  .sumgrid b{display:block;font-size:18px}
+  .sumgrid span{font-size:11.5px;color:var(--muted)}
+  /* ---------- wrong book ---------- */
+  .whead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:4px 2px 14px}
+  .whead h2{margin:0;font-size:22px;letter-spacing:-.3px}
+  .whead p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+  .wlist{display:flex;flex-direction:column;gap:10px}
+  .witem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+  .witem .top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+  .witem .q{font-size:15px;line-height:1.7;word-break:break-word}
+  .witem .q .ph{display:inline-block;width:4em;height:.9em;border-bottom:1.5px solid #c3d2ef;vertical-align:middle;margin:0 3px}
+  .witem .a{margin-top:10px;padding:10px 12px;background:#f6f8fe;border-radius:10px;font-size:14px;line-height:1.75;white-space:pre-wrap;display:none;word-break:break-word}
+  .witem.open .a{display:block}
+  .witem .acts{display:flex;gap:8px;margin-top:10px}
+  .witem .acts button{border:0;background:#f1f4fc;color:#55627d;border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .witem .acts button.del{background:#fdf0f0;color:#c33}
+  .empty{text-align:center;color:var(--muted);padding:56px 12px;font-size:14px}
+  .empty .big{font-size:40px;margin-bottom:10px}
+  .toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);background:rgba(24,32,47,.94);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:86vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .foot{text-align:center;color:#9aa4b8;font-size:11.5px;margin-top:18px;line-height:1.9}
+  .resume{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #cfdcfa;border-radius:16px;padding:12px 14px;margin:0 0 14px;box-shadow:var(--shadow)}
+  .resume-info{flex:1;min-width:0}
+  .resume-info b{display:block;font-size:14.5px}
+  .resume-info span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .resume-acts{display:flex;gap:8px;flex:0 0 auto}
+  .resume-acts .btn{height:38px;padding:0 14px;font-size:13.5px}
+  .search-input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit;outline:none;background:#fff;color:var(--ink)}
+    .search-input:focus{border-color:#2b5bd7;box-shadow:0 0 0 4px rgba(43,91,215,.08)}
+  .qacts{display:flex;gap:6px;flex:0 0 auto}
+  .hide-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#8a93a8;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
+  .hide-btn:active{background:#f6f8fe}
+  @media (max-width:420px){
+    h1{font-size:23px}
+    .stem{font-size:16px}
+    .stats{gap:6px}
+    .stat b{font-size:17px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= 首页 ================= -->
+  <section id="scr-home" class="screen active">
+    <div class="hero">
+      <div class="kicker">企业文化与规章制度</div>
+      <h1>理论考试刷题</h1>
+      <p class="sub" id="bankSummary"></p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stTotal">0</b><span>题库总题</span></div>
+      <div class="stat"><b id="stDone">0</b><span>累计答题</span></div>
+      <div class="stat"><b id="stRate">—</b><span>正确率</span></div>
+      <div class="stat"><b id="stWrong">0</b><span>错题本</span></div>
+    </div>
+
+    <div class="resume" id="resumeBox" style="display:none">
+      <div class="resume-info"><b>上次练习还没做完</b><span id="resumeMeta"></span></div>
+      <div class="resume-acts">
+        <button class="btn" data-act="resume">继续</button>
+        <button class="btn ghost" data-act="discard">放弃</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">题型</div>
+      <div class="chips" id="chipsTypes"></div>
+      <div class="panel-title">题量</div>
+      <div class="chips" id="chipsCount"></div>
+      <div class="panel-title">出题顺序</div>
+      <div class="seg" id="segOrder">
+        <button data-order="seq" class="on">顺序</button>
+        <button data-order="rand">随机</button>
+      </div>
+      <div class="panel-title">模式</div>
+      <div class="seg" id="segMode">
+        <button data-mode="practice" class="on">练习模式</button>
+        <button data-mode="study">学习模式（直接看答案）</button>
+      </div>
+      <div class="panel-title">答对后</div>
+      <div class="seg" id="segAuto">
+        <button data-auto="1" class="on">1 秒自动下一题</button>
+        <button data-auto="0">停在本页</button>
+      </div>
+      <button class="btn primary" id="btnStart">开始答题</button>
+      <button class="btn ghost" id="btnSearch" style="width:100%;margin-top:10px">🔍 搜索题目（题干 / 题号）</button>
+      <button class="btn ghost" id="btnHidden" style="width:100%;margin-top:8px;color:#8a93a8">已隐藏 <span id="hiddenCount">0</span> 题</button>
+      <div class="row gap">
+        <button class="btn ghost" id="btnWrongHome">错题本 <span class="pill zero" id="wrongCount">0</span></button>
+        <button class="btn ghost" id="btnFavHome">收藏夹 <span class="pill zero" id="favCount">0</span></button>
+      </div>
+      <button class="btn ghost" id="btnReset" style="width:100%;margin-top:8px;color:#8a93a8">重置全部数据</button>
+    </div>
+
+    <div class="foot">答案来自原题库 · 数据保存在本机浏览器 · 可离线使用</div>
+  </section>
+
+  <!-- ================= 答题 ================= -->
+  <section id="scr-quiz" class="screen">
+    <div class="topbar">
+      <button class="icon-btn" data-act="home" title="返回首页">←</button>
+      <div class="progress">
+        <div class="bar"><i id="pbar"></i></div>
+        <div class="meta"><span id="pnum">1 / 1</span><span id="prate">正确 0</span></div>
+      </div>
+      <button class="icon-btn" data-act="jump" title="跳转题目">☰</button>
+      <button class="icon-btn" data-act="finish" title="结束本次练习">✓</button>
+    </div>
+    <div id="qcard" class="qcard"></div>
+
+    <div id="jumpSheet" class="sheet" style="display:none">
+      <div class="sheet-mask" data-act="closeJump"></div>
+      <div class="sheet-panel">
+        <div class="sheet-head">
+          <b>跳转题目</b><span id="jumpMeta"></span>
+          <button class="icon-btn" data-act="closeJump" style="width:34px;height:34px;flex:0 0 34px">✕</button>
+        </div>
+        <div class="jump-grid" id="jumpGrid"></div>
+      </div>
+    </div>
+    <div class="navbar">
+      <div class="inner">
+        <button class="btn" data-act="prev">上一题</button>
+        <button class="btn next" data-act="next">下一题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 结算 ================= -->
+  <section id="scr-summary" class="screen">
+    <div class="sumcard">
+      <div class="kicker">本次练习完成</div>
+      <div class="ring" id="ring" style="--p:0"><div class="v"><span id="sumRate">0%</span><small>正确率</small></div></div>
+      <div class="sumgrid">
+        <div><b id="sumAnswered">0</b><span>已答</span></div>
+        <div><b id="sumCorrect">0</b><span>答对</span></div>
+        <div><b id="sumWrong">0</b><span>答错</span></div>
+      </div>
+      <p class="sub" id="sumTip" style="margin-top:12px"></p>
+      <div class="row gap" style="margin-top:18px">
+        <button class="btn ghost" data-act="home">回首页</button>
+        <button class="btn light" data-act="wrong">看错题本</button>
+      </div>
+      <button class="btn ghost" style="width:100%;margin-top:10px" data-act="again">再练一遍</button>
+    </div>
+  </section>
+
+  <!-- ================= 错题本 ================= -->
+  <section id="scr-wrong" class="screen">
+    <div class="whead">
+      <div>
+        <h2>错题本</h2>
+        <p id="wrongSub">共 0 题</p>
+      </div>
+      <button class="icon-btn" data-act="home" title="返回首页">←</button>
+    </div>
+    <div class="row gap" style="margin:0 0 14px">
+      <button class="btn ghost" style="flex:1" data-act="practiceWrong">开始错题练习</button>
+      <button class="btn danger" style="flex:0 0 auto" data-act="clearWrong">清空</button>
+    </div>
+    <div id="wlist" class="wlist"></div>
+  </section>
+
+  <!-- ================= 收藏夹 ================= -->
+  <section id="scr-fav" class="screen">
+    <div class="whead">
+      <div>
+        <h2>收藏夹</h2>
+        <p id="favSub">共 0 题</p>
+      </div>
+      <button class="icon-btn" data-act="home" title="返回首页">←</button>
+    </div>
+    <div class="row gap" style="margin:0 0 14px">
+      <button class="btn ghost" style="flex:1" data-act="practiceFav">开始收藏练习</button>
+      <button class="btn danger" style="flex:0 0 auto" data-act="clearFav">清空</button>
+    </div>
+    <div id="flist" class="wlist"></div>
+  </section>
+
+  <!-- ================= 搜索 ================= -->
+  <section id="scr-search" class="screen">
+    <div class="whead">
+      <div>
+        <h2>搜索题目</h2>
+        <p id="searchSub">输入题干关键词，或直接输入题号（如 12）</p>
+      </div>
+      <button class="icon-btn" data-act="home" title="返回首页">←</button>
+    </div>
+    <input id="searchInput" class="search-input" placeholder="输入关键词，或题号，例如：变压器 / 12" autocomplete="off" spellcheck="false">
+    <div class="row gap" style="margin:10px 0 14px">
+      <button class="btn ghost" style="flex:1" id="btnPracticeSearch" data-act="practiceSearch" disabled>练习搜索结果</button>
+    </div>
+    <div id="slist" class="wlist"></div>
+  </section>
+
+  <!-- ================= 已隐藏 ================= -->
+  <section id="scr-hidden" class="screen">
+    <div class="whead">
+      <div>
+        <h2>已隐藏</h2>
+        <p id="hiddenSub">隐藏的题不会再出现在练习和搜索里</p>
+      </div>
+      <button class="icon-btn" data-act="home" title="返回首页">←</button>
+    </div>
+    <div class="row gap" style="margin:0 0 14px">
+      <button class="btn ghost" style="flex:1" data-act="restoreAll">全部恢复</button>
+    </div>
+    <div id="hlist" class="wlist"></div>
+  </section>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const BANK = [{"id":"single-1","t":"single","seq":"1","kp":"公司企业文化","d":"中","q":"企业文化对员工的作用描述错误的是","a":"A","opts":[{"k":"A","v":"凝聚作用是指员工之间互相帮助、互相鼓励，对员工产生一种团结互助的力量。"},{"k":"B","v":"激励作用是指积极向上的理念和行为准则激发员工工作热情和奋发进取的精神。"},{"k":"C","v":"向导作用是指正确的价值取向和管理方法，把企业与个人的意志统一起来，对员工的思想和行为起导向作用。"},{"k":"D","v":"约束作用是指，企业文化是一种无形的行为规范，约束着员工的行为，提高员工的自觉性、积极性和自我约束力"}]},{"id":"single-2","t":"single","seq":"2","kp":"公司企业文化","d":"中","q":"企业文化需从我做起表述错误的是","a":"D","opts":[{"k":"A","v":"企业文化建设是一项艰巨而复杂的系统工程，它不仅需要各级领导的高度重视，而且需要我们每一位员工的积极参与。"},{"k":"B","v":"作为石家庄地铁的一员，我们不仅要认同运营分公司的企业文化，而且要做运营分公司企业文化的传播者和丰富者。"},{"k":"C","v":"我们必须要认真学习、全面理解、积极践行我们的企业文化，以企业文化为指导，有效地做好本职工作。"},{"k":"D","v":"在思想上不断向企业文化靠近，行为上自己做好自己的事情，推广企业文化的工作与本岗位无关。"}]},{"id":"single-3","t":"single","seq":"3","kp":"公司企业文化","d":"中","q":"企业的核心价值观指企业和员工的价值取向，是企业的第一生产力。关于核心价值观表述错误的是","a":"D","opts":[{"k":"A","v":"企业的核心价值观包括：讲德、讲学、实干、实效、廉洁"},{"k":"B","v":"讲德中的“德”包括忠、义、仁、信、礼。"},{"k":"C","v":"实干：即踏踏实实、兢兢业业做工作。"},{"k":"D","v":"基层员工不用做到严于律己，平时沾染一些社会不良风气，不造成恶劣影响就没事。"}]},{"id":"single-4","t":"single","seq":"4","kp":"公司企业文化","d":"中","q":"司训，政从正来、智从知来、财从才来、位从为来解释错误的是","a":"B","opts":[{"k":"A","v":"政从正来：态度决定一切。要想拥有业绩，首先端正工作态度，严于律己，克己奉公，正确的思路才能够指明工作的方向，是核心价值观讲德和廉洁的直观体现。"},{"k":"B","v":"智从知来：智慧是从知识中体现的，学历越高的人智慧越高，不断积累不断学习。"},{"k":"C","v":"财从才来：财富的积累是通过个人品德和业绩共同实现的。拥有优秀的道德品质，积极施展才能，必能收获成果。"},{"k":"D","v":"位从为来：职位的高低决定于工作能力和工作业绩；有所作为、奋发有为的人才能获得相应的职位，要求我们做到在其位、谋其事、尽其责、建其功。"}]},{"id":"single-5","t":"single","seq":"5","kp":"公司企业文化","d":"中","q":"公司企业文化中的企业精神为哪些","a":"C","opts":[{"k":"A","v":"务实、创新、进取、奉献"},{"k":"B","v":"求实、创新、拼搏、奉献"},{"k":"C","v":"务实、创新、拼搏、奉献"},{"k":"D","v":"求实、创新、进取、奉献"}]},{"id":"single-6","t":"single","seq":"6","kp":"公司企业文化","d":"中","q":"用人理念：让吃苦的人吃香，让实干的人实惠，让有为的人有位，理解错误的是","a":"D","opts":[{"k":"A","v":"用人理念重点在于营造风清气正的工作环境，员工的心态决定工作状态，进而影响企业的发展。"},{"k":"B","v":"要大力弘扬“实在实干”的精神，营造干事创业的工作环境，坚持一切从实际出发，切勿心浮气躁、急功近利、弄虚作假。"},{"k":"C","v":"有一份付出就有一分收获。“一份耕耘，一份收获”。"},{"k":"D","v":"能吃苦，肯实干，干出成绩，不一定有相应的收获。"}]},{"id":"single-7","t":"single","seq":"7","kp":"公司企业文化","d":"中","q":"关于员工培养目标说法错误的是","a":"C","opts":[{"k":"A","v":"责任心强、胸怀宽广，在学校品学兼优、在企业德才兼备"},{"k":"B","v":"责任心强：责任心是指个人对自己和他人、对家庭和集体、对国家和社会所负责任的认识、情感和信念，以及与之相应的遵守规范、承担责任和履行义务的自觉态度。"},{"k":"C","v":"具有责任心的员工，会认识到自己的工作的重要性，把实现个人的目标为首要目标。"},{"k":"D","v":"胸怀宽广：“海纳百川，有容乃大”，做到心地宽广，心胸广大，善于包容，不过分在意个人得失。"}]},{"id":"single-8","t":"single","seq":"8","kp":"公司企业文化","d":"中","q":"团队建设目标，三高的说法正确的是","a":"A","opts":[{"k":"A","v":"高起点建设，高标准管理，高水平运营"},{"k":"B","v":"高起点建设，高水平管理，高标准运营"},{"k":"C","v":"高标准建设，高水平管理，高标准运营"},{"k":"D","v":"高标准建设，高起点管理，高水平运营"}]},{"id":"single-9","t":"single","seq":"9","kp":"公司企业文化","d":"中","q":"服务理念描述错误的是","a":"C","opts":[{"k":"A","v":"服务理念为心诚 意诚 伴您全程"},{"k":"B","v":"服务质量是地铁运营的核心，服务水平直接影响乘客对地铁运营的满意程度。"},{"k":"C","v":"服务只与人员服务有关，与服务设施无关。"},{"k":"D","v":"不断提高乘客满意度、列车正点率、运行图兑现率、设备可靠率等服务指标，诚心诚意地为乘客提供全程无忧的贴心服务。"}]},{"id":"single-10","t":"single","seq":"10","kp":"公司企业文化","d":"中","q":"公司廉洁理念错误的是","a":"D","opts":[{"k":"A","v":"为人正直大公无私，工作中做爱岗敬业的表率，做廉洁奉公的楷模，以实际行动践行企业理念。"},{"k":"B","v":"营造风清气正、求真务实的工作氛围。"},{"k":"C","v":"为公司健康发展做出自己应有的贡献，建立一个幸福美满的家庭，为百姓提供安全便捷优质的出行服务。"},{"k":"D","v":"基层员工搞小帮派、小团伙，不影响公司廉洁形象。"}]},{"id":"single-11","t":"single","seq":"11","kp":"公司企业文化","d":"中","q":"付朝立副总经理何时兼任运营分公司经理","a":"A","opts":[{"k":"A","v":"2014年5月7日"},{"k":"B","v":"2013年5月7日"},{"k":"C","v":"2014年6月7日"},{"k":"D","v":"2013年6月7日"}]},{"id":"single-12","t":"single","seq":"12","kp":"公司企业文化","d":"中","q":"石家庄市轨道交通有限责任公司运营分公司正式挂牌成立，这标志着石家庄地铁将从建设阶段逐渐向建设运营并重阶段转移。","a":"A","opts":[{"k":"A","v":"2014年8月27日"},{"k":"B","v":"2014年7月27日"},{"k":"C","v":"2013年8月27日"},{"k":"D","v":"2013年7月27日"}]},{"id":"single-13","t":"single","seq":"13","kp":"公司企业文化","d":"中","q":"运营分公司召开第一次全体人员会议，会议确定了三级例会制度，明确各部门工作界面划分，要求打造“政从正来、位从为来”的企业文化，加强人才队伍建设。","a":"A","opts":[{"k":"A","v":"2014年9月23日"},{"k":"B","v":"2015年9月23日"},{"k":"C","v":"2014年8月23日"},{"k":"D","v":"2015年8月23日"}]},{"id":"single-14","t":"single","seq":"14","kp":"公司企业文化","d":"中","q":"2014年12月24日编制并印发分公司《规章文本编制管理办法（暂行）》，计划编制管理类规章个，正式启动建章立制工作。","a":"A","opts":[{"k":"A","v":"104"},{"k":"B","v":"105"},{"k":"C","v":"106"},{"k":"D","v":"107"}]},{"id":"single-15","t":"single","seq":"15","kp":"公司企业文化","d":"中","q":"2014年12月28日运营分公司搬迁至高新技术开发区科技中心，标志着运营筹备工作再上新台阶。","a":"A","opts":[{"k":"A","v":"2014.12.28"},{"k":"B","v":"2014.11.28"},{"k":"C","v":"2015.2.28"}]},{"id":"single-16","t":"single","seq":"16","kp":"公司企业文化","d":"中","q":"运营分公司企业文化体系初步建成，基本形成了分公司企业文化框架。","a":"B","opts":[{"k":"A","v":"2015.2.15"},{"k":"B","v":"2015.1.15"},{"k":"C","v":"2015.3.15"},{"k":"D","v":"2015.4.15"}]},{"id":"single-17","t":"single","seq":"17","kp":"公司企业文化","d":"中","q":"召开石家庄市轨道交通票价方案专题会议。","a":"C","opts":[{"k":"A","v":"2015.2.21"},{"k":"B","v":"2015.3.21"},{"k":"C","v":"2015.1.21"}]},{"id":"single-18","t":"single","seq":"18","kp":"公司企业文化","d":"中","q":"运营分公司首批员工代表赴深圳培训。","a":"D","opts":[{"k":"A","v":"2015.1.15"},{"k":"B","v":"2015.2.15"},{"k":"C","v":"2015.3.15"},{"k":"D","v":"2015.4.15"}]},{"id":"single-19","t":"single","seq":"19","kp":"公司企业文化","d":"中","q":"地铁1号线的西王站到洨河大道站，3号线的石家庄站（火车站）到新百广场站，以新百广场站为交点，在省会的地下形成了两条连贯的隧道。两条线路的“洞通”标志着主体工程圆满完成。","a":"D","opts":[{"k":"A","v":"2015.9.10"},{"k":"B","v":"2015.10.10"},{"k":"C","v":"2015.11.10"},{"k":"D","v":"2015.12.10"}]},{"id":"single-20","t":"single","seq":"20","kp":"公司企业文化","d":"中","q":"石家庄地铁1、3号线首列车正式进驻1号线西兆通车辆综合维修基地，并举行了首列车接车仪式，这标志着西兆通综合维修基地将全面投入使用。","a":"C","opts":[{"k":"A","v":"2016.2.7"},{"k":"B","v":"2016.3.7"},{"k":"C","v":"2016.4.7"},{"k":"D","v":"2016.5.7"}]},{"id":"single-21","t":"single","seq":"21","kp":"公司企业文化","d":"中","q":"汪伟同志任运营分公司总工程师，李战彬、王龙、谢志锋等三位同志任运营分公司经理助理，标志着运营分公司领导班子正式成立。","a":"A","opts":[{"k":"A","v":"2016.4.18"},{"k":"B","v":"2016.5.18"},{"k":"C","v":"2016.6.18"},{"k":"D","v":"2016.8.18"}]},{"id":"single-22","t":"single","seq":"22","kp":"公司企业文化","d":"中","q":"地铁3号线一期工程首开段实现“轨通”。至此，地铁在建30公里线路全面实现了“轨通”。","a":"A","opts":[{"k":"A","v":"2016.4.28"},{"k":"B","v":"2016.5.28"},{"k":"C","v":"2016.6.28"},{"k":"D","v":"2016.7.28"}]},{"id":"single-23","t":"single","seq":"23","kp":"公司企业文化","d":"中","q":"企业文化是一种“”，使员工的个人思想、个人发展和企业的安危紧密凝聚在一起。","a":"A","opts":[{"k":"A","v":"粘合剂"},{"k":"B","v":"隔离水"},{"k":"C","v":"兴奋剂"},{"k":"D","v":"合成药"}]},{"id":"single-24","t":"single","seq":"24","kp":"公司企业文化","d":"中","q":"是指企业和员工的价值取向，是企业的第一生产力。","a":"C","opts":[{"k":"A","v":"司训"},{"k":"B","v":"宗旨"},{"k":"C","v":"核心价值观"},{"k":"D","v":"企业精神"}]},{"id":"single-25","t":"single","seq":"25","kp":"公司企业文化","d":"中","q":"智慧是知识的升华，我们要热爱学习，是核心价值观讲学的直观体现。讲的是","a":"B","opts":[{"k":"A","v":"政从正来"},{"k":"B","v":"智从知来"},{"k":"C","v":"财从才来"},{"k":"D","v":"位从为来"}]},{"id":"single-26","t":"single","seq":"26","kp":"公司企业文化","d":"中","q":"态度决定一切。讲的是","a":"A","opts":[{"k":"A","v":"政从正来"},{"k":"B","v":"智从知来"},{"k":"C","v":"财从才来"},{"k":"D","v":"位从为来"}]},{"id":"single-27","t":"single","seq":"27","kp":"公司企业文化","d":"中","q":"是一种脚踏实地的工作态度。","a":"A","opts":[{"k":"A","v":"务实"},{"k":"B","v":"创新"},{"k":"C","v":"拼搏"},{"k":"D","v":"奉献"}]},{"id":"single-28","t":"single","seq":"28","kp":"公司企业文化","d":"中","q":"是一种锐意进取的工作动力。","a":"B","opts":[{"k":"A","v":"务实"},{"k":"B","v":"创新"},{"k":"C","v":"拼搏"},{"k":"D","v":"奉献"}]},{"id":"single-29","t":"single","seq":"29","kp":"公司企业文化","d":"中","q":"是一种昂扬向上的工作作风","a":"C","opts":[{"k":"A","v":"务实"},{"k":"B","v":"创新"},{"k":"C","v":"拼搏"},{"k":"D","v":"奉献"}]},{"id":"single-30","t":"single","seq":"30","kp":"公司企业文化","d":"中","q":"是一种甘于付出的工作责任。","a":"D","opts":[{"k":"A","v":"务实"},{"k":"B","v":"创新"},{"k":"C","v":"拼搏"},{"k":"D","v":"奉献"}]},{"id":"single-31","t":"single","seq":"31","kp":"公司企业文化","d":"中","q":"石家庄市轨道交通有限责任公司运营分公司正式挂牌成立的日期是","a":"B","opts":[{"k":"A","v":"2014年5月27日"},{"k":"B","v":"2014年8月27日"},{"k":"C","v":"2014年6月23日"},{"k":"D","v":"2014年8月23日"}]},{"id":"single-32","t":"single","seq":"32","kp":"公司企业文化","d":"中","q":"石家庄市轨道交通1、3号线首开工程实现载客试运营的日期是","a":"A","opts":[{"k":"A","v":"2017年6月28日"},{"k":"B","v":"2016年6月28日"},{"k":"C","v":"2017年2月25日"},{"k":"D","v":"2016年2月25日"}]},{"id":"single-33","t":"single","seq":"33","kp":"公司企业文化","d":"中","q":"“心诚 意诚 伴您全程”是","a":"B","opts":[{"k":"A","v":"安全理念"},{"k":"B","v":"服务理念"},{"k":"C","v":"廉洁理念"},{"k":"D","v":"运营理念"}]},{"id":"single-34","t":"single","seq":"34","kp":"公司企业文化","d":"中","q":"“运营有起点，安全无终点”是","a":"A","opts":[{"k":"A","v":"安全理念"},{"k":"B","v":"服务理念"},{"k":"C","v":"廉洁理念"},{"k":"D","v":"运营理念"}]},{"id":"single-35","t":"single","seq":"35","kp":"公司企业文化","d":"中","q":"“廉洁自律树清风，为企为家利民行”是","a":"C","opts":[{"k":"A","v":"安全理念"},{"k":"B","v":"服务理念"},{"k":"C","v":"廉洁理念"},{"k":"D","v":"运营理念"}]},{"id":"single-36","t":"single","seq":"36","kp":"公司企业文化","d":"中","q":"是地铁运营的核心。","a":"C","opts":[{"k":"A","v":"服务水平"},{"k":"B","v":"设备稳定"},{"k":"C","v":"服务质量"},{"k":"D","v":"人员充足"}]},{"id":"single-37","t":"single","seq":"37","kp":"公司企业文化","d":"中","q":"直接影响乘客对地铁运营的满意程度。","a":"A","opts":[{"k":"A","v":"服务水平"},{"k":"B","v":"设备稳定"},{"k":"C","v":"服务质量"},{"k":"D","v":"人员充足"}]},{"id":"single-38","t":"single","seq":"38","kp":"公司企业文化","d":"中","q":"要求分公司员工不断加强    ，不断提高工作效率，克服虚假作风，勇于创新，不断实现工作效率最大化。","a":"A","opts":[{"k":"A","v":"作风建设"},{"k":"B","v":"文化建设"},{"k":"C","v":"基础建设"},{"k":"D","v":"思想建设"}]},{"id":"single-39","t":"single","seq":"39","kp":"公司企业文化","d":"中","q":"是一个高品质的表现，不管是领导干部还是基层员工都要做到严于律己、克己奉公，真正做到不义之财不取，不正之风不沾，不法之事不干。","a":"D","opts":[{"k":"A","v":"奉献"},{"k":"B","v":"诚信"},{"k":"C","v":"公正"},{"k":"D","v":"廉洁"}]},{"id":"single-40","t":"single","seq":"40","kp":"公司企业文化","d":"中","q":"要想拥有业绩，首先端正工作态度，严于律己，克己奉公，正确的思路才能够指明工作的方向，是核心价值观讲德和廉洁的      。","a":"B","opts":[{"k":"A","v":"客观体现"},{"k":"B","v":"直观体现"},{"k":"C","v":"宏观体现"},{"k":"D","v":"主观体现"}]},{"id":"single-41","t":"single","seq":"41","kp":"公司企业文化","d":"中","q":"财富的积累是通过个人品德和   共同实现的。","a":"A","opts":[{"k":"A","v":"业绩"},{"k":"B","v":"工作态度"},{"k":"C","v":"工资"},{"k":"D","v":"才能"}]},{"id":"single-42","t":"single","seq":"42","kp":"公司企业文化","d":"中","q":"的高低决定于工作能力和工作业绩；有所作为、奋发有为的人才能获得相应的职位，要求我们做到在其位、谋其事、尽其责、建其功。","a":"C","opts":[{"k":"A","v":"工资"},{"k":"B","v":"价值"},{"k":"C","v":"职位"},{"k":"D","v":"才能"}]},{"id":"single-43","t":"single","seq":"43","kp":"公司企业文化","d":"中","q":"石家庄地铁运营分公司秉承“创建和谐团结运营团队、提供安全优质运营服务”的    ，要以和谐求发展、以团结促进步，以安全助品质、以优质筑典范。","a":"B","opts":[{"k":"A","v":"发展目标"},{"k":"B","v":"企业宗旨"},{"k":"C","v":"企业文化"},{"k":"D","v":"企业发展理念"}]},{"id":"single-44","t":"single","seq":"44","kp":"公司企业文化","d":"中","q":"是一种锐意进取的工作动力，是企业不断追求卓越、精益求精的体现。","a":"C","opts":[{"k":"A","v":"奉献"},{"k":"B","v":"拼搏"},{"k":"C","v":"创新"},{"k":"D","v":"务实"}]},{"id":"single-45","t":"single","seq":"45","kp":"公司企业文化","d":"中","q":"是一种昂扬向上的工作作风，是面对困难和挑战不退缩、不畏惧的勇气，是坚韧不拔、敢于攀登的品格，是敢于突破、自立自强的基石。","a":"B","opts":[{"k":"A","v":"奉献"},{"k":"B","v":"拼搏"},{"k":"C","v":"创新"},{"k":"D","v":"务实"}]},{"id":"single-46","t":"single","seq":"46","kp":"公司企业文化","d":"中","q":"是一种甘于付出的工作责任，是对事业不求回报和全身心的付出，是社会责任感的集中体现。","a":"A","opts":[{"k":"A","v":"奉献"},{"k":"B","v":"拼搏"},{"k":"C","v":"创新"},{"k":"D","v":"务实"}]},{"id":"single-47","t":"single","seq":"47","kp":"公司企业文化","d":"中","q":"运营分公司要以技术先进、管理精良和服务优质为     ，创立独具地铁特色、企业特色和城市特色的运营团队，努力争取行业领先地位，成为地铁运营的风向标。","a":"C","opts":[{"k":"A","v":"基础"},{"k":"B","v":"理念"},{"k":"C","v":"目标"},{"k":"D","v":"宗旨"}]},{"id":"single-48","t":"single","seq":"48","kp":"公司企业文化","d":"中","q":"石家庄地铁的    是保障安全畅通行，引领低碳轻生活。","a":"D","opts":[{"k":"A","v":"企业宗旨"},{"k":"B","v":"企业理念"},{"k":"C","v":"企业目标"},{"k":"D","v":"企业使命"}]},{"id":"single-49","t":"single","seq":"49","kp":"公司企业文化","d":"中","q":"运营分公司将牢记使命、把握机遇，以     打造放心稳运营，以     成就通畅快运行，以     缔造健康新交通，以     铸就幸福好生活。","a":"B","opts":[{"k":"A","v":"低碳环保 简约轻便 安全舒适 高效准时"},{"k":"B","v":"安全舒适 高效准时 低碳环保 简约轻便"},{"k":"C","v":"安全舒适 低碳环保 简约轻便 高效准时"},{"k":"D","v":"高效准时 简约轻便 低碳环保 安全舒适"}]},{"id":"single-50","t":"single","seq":"50","kp":"公司企业文化","d":"中","q":"分公司的        重点在于营造风清气正的工作环境，员工的心态决定工作状态，进而影响企业的发展。","a":"B","opts":[{"k":"A","v":"企业宗旨"},{"k":"B","v":"用人理念"},{"k":"C","v":"发展目标"},{"k":"D","v":"企业文化"}]},{"id":"single-51","t":"single","seq":"51","kp":"公司企业文化","d":"中","q":"是指个人对自己和他人、对家庭和集体、对国家和社会所负责任的认识、情感和信念，以及与之相应的遵守规范、承担责任和履行义务的自觉态度。","a":"A","opts":[{"k":"A","v":"责任心"},{"k":"B","v":"得失心"},{"k":"C","v":"上进心"},{"k":"D","v":"自信心"}]},{"id":"single-52","t":"single","seq":"52","kp":"公司企业文化","d":"中","q":"2017年2月28日,运营分公司在3号线市二中站组织首次综合演练，演练项目为人工准备进路。同日，发行。","a":"A","opts":[{"k":"A","v":"ACC系统正式密钥"},{"k":"B","v":"安防及门禁系统密钥"},{"k":"C","v":"信号系统密钥"},{"k":"D","v":"气体灭火密钥系统"}]},{"id":"single-53","t":"single","seq":"53","kp":"公司企业文化","d":"中","q":"2017年6月5日 ,石家庄市轨道交通1号线一期、3号线一期首开段工程顺利通过专家评审，并获得专家组的较高评价。","a":"B","opts":[{"k":"A","v":"试运行基本条件"},{"k":"B","v":"试运营基本条件"},{"k":"C","v":"试载客基本条件"},{"k":"D","v":"具备试运营基本条件"}]},{"id":"single-54","t":"single","seq":"54","kp":"公司企业文化","d":"中","q":",石家庄市轨道交通1、3号线首开工程实现载客试运营，标志着河北省结束了没有地铁的历史，阔步迈入“地铁时代”。同时，石家庄地铁1、3号线首通纪念票卡册正式发行发售。","a":"C","opts":[{"k":"A","v":"2017年6月5日"},{"k":"B","v":"2017年6月16日"},{"k":"C","v":"2017年6月26日"},{"k":"D","v":"2017年6月28日"}]},{"id":"single-55","t":"single","seq":"55","kp":"公司企业文化","d":"中","q":"2017年11月9日为宣传贯彻,主题列车和主题车站亮相石家庄地铁。","a":"D","opts":[{"k":"A","v":"十六大精神"},{"k":"B","v":"十七大精神"},{"k":"C","v":"十八大精神"},{"k":"D","v":"十九大精神"}]},{"id":"single-56","t":"single","seq":"56","kp":"公司企业文化","d":"中","q":"2017年11月12日 ,石家庄地铁各车站客服中心引入POS机，支持微信、支付宝、闪付和银联购买储值票和纪念票，并为储值票充值。","a":"C","opts":[{"k":"A","v":"一号线"},{"k":"B","v":"三号线"},{"k":"C","v":"全线"},{"k":"D","v":"北国商城站"}]},{"id":"single-57","t":"single","seq":"57","kp":"公司企业文化","d":"中","q":"2017年12月1日石家庄市轨道交通（一期）项目初步验收专家评审会顺利召开。","a":"A","opts":[{"k":"A","v":"信息管理系统"},{"k":"B","v":"信号系统"},{"k":"C","v":"气体灭火系统"},{"k":"D","v":"综合监控系统"}]},{"id":"single-58","t":"single","seq":"58","kp":"公司企业文化","d":"中","q":"2017年12月24日在开展石家庄地铁首个站长接待日——“心诚、意诚，伴您全程！”站长接待日活动 。","a":"A","opts":[{"k":"A","v":"北国商城站"},{"k":"B","v":"博物院站"},{"k":"C","v":"火炬广场站"},{"k":"D","v":"石家庄站"}]},{"id":"single-59","t":"single","seq":"59","kp":"公司企业文化","d":"中","q":"2018年1月30日组织第一次运营分公司综合演练，演练项目为演练。","a":"B","opts":[{"k":"A","v":"车站安全事故"},{"k":"B","v":"车站反恐"},{"k":"C","v":"车站应急救援"},{"k":"D","v":"车站消防"}]},{"id":"single-60","t":"single","seq":"60","kp":"公司企业文化","d":"中","q":"2018年4月22日  石家庄地铁在博物院站举办了“地铁书香，乘读有益”—— 2018石家庄地铁主题公益活动。","a":"D","opts":[{"k":"A","v":"读书人"},{"k":"B","v":"爱读书"},{"k":"C","v":"读书日"},{"k":"D","v":"读书月"}]},{"id":"single-61","t":"single","seq":"61","kp":"公司企业文化","d":"中","q":"2018年6月12日研发的《转向架检测装置及转向架检测套件》获得专利证书，该专利证书是石家庄市轨道交通有限责任公司运营分公司的首个知识产权证书。","a":"C","opts":[{"k":"A","v":"车务部"},{"k":"B","v":"综合维修部"},{"k":"C","v":"车辆部设备车间"},{"k":"D","v":"票务部"}]},{"id":"single-62","t":"single","seq":"62","kp":"公司企业文化","d":"中","q":"2018年6月23日,在新百广场站开展石家庄地铁周年庆系列活动——宣传活动。","a":"D","opts":[{"k":"A","v":"车站接待日•文明乘车"},{"k":"B","v":"车站接待日•安全乘车"},{"k":"C","v":"站长接待日•文明乘车"},{"k":"D","v":"站长接待日•安全乘车"}]},{"id":"single-63","t":"single","seq":"63","kp":"公司企业文化","d":"中","q":"2018年6月26日，市轨道办（公司）组织召开了地铁开通一周年工作会议暨文艺汇演活动。在开展““感恩+1”穿越城市的力量”周年庆活动。","a":"A","opts":[{"k":"A","v":"北国商城站"},{"k":"B","v":"博物院站"},{"k":"C","v":"火炬广场站"},{"k":"D","v":"石家庄站"}]},{"id":"single-64","t":"single","seq":"64","kp":"公司企业文化","d":"中","q":"运营分公司的每位员工要将视为个人一生的工作，在学习中增长才干，提升素养，深化思维，提高境界。","a":"A","opts":[{"k":"A","v":"学习"},{"k":"B","v":"勤奋"},{"k":"C","v":"劳动"},{"k":"D","v":"敬业"}]},{"id":"single-65","t":"single","seq":"65","kp":"公司企业文化","d":"中","q":"运营分公司司训为。","a":"A","opts":[{"k":"A","v":"政从正来 智从知来 财从才来 位从为来"},{"k":"B","v":"对待工作 务实高效 对待自己 谦虚自律"},{"k":"C","v":"对待公司 忠诚服务 对待岗位 恪守职责"},{"k":"D","v":"勤奋务实 令行禁止 一朝结缘 一生守信"}]},{"id":"multi-1","t":"multi","seq":"1","kp":"公司企业文化","d":"中","q":"企业文化架构包括哪两部分。","a":"AC","opts":[{"k":"A","v":"核心理念"},{"k":"B","v":"重要理念"},{"k":"C","v":"基本理念"},{"k":"D","v":"一般理念"},{"k":"E","v":"基础理念"}]},{"id":"multi-2","t":"multi","seq":"2","kp":"公司企业文化","d":"中","q":"企业文化核心理念含哪些。","a":"ABCDEF","opts":[{"k":"A","v":"核心价值观"},{"k":"B","v":"司训"},{"k":"C","v":"宗旨"},{"k":"D","v":"企业精神"},{"k":"E","v":"企业愿景"},{"k":"F","v":"企业使命"}]},{"id":"multi-3","t":"multi","seq":"3","kp":"公司企业文化","d":"中","q":"企业文化基本理念含哪些。","a":"ABCDEF","opts":[{"k":"A","v":"用人理念"},{"k":"B","v":"员工培养目标"},{"k":"C","v":"团队建设目标"},{"k":"D","v":"服务理念"},{"k":"E","v":"安全理念"},{"k":"F","v":"廉洁理念"}]},{"id":"multi-4","t":"multi","seq":"4","kp":"公司企业文化","d":"中","q":"企业文化对员工的作用","a":"ABCD","opts":[{"k":"A","v":"凝聚作"},{"k":"B","v":"激励作用"},{"k":"C","v":"导向作用"},{"k":"D","v":"约束作用"},{"k":"E","v":"鼓励作用"},{"k":"F","v":"提升作用"}]},{"id":"multi-5","t":"multi","seq":"5","kp":"公司企业文化","d":"中","q":"司训包括哪些","a":"ABDE","opts":[{"k":"A","v":"政从正来"},{"k":"B","v":"智从知来"},{"k":"C","v":"政从知来"},{"k":"D","v":"财从才来"},{"k":"E","v":"位从为来"},{"k":"F","v":"位从才来"}]},{"id":"multi-6","t":"multi","seq":"6","kp":"公司企业文化","d":"中","q":"企业精神包括哪些","a":"ABCD","opts":[{"k":"A","v":"务实"},{"k":"B","v":"创新"},{"k":"C","v":"拼搏"},{"k":"D","v":"奉献"},{"k":"E","v":"求真"},{"k":"F","v":"求是"}]},{"id":"multi-7","t":"multi","seq":"7","kp":"公司企业文化","d":"中","q":"团队建设目标六标准包括哪些","a":"ABCDEF","opts":[{"k":"A","v":"实现运营服务标准化"},{"k":"B","v":"检修作业标准化"},{"k":"C","v":"环境卫生标准化"},{"k":"D","v":"对外接待标准化"},{"k":"E","v":"可视化标准化"},{"k":"F","v":"员工仪态标准化"}]},{"id":"multi-8","t":"multi","seq":"8","kp":"公司企业文化","d":"中","q":"使员工们感到个人的   、   、   等都离不开企业这个集体，与企业同甘苦、共命运。","a":"ABC","opts":[{"k":"A","v":"工作"},{"k":"B","v":"学习"},{"k":"C","v":"生活"},{"k":"D","v":"购物"}]},{"id":"multi-9","t":"multi","seq":"9","kp":"公司企业文化","d":"中","q":"积极向上的   和   可以产生一种激励机制，由此激发员工工作热情和奋发进取的精神。","a":"BC","opts":[{"k":"A","v":"学习"},{"k":"B","v":"理念"},{"k":"C","v":"行为准则"},{"k":"D","v":"欲望"}]},{"id":"multi-10","t":"multi","seq":"10","kp":"公司企业文化","d":"中","q":"企业文化是一种无形的行为规范，约束着员工的行为，提高员工的   、   和   。","a":"BCD","opts":[{"k":"A","v":"能力"},{"k":"B","v":"自觉性"},{"k":"C","v":"积极性"},{"k":"D","v":"自我约束力"}]},{"id":"multi-11","t":"multi","seq":"11","kp":"公司企业文化","d":"中","q":"石家庄地铁的核心价值观是。","a":"ABCDE","opts":[{"k":"A","v":"讲德"},{"k":"B","v":"讲学"},{"k":"C","v":"实干"},{"k":"D","v":"实效"},{"k":"E","v":"廉洁"}]},{"id":"multi-12","t":"multi","seq":"12","kp":"公司企业文化","d":"中","q":"石家庄地铁的司训是。","a":"ABCD","opts":[{"k":"A","v":"政从正来"},{"k":"B","v":"智从知来"},{"k":"C","v":"财从才来"},{"k":"D","v":"位从为来"}]},{"id":"multi-13","t":"multi","seq":"13","kp":"公司企业文化","d":"中","q":"企业宗旨，要以   求发展、以   促进步，以   助品质、以   筑典范。","a":"ABCD","opts":[{"k":"A","v":"和谐"},{"k":"B","v":"团结"},{"k":"C","v":"安全"},{"k":"D","v":"优质"}]},{"id":"multi-14","t":"multi","seq":"14","kp":"公司企业文化","d":"中","q":"有所作为、奋发有为的人才能获得相应的职位，要求我们做到   、","a":"ABCD","opts":[{"k":"A","v":"在其位"},{"k":"B","v":"谋其事"},{"k":"C","v":"尽其责"},{"k":"D","v":"建其功"}]},{"id":"multi-15","t":"multi","seq":"15","kp":"公司企业文化","d":"中","q":"石家庄地铁的企业精神：   、   、   、   。","a":"ABCD","opts":[{"k":"A","v":"务实"},{"k":"B","v":"创新"},{"k":"C","v":"拼搏"},{"k":"D","v":"奉献"}]},{"id":"multi-16","t":"multi","seq":"16","kp":"公司企业文化","d":"中","q":"石家庄地铁的用人理念：   、   、   。","a":"ABC","opts":[{"k":"A","v":"让吃苦的人吃香"},{"k":"B","v":"让实干的人实惠"},{"k":"C","v":"让有为的人有位"},{"k":"D","v":"让有才的人有财"}]},{"id":"multi-17","t":"multi","seq":"17","kp":"公司企业文化","d":"中","q":"石家庄地铁的员工培养目标：   、   ，   、   。","a":"ABCD","opts":[{"k":"A","v":"责任心强"},{"k":"B","v":"胸怀宽广"},{"k":"C","v":"在学校品学兼优"},{"k":"D","v":"在企业德才兼备"}]},{"id":"tf-1","t":"tf","seq":"1","kp":"公司企业文化","d":"中","q":"安全工作永远都没有干完的时候，是永远都不可能结束的，运营分公司提出用“投石头原理”防麻痹，经常地“敲打点击”，使员工警钟长鸣，保持警惕。","a":"T"},{"id":"tf-2","t":"tf","seq":"2","kp":"公司企业文化","d":"中","q":"服务质量是地铁运营的核心，服务水平直接影响乘客对地铁运营的满意程度，从乘客进站、购票、候车、乘车、出站，贴心的人员服务、娴熟的服务技能、科学的服务程序、快速的服务效率等全方位呈现出地铁运营服务的周到与便捷。","a":"F"},{"id":"tf-3","t":"tf","seq":"3","kp":"公司企业文化","d":"中","q":"德才兼备的人才是栋梁，要求员工既要具有深厚的理论素养、坚定的理想信念、高尚的思想道德品质，又要具备较强的工作能力和较高的业务水平。","a":"T"},{"id":"tf-4","t":"tf","seq":"4","kp":"公司企业文化","d":"中","q":"石家庄地铁在全国各地培养了众多订单班学生，要求他们在学校做到品学兼优，全面发展，不辜负企业和学校的悉心培养。","a":"T"},{"id":"tf-5","t":"tf","seq":"5","kp":"公司企业文化","d":"中","q":"责任心是指个人对自己和他人、对家庭和集体、对国家和社会所负责任的认识、情感和信念，以及与之相应的遵守规范、承担责任和履行义务的自觉态度。","a":"T"},{"id":"tf-6","t":"tf","seq":"6","kp":"公司企业文化","d":"中","q":"我们要大力弘扬“实在实干”的精神，营造干事创业的工作环境，坚持一切从实际出发，切勿心浮气躁、急功近利、弄虚作假。","a":"T"},{"id":"tf-7","t":"tf","seq":"7","kp":"公司企业文化","d":"中","q":"石家庄地铁提倡高效、绿色环保、健康的低碳出行理念，以低能耗、低污染的优势营造便利、舒适的出行氛围；","a":"F"},{"id":"tf-8","t":"tf","seq":"8","kp":"公司企业文化","d":"中","q":"运营分公司要以技术先进、管理精良和服务优质为目标，创立独具地铁特色、企业特色和城市特色的运营团队，努力争取行业领先地位，成为地铁运营的风向标。","a":"T"},{"id":"tf-9","t":"tf","seq":"9","kp":"公司企业文化","d":"中","q":"面对新技术、新方法、新服务、新标准，运营分公司要以务实为基点，以创新求发展，以拼搏添动力，以奉献赢未来。","a":"T"},{"id":"tf-10","t":"tf","seq":"10","kp":"公司企业文化","d":"中","q":"拼搏是面对困难和挑战不退缩、不畏惧的勇气，是坚韧不拔、敢于攀登的品格，是敢于突破、自立自强的基石。","a":"T"},{"id":"tf-11","t":"tf","seq":"11","kp":"公司企业文化","d":"中","q":"核心价值观是指企业和员工的价值取向，是企业的第一生产力。","a":"T"},{"id":"tf-12","t":"tf","seq":"12","kp":"公司企业文化","d":"中","q":"企业文化是一蹴而就便可形成的，不需要不断总结提炼，完善和丰富。","a":"F"},{"id":"tf-13","t":"tf","seq":"13","kp":"公司企业文化","d":"中","q":"石家庄地铁企业文化的宗旨是：创建和谐团结运营团队，提供安全优质运营服务","a":"T"},{"id":"tf-14","t":"tf","seq":"14","kp":"公司企业文化","d":"中","q":"财富的积累是通过个人品德和业绩共同实现的。","a":"T"},{"id":"tf-15","t":"tf","seq":"15","kp":"公司企业文化","d":"中","q":"务实要求我们讲究实际，不好高骛远，要紧盯远大目标，要从大事做起。","a":"F"},{"id":"tf-16","t":"tf","seq":"16","kp":"公司企业文化","d":"中","q":"石家庄地铁提倡高效、环保、健康的低碳出行理念。","a":"T"},{"id":"tf-17","t":"tf","seq":"17","kp":"公司企业文化","d":"中","q":"运营分公司正式挂牌成立，标志着石家庄地铁将从建设阶段逐渐向建设运营并重阶段转移。","a":"T"},{"id":"tf-18","t":"tf","seq":"18","kp":"公司企业文化","d":"中","q":"运营安全警钟常鸣，安全工作永无止境。","a":"T"},{"id":"tf-19","t":"tf","seq":"19","kp":"公司企业文化","d":"中","q":"石家庄地铁倡导放松、轻盈的生活态度，引领简单、健康、绿色、安全的生活方式。","a":"T"},{"id":"tf-20","t":"tf","seq":"20","kp":"公司企业文化","d":"中","q":"石家庄地铁在全国各地培养了众多订单班学生，要求他们在学校做到较强的工作能力和较高的业务水平，不辜负企业和学校的悉心培养。","a":"F"},{"id":"single-66","t":"single","seq":"66","kp":"公司企业文化","d":"中","q":"规定了分公司员工调配的基本原则和操作办法。","a":"C","opts":[{"k":"A","v":"员工管理办法"},{"k":"B","v":"员工行为规范准则"},{"k":"C","v":"员工调配管理办法"},{"k":"D","v":"员工休假管理办法"}]},{"id":"single-67","t":"single","seq":"67","kp":"公司企业文化","d":"中","q":"本标准适用于分公司(不含)以下员工","a":"D","opts":[{"k":"A","v":"高层"},{"k":"B","v":"高层副职"},{"k":"C","v":"低层"},{"k":"D","v":"中层副职"}]},{"id":"single-68","t":"single","seq":"68","kp":"公司企业文化","d":"中","q":"指员工在分公司部门之间或部门内部的岗位变动。","a":"C","opts":[{"k":"A","v":"调配"},{"k":"B","v":"借调"},{"k":"C","v":"内部调配"},{"k":"D","v":"聘任"}]},{"id":"single-69","t":"single","seq":"69","kp":"公司企业文化","d":"中","q":"是指员工因不能胜任本职工作而进行的岗位调整。","a":"A","opts":[{"k":"A","v":"转岗"},{"k":"B","v":"调配"},{"k":"C","v":"聘任"},{"k":"D","v":"借调"}]},{"id":"single-70","t":"single","seq":"70","kp":"公司企业文化","d":"中","q":"待岗是指员工因年度考核结果为“”等次须离岗培训的期间，或员工符合转岗条件，暂时无法安排相应的工作岗位，由所在部门安排临时性工作期间的一种在职状态。","a":"C","opts":[{"k":"A","v":"合格"},{"k":"B","v":"优秀"},{"k":"C","v":"不合格"},{"k":"D","v":"良好"}]},{"id":"single-71","t":"single","seq":"71","kp":"公司企业文化","d":"中","q":"总则为、科学配置的原则。","a":"A","opts":[{"k":"A","v":"人岗相宜"},{"k":"B","v":"科学上岗"},{"k":"C","v":"安全第一"}]},{"id":"single-72","t":"single","seq":"72","kp":"公司企业文化","d":"中","q":"岗位编制范围内，调配与招聘的原则。","a":"A","opts":[{"k":"A","v":"互补"},{"k":"B","v":"相同"},{"k":"C","v":"不相同"},{"k":"D","v":"互斥"}]},{"id":"single-73","t":"single","seq":"73","kp":"公司企业文化","d":"中","q":"工作需要与员工个人发展的原则。","a":"A","opts":[{"k":"A","v":"相结合"},{"k":"B","v":"相同"},{"k":"C","v":"不相同"}]},{"id":"single-74","t":"single","seq":"74","kp":"公司企业文化","d":"中","q":"负责统筹分公司调配相关的组织工作。","a":"B","opts":[{"k":"A","v":"综合部"},{"k":"B","v":"人力资源部"},{"k":"C","v":"企管部"},{"k":"D","v":"综合维修部"}]},{"id":"single-75","t":"single","seq":"75","kp":"公司企业文化","d":"中","q":"人力资源部结合分公司组织架构，优化人员。","a":"B","opts":[{"k":"A","v":"薪资"},{"k":"B","v":"配置"},{"k":"C","v":"安排"},{"k":"D","v":"班制"}]},{"id":"single-76","t":"single","seq":"76","kp":"公司企业文化","d":"中","q":"人力资源部负责审核、协调用人部门提出的调配申请，并提出。","a":"C","opts":[{"k":"A","v":"修改意见"},{"k":"B","v":"调配意见"},{"k":"C","v":"申请意见"},{"k":"D","v":"如何修改"}]},{"id":"single-77","t":"single","seq":"77","kp":"公司企业文化","d":"中","q":"人力资源部负责调配人员人事资料的。","a":"D","opts":[{"k":"A","v":"更改"},{"k":"B","v":"修正"},{"k":"C","v":"变更"},{"k":"D","v":"调整"}]},{"id":"single-78","t":"single","seq":"78","kp":"公司企业文化","d":"中","q":"各部门负责部门人员调配需求的。","a":"D","opts":[{"k":"A","v":"修订"},{"k":"B","v":"改正"},{"k":"C","v":"要求"},{"k":"D","v":"申请"}]},{"id":"single-79","t":"single","seq":"79","kp":"公司企业文化","d":"中","q":"负责本部门员工个人调配申请的，并提出调配意见。","a":"A","opts":[{"k":"A","v":"受理"},{"k":"B","v":"改正"},{"k":"C","v":"要求"},{"k":"D","v":"申请"}]},{"id":"single-80","t":"single","seq":"80","kp":"公司企业文化","d":"中","q":"跨部门调配情况下，调入部门负责办理手续的审批及调入人员的接收工作，调出部门负责办理。","a":"B","opts":[{"k":"A","v":"工作变更"},{"k":"B","v":"工作交接"},{"k":"C","v":"工作申请"},{"k":"D","v":"工作受理"}]},{"id":"single-81","t":"single","seq":"81","kp":"公司企业文化","d":"中","q":"部门内部调配情况下，调配部门负责手续办理。","a":"B","opts":[{"k":"A","v":"部分"},{"k":"B","v":"所有"},{"k":"C","v":"大部分"},{"k":"D","v":"小部分"}]},{"id":"single-82","t":"single","seq":"82","kp":"公司企业文化","d":"中","q":"员工以提出申请，提交到所在部门，由部门签署意见后提交人力资源部。","a":"B","opts":[{"k":"A","v":"OA系统"},{"k":"B","v":"书面形式"},{"k":"C","v":"书信形式"},{"k":"D","v":"面对面形式"}]},{"id":"single-83","t":"single","seq":"83","kp":"公司企业文化","d":"中","q":"用人部门根据工作需要提出书面申请，交。","a":"C","opts":[{"k":"A","v":"综合部"},{"k":"B","v":"企管部"},{"k":"C","v":"人力资源部"},{"k":"D","v":"综合维修部"}]},{"id":"single-84","t":"single","seq":"84","kp":"公司企业文化","d":"中","q":"人力资源部根据分公司工作需要发起调配。","a":"D","opts":[{"k":"A","v":"受理"},{"k":"B","v":"改正"},{"k":"C","v":"要求"},{"k":"D","v":"申请"}]},{"id":"single-85","t":"single","seq":"85","kp":"公司企业文化","d":"中","q":"人力资源部根据部门提交的申请材料，提出调配或调配工作实施方案。","a":"C","opts":[{"k":"A","v":"建议"},{"k":"B","v":"条件"},{"k":"C","v":"意见"},{"k":"D","v":"要求"}]},{"id":"single-86","t":"single","seq":"86","kp":"公司企业文化","d":"中","q":"原则上调配通知发布日内完成交接并去新岗位报到。","a":"C","opts":[{"k":"A","v":"15"},{"k":"B","v":"20"},{"k":"C","v":"10"},{"k":"D","v":"5"}]},{"id":"single-87","t":"single","seq":"87","kp":"公司企业文化","d":"中","q":"分公司人力资源部接到调动通知后，做好人事档案材料的接收工作，并发放调令至部门。","a":"A","opts":[{"k":"A","v":"调入"},{"k":"B","v":"调出"},{"k":"C","v":"相应"}]},{"id":"single-88","t":"single","seq":"88","kp":"公司企业文化","d":"中","q":"外部借调为轨道公司范围内，轨道公司、各分（子）公司之间因工作需要进行的人员。","a":"D","opts":[{"k":"A","v":"活动"},{"k":"B","v":"安排"},{"k":"C","v":"调出"},{"k":"D","v":"借调"}]},{"id":"single-89","t":"single","seq":"89","kp":"公司企业文化","d":"中","q":"人力资源部依据会议决议，发布通知。","a":"A","opts":[{"k":"A","v":"聘任"},{"k":"B","v":"解聘"},{"k":"C","v":"续期"}]},{"id":"single-90","t":"single","seq":"90","kp":"公司企业文化","d":"中","q":"首次聘任设个月试用期，期满进行个人总结和民主评议（见附录E），根据评议结果决定转正与否。","a":"C","opts":[{"k":"A","v":"1"},{"k":"B","v":"2"},{"k":"C","v":"3"},{"k":"D","v":"4"}]},{"id":"multi-18","t":"multi","seq":"18","kp":"公司企业文化","d":"中","q":"调配是指针对员工工作岗位、的变化而发生的人事调整。","a":"ABC","opts":[{"k":"A","v":"职务"},{"k":"B","v":"部门"},{"k":"C","v":"隶属关系"},{"k":"D","v":"车间"},{"k":"E","v":"公司"}]},{"id":"multi-19","t":"multi","seq":"19","kp":"公司企业文化","d":"中","q":"调配类别是指人事调整的各种类别，具体分为外部调配、聘任、、待岗等","a":"BCD","opts":[{"k":"A","v":"升职"},{"k":"B","v":"内部调配"},{"k":"C","v":"借调"},{"k":"D","v":"转岗"},{"k":"E","v":"解雇"}]},{"id":"multi-20","t":"multi","seq":"20","kp":"公司企业文化","d":"中","q":"聘任是指分公司中层副职以下管理类岗位及、（     ），通过分公司相关规定确定人选后，由分公司向拟聘任人发布聘任通知。","a":"AD","opts":[{"k":"A","v":"值班主任"},{"k":"B","v":"工长"},{"k":"C","v":"工程师"},{"k":"D","v":"主任工程师"}]},{"id":"multi-21","t":"multi","seq":"21","kp":"公司企业文化","d":"中","q":"外部调配是指轨道公司范围内,与（     ）或（     ）的人员调配。","a":"ACE","opts":[{"k":"A","v":"运营分公司"},{"k":"B","v":"部门"},{"k":"C","v":"轨道公司"},{"k":"D","v":"车间"},{"k":"E","v":"其他分(子)公司"}]},{"id":"multi-22","t":"multi","seq":"22","kp":"公司企业文化","d":"中","q":"内部调配是指员工在或（     ）的岗位变动。","a":"BD","opts":[{"k":"A","v":"车间"},{"k":"B","v":"分公司部门"},{"k":"C","v":"工班"},{"k":"D","v":"部门内部"},{"k":"E","v":"公司"}]},{"id":"multi-23","t":"multi","seq":"23","kp":"公司企业文化","d":"中","q":"员工调配管理办法总则为、（     ）的原则。","a":"CD","opts":[{"k":"A","v":"预防为主"},{"k":"B","v":"安全第一"},{"k":"C","v":"人岗相宜"},{"k":"D","v":"科学配置"}]},{"id":"multi-24","t":"multi","seq":"24","kp":"公司企业文化","d":"中","q":"人力资源部负责用人部门提出的调配申请，并提出调配意见。","a":"BD","opts":[{"k":"A","v":"安排"},{"k":"B","v":"审核"},{"k":"C","v":"划分"},{"k":"D","v":"协调"}]},{"id":"multi-25","t":"multi","seq":"25","kp":"公司企业文化","d":"中","q":"跨部门调配情况下，调入部门负责办理手续的及（    ）调入人员的工作，调出部门负责办理工作交接。","a":"BC","opts":[{"k":"A","v":"调出"},{"k":"B","v":"审批"},{"k":"C","v":"接收"},{"k":"D","v":"调入"},{"k":"E","v":"安排"}]},{"id":"multi-26","t":"multi","seq":"26","kp":"公司企业文化","d":"中","q":"调配申请分为、(      ）、（     ）发起申请三种形式。","a":"ABC","opts":[{"k":"A","v":"个人申请"},{"k":"B","v":"部门申请"},{"k":"C","v":"人力资源部发起申请"},{"k":"D","v":"公司申请"}]},{"id":"multi-27","t":"multi","seq":"27","kp":"公司企业文化","d":"中","q":"调配工作实施方案须包括等。","a":"BCDE","opts":[{"k":"A","v":"嘉宾"},{"k":"B","v":"评委组"},{"k":"C","v":"空缺岗位人数"},{"k":"D","v":"任职条件"},{"k":"E","v":"选拔方式"}]},{"id":"tf-21","t":"tf","seq":"21","kp":"公司企业文化","d":"中","q":"员工因年度考核为“不合格”等次进行离岗培训后，考试仍不及格的，依法解除劳动合同","a":"T"},{"id":"tf-22","t":"tf","seq":"22","kp":"公司企业文化","d":"中","q":"员工转岗后，在规定时间内不能考取相应岗位资格证，或年度内月度绩效考评得分累计2次在80分以下的，依法解除劳动合同。","a":"F"},{"id":"tf-23","t":"tf","seq":"23","kp":"公司企业文化","d":"中","q":"员工收到调配通知后，应严格按照要求报到，无正当理由未按规定时间报到者，按请假处理。","a":"F"},{"id":"tf-24","t":"tf","seq":"24","kp":"公司企业文化","d":"中","q":"待岗期间应发工资按市最低工资标准发放。","a":"T"},{"id":"tf-25","t":"tf","seq":"25","kp":"公司企业文化","d":"中","q":"员工符合转岗条件，但暂时无法安排相应工作岗位的，予以解聘处理。","a":"F"},{"id":"tf-26","t":"tf","seq":"26","kp":"公司企业文化","d":"中","q":"上年度考核为“不合格”等次的，需进行离岗培训，培训期间予以待岗处理。","a":"T"},{"id":"tf-27","t":"tf","seq":"27","kp":"公司企业文化","d":"中","q":"岗位资格证考试不合格,且经补考仍不合格的对员工进行转岗处理","a":"T"},{"id":"tf-28","t":"tf","seq":"28","kp":"公司企业文化","d":"中","q":"年度考核为“不合格”等次，经分公司党总支会研究予以转岗的","a":"T"},{"id":"tf-29","t":"tf","seq":"29","kp":"公司企业文化","d":"中","q":"聘任期间，因岗位或职务调整不再聘任原职务的，终止聘任。","a":"T"},{"id":"tf-30","t":"tf","seq":"30","kp":"公司企业文化","d":"中","q":"聘任期满，根据上年度考核结果，等次为合格及以上的，自动解聘。","a":"F"},{"id":"single-91","t":"single","seq":"91","kp":"公司企业文化","d":"中","q":"调配申请分为个人申请、部门申请、三种形式。","a":"A","opts":[{"k":"A","v":"人力资源部发起申请"},{"k":"B","v":"车间申请"},{"k":"C","v":"班组申请"},{"k":"D","v":"分公司申请"}]},{"id":"single-92","t":"single","seq":"92","kp":"公司企业文化","d":"中","q":"调配申请分为个人申请、、人力资源部发起申请三种形式。","a":"D","opts":[{"k":"A","v":"分公司申请"},{"k":"B","v":"车间申请"},{"k":"C","v":"班组申请"},{"k":"D","v":"部门申请"}]},{"id":"single-93","t":"single","seq":"93","kp":"公司企业文化","d":"中","q":"调配申请分为、部门申请、人力资源部发起申请三种形式。","a":"A","opts":[{"k":"A","v":"个人申请"},{"k":"B","v":"车间申请"},{"k":"C","v":"班组申请"},{"k":"D","v":"分公司申请"}]},{"id":"single-94","t":"single","seq":"94","kp":"公司企业文化","d":"中","q":"首次聘任设个月试用期，期满进行个人总结和民主评议。","a":"C","opts":[{"k":"A","v":"1"},{"k":"B","v":"2"},{"k":"C","v":"3"},{"k":"D","v":"4"}]},{"id":"single-95","t":"single","seq":"95","kp":"公司企业文化","d":"中","q":"聘任期限统一为年.","a":"B","opts":[{"k":"A","v":"1"},{"k":"B","v":"2"},{"k":"C","v":"3"},{"k":"D","v":"4"}]},{"id":"single-96","t":"single","seq":"96","kp":"公司企业文化","d":"中","q":"1次借调期限最长不超过个月,累计借调不得超过2次。","a":"C","opts":[{"k":"A","v":"1"},{"k":"B","v":"2"},{"k":"C","v":"3"},{"k":"D","v":"4"}]},{"id":"single-97","t":"single","seq":"97","kp":"公司企业文化","d":"中","q":"1次借调期限最长不超过3个月,累计借调不得超过次。","a":"B","opts":[{"k":"A","v":"1"},{"k":"B","v":"2"},{"k":"C","v":"3"},{"k":"D","v":"4"}]},{"id":"single-98","t":"single","seq":"98","kp":"公司企业文化","d":"中","q":"内部借调为分公司内各部门(车间/室/中心站)之间因工作需要进行的人员借调，用人都门填写。","a":"D","opts":[{"k":"A","v":"《调配审批表》"},{"k":"B","v":"《借调审批表》"},{"k":"C","v":"《跨部门调配审批表》"},{"k":"D","v":"《工作交接单》"}]},{"id":"single-99","t":"single","seq":"99","kp":"公司企业文化","d":"中","q":"符合以下情形之一的，对员工进行转岗处理:","a":"A","opts":[{"k":"A","v":"岗位资格证考试不合格,且经补考合格的:"},{"k":"B","v":"年度内员工月度绩效考评得分累计1次在 60以下的:"},{"k":"C","v":"年度考核为 “不合格”等次，经部门研究予以转岗的"},{"k":"D","v":"其他情况经分公司党总支会审议通过的。"}]},{"id":"single-100","t":"single","seq":"100","kp":"公司企业文化","d":"中","q":"待岗期间应发工资按标准发放。","a":"D","opts":[{"k":"A","v":"省最低工资"},{"k":"B","v":"市最低工资"},{"k":"C","v":"国家最低工资"},{"k":"D","v":"公司最低工资"}]},{"id":"single-101","t":"single","seq":"101","kp":"公司企业文化","d":"中","q":"员工转岗后，年度内月度绩效考评得分累计次在60分以下的，依法解除劳动合同。","a":"B","opts":[{"k":"A","v":"1"},{"k":"B","v":"2"},{"k":"C","v":"3"},{"k":"D","v":"4"}]},{"id":"single-102","t":"single","seq":"102","kp":"公司企业文化","d":"中","q":"员工转岗后，在规定时间内不能考取相应，依法解除劳动合同。","a":"C","opts":[{"k":"A","v":"技能证书"},{"k":"B","v":"职能证书"},{"k":"C","v":"岗位资格证"},{"k":"D","v":"国家资质证书"}]},{"id":"single-103","t":"single","seq":"103","kp":"公司企业文化","d":"中","q":"《员工调配管理办法》由石家庄市轨道交通有限责任公司运营分公司(以下简称分公司)人力资源部负责解释。","a":"C","opts":[{"k":"A","v":"综合维修部"},{"k":"B","v":"财务部"},{"k":"C","v":"人力资源部"},{"k":"D","v":"企管部"}]},{"id":"single-104","t":"single","seq":"104","kp":"公司企业文化","d":"中","q":"人事调整的各种类别，具体分为、内部调配、借调、聘任、转岗、待岗等。","a":"A","opts":[{"k":"A","v":"外部调配"},{"k":"B","v":"公司调配"},{"k":"C","v":"借用"},{"k":"D","v":"辞退"}]},{"id":"single-105","t":"single","seq":"105","kp":"公司企业文化","d":"中","q":"人事调整的各种类别，具体分为外部调配、、借调、聘任、转岗、待岗等。","a":"B","opts":[{"k":"A","v":"公司调配"},{"k":"B","v":"内部调配"},{"k":"C","v":"借用"},{"k":"D","v":"辞退"}]},{"id":"single-106","t":"single","seq":"106","kp":"公司企业文化","d":"中","q":"人事调整的各种类别，具体分为外部调配、内部调配、、聘任、转岗、待岗等。","a":"C","opts":[{"k":"A","v":"公司调配"},{"k":"B","v":"借用"},{"k":"C","v":"借调"},{"k":"D","v":"辞退"}]},{"id":"single-107","t":"single","seq":"107","kp":"公司企业文化","d":"中","q":"人事调整的各种类别，具体分为外部调配、内部调配、借调、、转岗、待岗等。","a":"D","opts":[{"k":"A","v":"公司调配"},{"k":"B","v":"借用"},{"k":"C","v":"辞退"},{"k":"D","v":"聘任"}]},{"id":"single-108","t":"single","seq":"108","kp":"公司企业文化","d":"中","q":"是指轨道公司范围内，运营分公司与轨道公司或其他分(子)公司之间的人员调配。","a":"A","opts":[{"k":"A","v":"外部调配"},{"k":"B","v":"内部调配"},{"k":"C","v":"借调"},{"k":"D","v":"转岗"}]},{"id":"single-109","t":"single","seq":"109","kp":"公司企业文化","d":"中","q":"公司间借调由统-调配，运营分公司在接到借调通知后，由人力资源部通知相关部门及人员做好交接工作，并按要求报到。","a":"A","opts":[{"k":"A","v":"轨道公司"},{"k":"B","v":"人力资源部"},{"k":"C","v":"需求部门"},{"k":"D","v":"财务部"}]},{"id":"single-110","t":"single","seq":"110","kp":"公司企业文化","d":"中","q":"结合分公司组织架构，优化人员配置。","a":"A","opts":[{"k":"A","v":"人力资源部"},{"k":"B","v":"申请部门"},{"k":"C","v":"安全管理部"},{"k":"D","v":"综合部"}]},{"id":"single-111","t":"single","seq":"111","kp":"公司企业文化","d":"中","q":"负责审核、 协调用人部门提出的调配申请，并提出请配意见。","a":"A","opts":[{"k":"A","v":"人力资源部"},{"k":"B","v":"申请部门"},{"k":"C","v":"安全管理部"},{"k":"D","v":"综合部"}]},{"id":"single-112","t":"single","seq":"112","kp":"公司企业文化","d":"中","q":"负责调配人员人事资料的变更。","a":"A","opts":[{"k":"A","v":"人力资源部"},{"k":"B","v":"申请部门"},{"k":"C","v":"安全管理部"},{"k":"D","v":"综合部"}]},{"id":"single-113","t":"single","seq":"113","kp":"公司企业文化","d":"中","q":"是指员工以书面形式提出申请，提交到所在部门，由部门签署意见后提交人力资。","a":"A","opts":[{"k":"A","v":"个人申请"},{"k":"B","v":"部门申请"},{"k":"C","v":"人力资源部发起申请"},{"k":"D","v":"公司申请"}]},{"id":"single-114","t":"single","seq":"114","kp":"公司企业文化","d":"中","q":"是用人部门根据工作需要提出书面申请，交人力资源部。","a":"B","opts":[{"k":"A","v":"个人申请"},{"k":"B","v":"部门申请"},{"k":"C","v":"人力资源部发起申请"},{"k":"D","v":"公司申请"}]},{"id":"single-115","t":"single","seq":"115","kp":"公司企业文化","d":"中","q":"为分公司内各部门(车间/室/中心站)之间因工作需要进行的人员借调，","a":"B","opts":[{"k":"A","v":"个人申请"},{"k":"B","v":"内部借调"},{"k":"C","v":"人力资源部发起申请"},{"k":"D","v":"外部借调"}]},{"id":"single-116","t":"single","seq":"116","kp":"公司企业文化","d":"中","q":"为轨道公司范围内，轨道公司、各分(子)公司之间因工作需要进行的人员借调。","a":"D","opts":[{"k":"A","v":"个人申请"},{"k":"B","v":"内部借调"},{"k":"C","v":"人力资源部发起申请"},{"k":"D","v":"外部借调"}]},{"id":"multi-28","t":"multi","seq":"28","kp":"公司企业文化","d":"中","q":"调配申请分为三种形式。","a":"ACD","opts":[{"k":"A","v":"人力资源部发起申请"},{"k":"B","v":"车间申请"},{"k":"C","v":"个人申请"},{"k":"D","v":"部门申请"}]},{"id":"multi-29","t":"multi","seq":"29","kp":"公司企业文化","d":"中","q":"符合下列解聘条件之一的，终止聘任。","a":"ABCD","opts":[{"k":"A","v":"试用期满， 民主评议结果不符合条件的"},{"k":"B","v":"聘任期间， 年度考核为不合格等次的"},{"k":"C","v":"聘任期间， 劳动关系终止的"},{"k":"D","v":"聘任期满，不再续聘的"}]},{"id":"multi-30","t":"multi","seq":"30","kp":"公司企业文化","d":"中","q":"以下说法关正确的是 。","a":"ABC","opts":[{"k":"A","v":"上年度考核为“不合格”等次的，需进行高岗培训，培训期间予以待岗处理"},{"k":"B","v":"员工符合转岗条件，但暂时无法安排相应工作岗位的，于以待岗处理，期间由所在部门安排临时性工作"},{"k":"C","v":"待岗期间应发工资按市最低工资标准发放"},{"k":"D","v":"待岗期间应发工资按省最低工资标准发放"}]},{"id":"multi-31","t":"multi","seq":"31","kp":"公司企业文化","d":"中","q":"外部调配分为。","a":"AB","opts":[{"k":"A","v":"调入"},{"k":"B","v":"调出"},{"k":"C","v":"内部调配"},{"k":"D","v":"外部借调"}]},{"id":"multi-32","t":"multi","seq":"32","kp":"公司企业文化","d":"中","q":"人事调整的各种类别，具体分为等。","a":"ABCD","opts":[{"k":"A","v":"外部调配"},{"k":"B","v":"内部调配"},{"k":"C","v":"借调"},{"k":"D","v":"聘任"}]},{"id":"multi-33","t":"multi","seq":"33","kp":"公司企业文化","d":"中","q":"员工调配的原则是。","a":"ABC","opts":[{"k":"A","v":"人岗相宜、科学配置的原则"},{"k":"B","v":"岗位编制范围内， 调配与招聘互补的原则"},{"k":"C","v":"工作需要与员工个人发展相结合的原则"},{"k":"D","v":"部门需要"}]},{"id":"multi-34","t":"multi","seq":"34","kp":"公司企业文化","d":"中","q":"借调员工符合以下情形之一，借调关系终止，安排员工返岗。","a":"AB","opts":[{"k":"A","v":"完成现服务岗位的指定工作任务或借调期满的"},{"k":"B","v":"调配双方部门协商一致同意其返岗的"},{"k":"C","v":"借调期限超过2个月"},{"k":"D","v":"累计借调未超过 2 次"}]},{"id":"multi-35","t":"multi","seq":"35","kp":"公司企业文化","d":"中","q":"聘任适用于。","a":"ABC","opts":[{"k":"A","v":"中层副职以下管理类岗位"},{"k":"B","v":"主任工程师"},{"k":"C","v":"值班主任"},{"k":"D","v":"主管工程师"}]},{"id":"tf-31","t":"tf","seq":"31","kp":"公司企业文化","d":"中","q":"员工收到调配通知后，应严格技照要求报到，无正当理由未技规定时间报到者，按旷工处理。","a":"T"},{"id":"tf-32","t":"tf","seq":"32","kp":"公司企业文化","d":"中","q":"员工转岗后，在规定时间内不能考取相应岗位资格证，或年度内月度绩效考评得分累计 2 次在60 分以下的，依法解除劳动合同。","a":"T"},{"id":"tf-33","t":"tf","seq":"33","kp":"公司企业文化","d":"中","q":"待岗期间应发工资按省最低工资标准发放。","a":"F"},{"id":"tf-34","t":"tf","seq":"34","kp":"公司企业文化","d":"中","q":"调配是指针对员工工作岗位、职务、部门、隶属关系的变化而发生的人事调整。","a":"T"},{"id":"tf-35","t":"tf","seq":"35","kp":"公司企业文化","d":"中","q":"转岗是指员工因不能胜任本职工作而进行的岗位调整。","a":"T"},{"id":"tf-36","t":"tf","seq":"36","kp":"公司企业文化","d":"中","q":"待岗是指员工因年度考核结果为“不合格”等次须离岗培训的期间，或员工符合转岗条件，暂时无法安排相应的工作岗位，由所在部门安排临时性工作期间的一种在职状态。","a":"T"},{"id":"tf-37","t":"tf","seq":"37","kp":"公司企业文化","d":"中","q":"聘任是指分公司中层副职以下管理类岗位及主任工程师、值班主任，通过分公司相关规定确定人选后，由分公司向拟聘任人发布聘任通知。","a":"T"},{"id":"tf-38","t":"tf","seq":"38","kp":"公司企业文化","d":"中","q":"借调是指用人部门根据阶段性工作需要，从其他部门临时借用员工，在完成某项工作或借调期满时返回原岗位的调配情况。","a":"T"},{"id":"single-117","t":"single","seq":"117","kp":"公司企业文化","d":"中","q":"人力资源部统筹分公司调配相关的组织工作。","a":"A","opts":[{"k":"A","v":"负责"},{"k":"B","v":"管理"},{"k":"C","v":"调配"},{"k":"D","v":"协调"}]},{"id":"single-118","t":"single","seq":"118","kp":"公司企业文化","d":"中","q":"转岗是指员工因不能胜任本职工作而进行的岗位。","a":"A","opts":[{"k":"A","v":"调整"},{"k":"B","v":"分配"},{"k":"C","v":"调配"},{"k":"D","v":"协调"}]},{"id":"single-119","t":"single","seq":"119","kp":"公司企业文化","d":"中","q":"分公司各部门负责部门人员调配需求的。","a":"C","opts":[{"k":"A","v":"调配"},{"k":"B","v":"变更"},{"k":"C","v":"申请"},{"k":"D","v":"受理"}]},{"id":"single-120","t":"single","seq":"120","kp":"公司企业文化","d":"中","q":"员工调配个人申请以书面形式提出申请，提交到所在部门，由部门签署意见后提交。","a":"D","opts":[{"k":"A","v":"企业管理部"},{"k":"B","v":"综合部"},{"k":"C","v":"财务部"},{"k":"D","v":"人力资源部"}]},{"id":"single-121","t":"single","seq":"121","kp":"公司企业文化","d":"中","q":"调配部门根据人力资源部调配通知组织人员进行工作。","a":"B","opts":[{"k":"A","v":"实施"},{"k":"B","v":"移交"},{"k":"C","v":"汇报"},{"k":"D","v":"总结"}]},{"id":"single-122","t":"single","seq":"122","kp":"公司企业文化","d":"中","q":"调配通知发布内完成交接并去新岗位报到。","a":"C","opts":[{"k":"A","v":"3"},{"k":"B","v":"7"},{"k":"C","v":"10"},{"k":"D","v":"15"}]},{"id":"single-123","t":"single","seq":"123","kp":"公司企业文化","d":"中","q":"内部调配是指是指员工在分公司部门之间或部门内部的。","a":"C","opts":[{"k":"A","v":"岗位调整"},{"k":"B","v":"岗位分配"},{"k":"C","v":"岗位变动"},{"k":"D","v":"岗位协调"}]},{"id":"single-124","t":"single","seq":"124","kp":"公司企业文化","d":"中","q":"是指用人部门根据阶段性工作需要，从其他部门临时借用员工，在完成某项工作或借调期满时返回原岗位的调配情况。","a":"B","opts":[{"k":"A","v":"调动"},{"k":"B","v":"借调"},{"k":"C","v":"调配"},{"k":"D","v":"聘任"}]},{"id":"single-125","t":"single","seq":"125","kp":"公司企业文化","d":"中","q":"是指分公司中层副职以下管理类岗位及主任工程师、值班主任，通过分公司相关规定确定人选后，由分公司向拟聘任人发布聘任通知。","a":"A","opts":[{"k":"A","v":"聘任"},{"k":"B","v":"待岗"},{"k":"C","v":"调配"},{"k":"D","v":"借调"}]},{"id":"single-126","t":"single","seq":"126","kp":"公司企业文化","d":"中","q":"是指员工因年度考核结果为“不合格”等次须离岗培训的期间，或员工符合转岗条件，暂时无法安排相应的工作岗位，由所在部门安排临时性工作期间的一种在职状态。","a":"D","opts":[{"k":"A","v":"调整"},{"k":"B","v":"借调"},{"k":"C","v":"聘任"},{"k":"D","v":"待岗"}]},{"id":"single-127","t":"single","seq":"127","kp":"公司企业文化","d":"中","q":"转岗调配工作实施方案及选拔结果须经分公司经理审批，审批通过后，用人部门视部门内部调配或跨部门调配情形，填写或《跨部门调配审批表》，逐级呈报签批。","a":"A","opts":[{"k":"A","v":"《部门内部调配审批表》"},{"k":"B","v":"《调配审批表》"},{"k":"C","v":"《工作交接单》"},{"k":"D","v":"《人事档案材料转递单》"}]},{"id":"single-128","t":"single","seq":"128","kp":"公司企业文化","d":"中","q":"根据部门提交的申请材料，提出调配意见或调配工作实施方案。","a":"B","opts":[{"k":"A","v":"调出部门"},{"k":"B","v":"分公司"},{"k":"C","v":"人力资源部"},{"k":"D","v":"调入部门"}]},{"id":"single-129","t":"single","seq":"129","kp":"公司企业文化","d":"中","q":"转岗是指是指员工因年度考核结果为“不合格”等次须离岗培训的期间，或员工符合转岗条件，暂时无法安排相应的工作岗位，由所在部门安排临时性工作期间的一种在职状态。","a":"B","opts":[{"k":"A","v":"借调"},{"k":"B","v":"待岗"},{"k":"C","v":"调配"},{"k":"D","v":"转岗"}]},{"id":"single-130","t":"single","seq":"130","kp":"公司企业文化","d":"中","q":"为分公司内各部门（车间/室/中心站）之间因工作需要进行的人员借调，用人部门填写《借调审批表》，逐级呈报审批，审批后交人力资源部备案。","a":"D","opts":[{"k":"A","v":"部门借调"},{"k":"B","v":"内部借调"},{"k":"C","v":"外部借调"},{"k":"D","v":"临时借调"}]},{"id":"single-131","t":"single","seq":"131","kp":"公司企业文化","d":"中","q":"员工收到调配通知后，应严格按照要求报到，无正当理由未按规定时间报到者，按处理。","a":"A","opts":[{"k":"A","v":"离职"},{"k":"B","v":"转岗"},{"k":"C","v":"解聘"},{"k":"D","v":"旷工"}]},{"id":"single-132","t":"single","seq":"132","kp":"公司企业文化","d":"中","q":"员工转岗后，在规定时间内不能考取相应岗位资格证，或年度内月度绩效考评得分累计次在60分以下的，依法解除劳动合同。","a":"A","opts":[{"k":"A","v":"2"},{"k":"B","v":"3"},{"k":"C","v":"4"},{"k":"D","v":"5"}]},{"id":"single-133","t":"single","seq":"133","kp":"公司企业文化","d":"中","q":"结合组织架构，优化人员配置。","a":"A","opts":[{"k":"A","v":"分公司"},{"k":"B","v":"总公司"},{"k":"C","v":"轨道办事处"},{"k":"D","v":"市政府"}]},{"id":"single-134","t":"single","seq":"134","kp":"公司企业文化","d":"中","q":"负责审核、协调提出的调配申请，并提出调配意见。","a":"A","opts":[{"k":"A","v":"用人部门"},{"k":"B","v":"人资部"},{"k":"C","v":"企管部"},{"k":"D","v":"安技部"}]},{"id":"single-135","t":"single","seq":"135","kp":"公司企业文化","d":"中","q":"根据分公司工作需要发起调配申请。","a":"C","opts":[{"k":"A","v":"企管部"},{"k":"B","v":"用人部门"},{"k":"C","v":"人资部"},{"k":"D","v":"安技部"}]},{"id":"single-136","t":"single","seq":"136","kp":"公司企业文化","d":"中","q":"调配部门根据人力资源部调配通知组织人员进行工作移交，涉及跨部门调动的，调出部门安排并监督工作移交，《工作交接单》（见附录C）签批完成后，调配人持《工作交接单》交人力资源部备案,复印件原部门留存。原则上调配通知发布日内完成交接并去新岗位报到。","a":"C","opts":[{"k":"A","v":"8"},{"k":"B","v":"9"},{"k":"C","v":"10"},{"k":"D","v":"11"}]},{"id":"single-137","t":"single","seq":"137","kp":"公司企业文化","d":"中","q":"由轨道公司人力资源部统一组织，分公司接到调动通知后，安排通知相关部门做好交接工作，填写《》，分公司人力资源部将调出人员的档案封存。","a":"B","opts":[{"k":"A","v":"跨部门调配审批表"},{"k":"B","v":"工作交接单"},{"k":"C","v":"人事档案材料转递单"},{"k":"D","v":"借调审批表"}]},{"id":"single-138","t":"single","seq":"138","kp":"公司企业文化","d":"中","q":"分公司人力资源部接到调动通知后，做好人事档案材料的工作，并发放调令至调入部门。","a":"C","opts":[{"k":"A","v":"提交"},{"k":"B","v":"申请"},{"k":"C","v":"接收"},{"k":"D","v":"审批"}]},{"id":"single-139","t":"single","seq":"139","kp":"公司企业文化","d":"中","q":"一次借调期限最长不超过个月。","a":"A","opts":[{"k":"A","v":"3"},{"k":"B","v":"4"},{"k":"C","v":"5"},{"k":"D","v":"6"}]},{"id":"single-140","t":"single","seq":"140","kp":"公司企业文化","d":"中","q":"一次借调累计借调不得超过次。","a":"B","opts":[{"k":"A","v":"1"},{"k":"B","v":"2"},{"k":"C","v":"3"},{"k":"D","v":"4"}]},{"id":"multi-36","t":"multi","seq":"36","kp":"公司企业文化","d":"中","q":"调配是指针对员工工作的变化而发生的人事调整。","a":"ACDE","opts":[{"k":"A","v":"岗位"},{"k":"B","v":"移交"},{"k":"C","v":"职务"},{"k":"D","v":"部门"},{"k":"E","v":"隶属关系"}]},{"id":"multi-37","t":"multi","seq":"37","kp":"公司企业文化","d":"中","q":"调配类别是指人事调整的各种类别，具体分为外部调配、内部调配等。","a":"ABCE","opts":[{"k":"A","v":"借调"},{"k":"B","v":"聘任"},{"k":"C","v":"待岗"},{"k":"D","v":"调整"},{"k":"E","v":"转岗"}]},{"id":"multi-38","t":"multi","seq":"38","kp":"公司企业文化","d":"中","q":"调配申请分为等形式。","a":"ACDE","opts":[{"k":"A","v":"个人申请"},{"k":"B","v":"分公司申请"},{"k":"C","v":"人力资源部发起申请"},{"k":"D","v":"部门申请"},{"k":"E","v":"员工申请"}]},{"id":"multi-39","t":"multi","seq":"39","kp":"公司企业文化","d":"中","q":"外部借调为轨道公司范围内，公司之间因工作需要进行的人员借调。","a":"DE","opts":[{"k":"A","v":"企管部"},{"k":"B","v":"人资部"},{"k":"C","v":"轨道办事处"},{"k":"D","v":"各分（子）公司"},{"k":"E","v":"轨道公司"}]},{"id":"multi-40","t":"multi","seq":"40","kp":"公司企业文化","d":"中","q":"首次聘任设3个月试用期，期满进行，根据结果决定转正与否。","a":"BC","opts":[{"k":"A","v":"考核"},{"k":"B","v":"个人总结"},{"k":"C","v":"民主评议"},{"k":"D","v":"考试"},{"k":"E","v":"面试"}]},{"id":"multi-41","t":"multi","seq":"41","kp":"公司企业文化","d":"中","q":"人力资源部根据相关规定，确定拟聘人选后，组织开展,形成考察意见,提交分公司党总支会审议。","a":"AD","opts":[{"k":"A","v":"民主评议"},{"k":"B","v":"个人总结"},{"k":"C","v":"面试"},{"k":"D","v":"背景调查"},{"k":"E","v":"考试"}]},{"id":"tf-39","t":"tf","seq":"39","kp":"公司企业文化","d":"中","q":"聘任期满，根据上年度考核结果，等次为合格及以上的，自动续聘","a":"T"},{"id":"tf-40","t":"tf","seq":"40","kp":"公司企业文化","d":"中","q":"同一岗位级别下的新任职务聘任，只在首次聘任时进行试用期考核","a":"T"},{"id":"tf-41","t":"tf","seq":"41","kp":"公司企业文化","d":"中","q":"兼任新职务的，如兼任职务为现职务级别及以下的，需要进行试用期考核","a":"F"},{"id":"tf-42","t":"tf","seq":"42","kp":"公司企业文化","d":"中","q":"上年度考核为“不合格”等次的，需进行离岗培训，培训期间予以待业处理","a":"F"},{"id":"tf-43","t":"tf","seq":"43","kp":"公司企业文化","d":"中","q":"员工符合转岗条件，但暂时无法安排相应工作岗位的，予以待岗处理，期间由人力资源部安排临时性工作","a":"F"},{"id":"tf-44","t":"tf","seq":"44","kp":"公司企业文化","d":"中","q":"员工因年度考核为“不合格”等次进行离岗培训后，考试及格的，依法解除劳动合同","a":"F"},{"id":"tf-45","t":"tf","seq":"45","kp":"公司企业文化","d":"中","q":"跨部门调配情况下，调入部门负责办理手续的审批及调入人员的接收工作，调出部门负责办理工作交接","a":"T"},{"id":"tf-46","t":"tf","seq":"46","kp":"公司企业文化","d":"中","q":"员工收到调配通知后，应严格按照要求报到，无正当理由未按规定时间报到者，按迟到处理","a":"F"},{"id":"single-141","t":"single","seq":"141","kp":"公司企业文化","d":"中","q":"实操考核评委由名相关领域资深的专业人员组成，评分表参照《实操考核鉴定评分表》，考核成绩取各评委打分的平均分，实操考核满分100分，合格成绩为60分。","a":"C","opts":[{"k":"A","v":"1"},{"k":"B","v":"2"},{"k":"C","v":"3"},{"k":"D","v":"4"}]},{"id":"single-142","t":"single","seq":"142","kp":"公司企业文化","d":"中","q":"岗位资格证编号共位，前2位代表初次取证所在部门编号，第3、4位代表初次取证年份，第5-8位为自然序列。","a":"D","opts":[{"k":"A","v":"５"},{"k":"B","v":"６"},{"k":"C","v":"７"},{"k":"D","v":"８"}]},{"id":"single-143","t":"single","seq":"143","kp":"公司企业文化","d":"中","q":"员工离开工作岗位以上的，需要重新进行岗位资格证理论和实操考试，成绩合格后，方可重新上岗，人力资源部对其岗位资格证做审核变更记录。","a":"C","opts":[{"k":"A","v":"一个月"},{"k":"B","v":"三个月"},{"k":"C","v":"半年"},{"k":"D","v":"一年"}]},{"id":"single-144","t":"single","seq":"144","kp":"公司企业文化","d":"中","q":"员工上岗后每年应接受一定学时的继续教育，每年参加1次继续教育考试。","a":"C","opts":[{"k":"A","v":"１"},{"k":"B","v":"２"},{"k":"C","v":"３"},{"k":"D","v":"４"}]},{"id":"single-145","t":"single","seq":"145","kp":"公司企业文化","d":"中","q":"因个人原因，导致较大及以上责任事故（标准参照分公司规章《运营事故调查处理规定》）的员工，人力资源部收回其岗位资格证，待其重新通过岗位资格证培训、考核后，上岗。","a":"A","opts":[{"k":"A","v":"方可"},{"k":"B","v":"不可"},{"k":"C","v":"暂缓"},{"k":"D","v":"立刻"}]},{"id":"single-146","t":"single","seq":"146","kp":"公司企业文化","d":"中","q":"实操考核评委由3名相关领域资深的专业人员组成，评分表参照《实操考核鉴定评分表》，考核成绩取各评委打分的平均分，实操考核满分100分，合格成绩为分。","a":"A","opts":[{"k":"A","v":"60"},{"k":"B","v":"80"},{"k":"C","v":"85"},{"k":"D","v":"90"}]},{"id":"single-147","t":"single","seq":"147","kp":"公司企业文化","d":"中","q":"员工完成实操培训计划的课时，且理论考试成绩合格后，方可进行实操考核。用人部门与 沟通确定实操考核的人数、时间、方式等。","a":"A","opts":[{"k":"A","v":"人力资源部"},{"k":"B","v":"企管部"},{"k":"C","v":"综合维修部"},{"k":"D","v":"调度部"}]},{"id":"single-148","t":"single","seq":"148","kp":"公司企业文化","d":"中","q":"对于考核未通过的员工给予一次补考机会，若补考仍不合格，按中的相关规定处理。","a":"D","opts":[{"k":"A","v":"《线路检修规程》"},{"k":"B","v":"《石家庄市轨道交通管理条例》"},{"k":"C","v":"《运营事故调查处理规定》"},{"k":"D","v":"《员工调配管理办法》"}]},{"id":"single-149","t":"single","seq":"149","kp":"公司企业文化","d":"中","q":"岗位资格证编号共8位，前2位代表初次取证所在部门编号，企管部部门编号","a":"A","opts":[{"k":"A","v":"01"},{"k":"B","v":"02"},{"k":"C","v":"03"},{"k":"D","v":"04"}]},{"id":"single-150","t":"single","seq":"150","kp":"公司企业文化","d":"中","q":"岗位资格证编号共8位，前2位代表初次取证所在部门编号， 综合维修部部门编号","a":"C","opts":[{"k":"A","v":"03"},{"k":"B","v":"04"},{"k":"C","v":"05"},{"k":"D","v":"06"}]},{"id":"single-151","t":"single","seq":"151","kp":"公司企业文化","d":"中","q":"岗位资格证编号共8位，前2位代表初次取证所在部门编号，调度部部门编号","a":"B","opts":[{"k":"A","v":"02"},{"k":"B","v":"03"},{"k":"C","v":"04"},{"k":"D","v":"05"}]},{"id":"single-152","t":"single","seq":"152","kp":"公司企业文化","d":"中","q":"岗位资格证编号共8位，物资部证书起始编号","a":"A","opts":[{"k":"A","v":"01160001"},{"k":"B","v":"01160010"},{"k":"C","v":"01160011"},{"k":"D","v":"01160111"}]},{"id":"single-153","t":"single","seq":"153","kp":"公司企业文化","d":"中","q":"岗位资格证编号共8位，综合维修部证书起始编号","a":"C","opts":[{"k":"A","v":"03160001"},{"k":"B","v":"04160001"},{"k":"C","v":"05160001"},{"k":"D","v":"06160001"}]},{"id":"single-154","t":"single","seq":"154","kp":"公司企业文化","d":"中","q":"员工离开工作岗位半年以上的，需要重新进行岗位资格证理论和实操考试，成绩合格后，方可重新上岗，人力资源部对其岗位资格证做审核记录。","a":"B","opts":[{"k":"A","v":"不变"},{"k":"B","v":"变更"},{"k":"C","v":"自愿"},{"k":"D","v":"以上都不对"}]},{"id":"single-155","t":"single","seq":"155","kp":"公司企业文化","d":"中","q":"电客车司机、工程车司机进行继续教育学时一年。","a":"C","opts":[{"k":"A","v":"60"},{"k":"B","v":"70"},{"k":"C","v":"80"},{"k":"D","v":"90"}]},{"id":"single-156","t":"single","seq":"156","kp":"公司企业文化","d":"中","q":"是根据分公司对各类岗位持证上岗的要求，员工经培训并考核合格后，证明其达到本岗位知识技能要求的资格证书。","a":"A","opts":[{"k":"A","v":"岗位资格证"},{"k":"B","v":"施工负责人证"},{"k":"C","v":"教师资格证"},{"k":"D","v":"高空作业证"}]},{"id":"single-157","t":"single","seq":"157","kp":"公司企业文化","d":"中","q":"岗位要求必须取得相应强制性资格证的，在取得相应国家强制性资格证书后方可申领分公司内部岗位资格证。","a":"B","opts":[{"k":"A","v":"单位"},{"k":"B","v":"政府"},{"k":"C","v":"国家"},{"k":"D","v":"城市"}]},{"id":"single-158","t":"single","seq":"158","kp":"公司企业文化","d":"中","q":"特种作业人员必须经专门的安全技术培训并考核，取得《中华人民共和国特种作业操作证》(简称特种作业操作证)后，方可上岗作业。","a":"B","opts":[{"k":"A","v":"不合格"},{"k":"B","v":"合格"},{"k":"C","v":"满分"},{"k":"D","v":"无要求"}]},{"id":"single-159","t":"single","seq":"159","kp":"公司企业文化","d":"中","q":"国家质检总局下属质量技术监督局颁发《特种设备作业人员证》。","a":"C","opts":[{"k":"A","v":"省"},{"k":"B","v":"市"},{"k":"C","v":"地方"},{"k":"D","v":"县"}]},{"id":"single-160","t":"single","seq":"160","kp":"公司企业文化","d":"中","q":"人力资源部负责岗位资格证的及发放。","a":"D","opts":[{"k":"A","v":"考试"},{"k":"B","v":"考核"},{"k":"C","v":"培训"},{"k":"D","v":"制作"}]},{"id":"single-161","t":"single","seq":"161","kp":"公司企业文化","d":"中","q":"安全管理部负责建立国家强制性证书（特殊工种）台账。","a":"B","opts":[{"k":"A","v":"总公司"},{"k":"B","v":"分公司"},{"k":"C","v":"各部门"},{"k":"D","v":"各车间"}]},{"id":"single-162","t":"single","seq":"162","kp":"公司企业文化","d":"中","q":"各部门保管本部门取得的岗位资格证，并建立和更新本部门的岗位资格证登记台账。","a":"D","opts":[{"k":"A","v":"技师"},{"k":"B","v":"高级工"},{"k":"C","v":"本科生"},{"k":"D","v":"员工"}]},{"id":"single-163","t":"single","seq":"163","kp":"公司企业文化","d":"中","q":"各部门梳理本部门涉及岗位资格证的相关岗位评定标准、培训课程、实操项目，编制《岗位资格证（理论/实操）培训课程表》（见附录A），经负责人签字后交人力资源部备案。","a":"C","opts":[{"k":"A","v":"分公司"},{"k":"B","v":"车间"},{"k":"C","v":"部门"},{"k":"D","v":"工班"}]},{"id":"single-164","t":"single","seq":"164","kp":"公司企业文化","d":"中","q":"各部门按《岗位资格证培训课程表》所列培训课程安排培训讲师、编订培训教材，并提供套理论考试试卷及答案作为题库，试题类型应包含选择、判断、简答等多种题型。","a":"D","opts":[{"k":"A","v":"2"},{"k":"B","v":"3"},{"k":"C","v":"4"},{"k":"D","v":"5"}]},{"id":"single-165","t":"single","seq":"165","kp":"公司企业文化","d":"中","q":"当申请理论考试时，每月日前，用人部门需汇总本部门次月岗位资格证考试计划，填写《   部门  月岗位资格证考试申请表》（见附录B），并请安全管理部会签。","a":"C","opts":[{"k":"A","v":"10"},{"k":"B","v":"15"},{"k":"C","v":"20"},{"k":"D","v":"30"}]},{"id":"single-166","t":"single","seq":"166","kp":"公司企业文化","d":"中","q":"人力资源部将于每月日前公布分公司次月岗位资格证考试安排。","a":"D","opts":[{"k":"A","v":"15"},{"k":"B","v":"18"},{"k":"C","v":"25"},{"k":"D","v":"28"}]},{"id":"single-167","t":"single","seq":"167","kp":"公司企业文化","d":"中","q":"理论考试前，用人部门需与人力资源部沟通确定理论考试的人数、时间、地点，并及时通知参加考试人员。","a":"D","opts":[{"k":"A","v":"一天"},{"k":"B","v":"三天"},{"k":"C","v":"五天"},{"k":"D","v":"一周"}]},{"id":"single-168","t":"single","seq":"168","kp":"公司企业文化","d":"中","q":"当进行理论考试，人力资源部从用人部门提报的考试题库中随机抽取考试题目组卷进行考核，理论考试满分100分，合格成绩为分。","a":"B","opts":[{"k":"A","v":"５０"},{"k":"B","v":"６０"},{"k":"C","v":"８０"},{"k":"D","v":"９０"}]},{"id":"single-169","t":"single","seq":"169","kp":"公司企业文化","d":"中","q":"理论考试结束后，对于考试未通过的员工给予补考机会，若补考仍不合格，按《员工调配管理办法》中的相关规定处理。","a":"A","opts":[{"k":"A","v":"一次"},{"k":"B","v":"两次"},{"k":"C","v":"三次"},{"k":"D","v":"无数次"}]},{"id":"single-170","t":"single","seq":"170","kp":"公司企业文化","d":"中","q":"各部门按《岗位资格证（理论/实操）培训课程表》所列课程组织实操培训，并做好相应的培训记录。实操培训应安排相应岗位担任讲师，按操作规范进行操作，保证实操人员及设备的安全。","a":"C","opts":[{"k":"A","v":"安全人员"},{"k":"B","v":"专业人员"},{"k":"C","v":"资深人员"},{"k":"D","v":"技术人员"}]},{"id":"multi-42","t":"multi","seq":"42","kp":"公司企业文化","d":"中","q":"国家安全生产监督管理总局指导、监督全国特种作业人员的安全技术培训、考核、发证、复审工作；省、自治区、直辖市人民政府安全生产监督管理部门负责本行政区域特种作业人员的安全技术工作。","a":"ABCD","opts":[{"k":"A","v":"培训"},{"k":"B","v":"考核"},{"k":"C","v":"发证"},{"k":"D","v":"复审"},{"k":"E","v":"教育"}]},{"id":"multi-43","t":"multi","seq":"43","kp":"公司企业文化","d":"中","q":"《特种设备安全监察条例》规定:、压力容器、压力管道、(  )、(  )、客运索道、大型游乐设施、场(厂)内专用机动车辆的作业人员及其相关管理人员(以下统称特种设备作业人员)，应当按照国家有关规定经特种设备安全监督管理部门考核合格，取得国家统一格式的特种设备作业人员证书，方可从事相应的作业或者管理工作。","a":"ACD","opts":[{"k":"A","v":"锅炉"},{"k":"B","v":"桌椅"},{"k":"C","v":"电梯"},{"k":"D","v":"起重机械"},{"k":"E","v":"路灯"}]},{"id":"multi-44","t":"multi","seq":"44","kp":"公司企业文化","d":"中","q":"人力资源部、各部门岗位资格证取证培训及其他准备工作。","a":"BCD","opts":[{"k":"A","v":"学习"},{"k":"B","v":"监督"},{"k":"C","v":"检查"},{"k":"D","v":"跟进"},{"k":"E","v":"考核"}]},{"id":"multi-45","t":"multi","seq":"45","kp":"公司企业文化","d":"中","q":"各部门按《岗位资格证培训课程表》所列培训课程安排培训讲师、编订培训教材，并提供5套理论考试试卷及答案作为题库，试题类型应包含等多种题型。","a":"ABE","opts":[{"k":"A","v":"选择"},{"k":"B","v":"判断"},{"k":"C","v":"填空"},{"k":"D","v":"计算"},{"k":"E","v":"简答"}]},{"id":"multi-46","t":"multi","seq":"46","kp":"公司企业文化","d":"中","q":"理论考试前一周，用人部门需与人力资源部沟通确定理论考试的，并及时通知参加考试人员。","a":"ABC","opts":[{"k":"A","v":"人数"},{"k":"B","v":"时间"},{"k":"C","v":"地点"},{"k":"D","v":"起因"},{"k":"E","v":"经过"}]},{"id":"multi-47","t":"multi","seq":"47","kp":"公司企业文化","d":"中","q":"员工完成实操培训计划的课时，且理论考试成绩合格后，方可进行实操考核。用人部门与人力资源部沟通确定实操考核的等。","a":"ABD","opts":[{"k":"A","v":"人数"},{"k":"B","v":"时间"},{"k":"C","v":"地点"},{"k":"D","v":"方式"},{"k":"E","v":"人物"}]},{"id":"multi-48","t":"multi","seq":"48","kp":"公司企业文化","d":"中","q":"因个人原因，导致较大及以上责任事故（标准参照分公司规章《运营事故调查处理规定》）的员工，人力资源部收回其岗位资格证，待其重新通过岗位资格证后，方可上岗。","a":"BC","opts":[{"k":"A","v":"教育"},{"k":"B","v":"培训"},{"k":"C","v":"考核"},{"k":"D","v":"考试"}]},{"id":"multi-49","t":"multi","seq":"49","kp":"公司企业文化","d":"中","q":"继续教育80个学时一年。","a":"ABCDE","opts":[{"k":"A","v":"值班主任"},{"k":"B","v":"行车调度员"},{"k":"C","v":"电力调度员"},{"k":"D","v":"环控调度员"},{"k":"E","v":"维修调度员"}]},{"id":"multi-50","t":"multi","seq":"50","kp":"公司企业文化","d":"中","q":"继续教育60个学时一年。","a":"ADE","opts":[{"k":"A","v":"站务员"},{"k":"B","v":"电客车司机"},{"k":"C","v":"信号楼值班员"},{"k":"D","v":"值班员"},{"k":"E","v":"值班站长"}]},{"id":"multi-51","t":"multi","seq":"51","kp":"公司企业文化","d":"中","q":"员工上岗后每年应接受一定学时的继续教育,继续教育内容包括。","a":"ABCDE","opts":[{"k":"A","v":"安全教育"},{"k":"B","v":"理论知识"},{"k":"C","v":"岗位技能"},{"k":"D","v":"相关政策法规"},{"k":"E","v":"事故案例"}]},{"id":"tf-47","t":"tf","seq":"47","kp":"公司企业文化","d":"中","q":"人力资源部负责组织员工理论考试及实操考核工作。","a":"T"},{"id":"tf-48","t":"tf","seq":"48","kp":"公司企业文化","d":"中","q":"安全管理部不审核、会签《岗位资格证发放名单汇总表》。","a":"F"},{"id":"tf-49","t":"tf","seq":"49","kp":"公司企业文化","d":"中","q":"各部门组织人员参加岗位资格证理论、实操培训。","a":"T"},{"id":"tf-50","t":"tf","seq":"50","kp":"公司企业文化","d":"中","q":"对于考试未通过的员工给予一次补考机会，若补考仍不合格，按《员工调配管理办法》中的相关规定处理。","a":"T"},{"id":"tf-51","t":"tf","seq":"51","kp":"公司企业文化","d":"中","q":"员工完成实操培训计划的课时，且理论考试成绩合格后，方可进行实操考核。","a":"T"},{"id":"tf-52","t":"tf","seq":"52","kp":"公司企业文化","d":"中","q":"岗位资格证由人力资源部安排专人负责保管，原则上在工作现场指定位置存放。","a":"F"},{"id":"tf-53","t":"tf","seq":"53","kp":"公司企业文化","d":"中","q":"员工办理离职手续时，人力资源部不收回其岗位资格证。","a":"F"},{"id":"tf-54","t":"tf","seq":"54","kp":"公司企业文化","d":"中","q":"岗位资格证仅代表员工达到某岗位知识技能的要求，并不作为员工岗位调配的证明","a":"T"},{"id":"tf-55","t":"tf","seq":"55","kp":"公司企业文化","d":"中","q":"企管部证书起始编号02160001。","a":"F"},{"id":"tf-56","t":"tf","seq":"56","kp":"公司企业文化","d":"中","q":"岗位资格证编号共8位，第3、4位代表初次取证年份，第5-8位为自然序列。","a":"T"},{"id":"single-171","t":"single","seq":"171","kp":"公司企业文化","d":"中","q":"岗位资格证是根据对各类岗位持证上岗的要求，员工经培训并考核合格后，证明其达到本岗位知识技能要求的资格证书。","a":"A","opts":[{"k":"A","v":"分公司"},{"k":"B","v":"轨道公司"},{"k":"C","v":"安全部"},{"k":"D","v":"人资部"}]},{"id":"single-172","t":"single","seq":"172","kp":"公司企业文化","d":"中","q":"特种作业人员必须经专门的安全技术培训并考核合格，取得后，方可上岗作业。","a":"B","opts":[{"k":"A","v":"《中华人民共和国上岗操作证》"},{"k":"B","v":"《中华人民共和国特种作业操作证》"},{"k":"C","v":"《中华人民共和国特种作业上岗证》"},{"k":"D","v":"《中华人民共和国作业操作证》"}]},{"id":"single-173","t":"single","seq":"173","kp":"公司企业文化","d":"中","q":"各部门按《岗位资格证（理论/实操）培训课程表》所列理论培训课程组织培训，并做好相应的培训记录，培训结束后、理论考试前将培训签到表交备案。","a":"B","opts":[{"k":"A","v":"安全部"},{"k":"B","v":"人力资源部"},{"k":"C","v":"企业管理部"},{"k":"D","v":"本部门"}]},{"id":"single-174","t":"single","seq":"174","kp":"公司企业文化","d":"中","q":"各部门按《岗位资格证（理论/实操）培训课程表》所列课程组织实操培训，并做好相应的      。","a":"A","opts":[{"k":"A","v":"培训记录"},{"k":"B","v":"考核记录"},{"k":"C","v":"理论培训记录"},{"k":"D","v":"实操培训记录"}]},{"id":"single-175","t":"single","seq":"175","kp":"公司企业文化","d":"中","q":"员工完成计划的课时，且理论考试成绩合格后，方可进行实操考核。","a":"A","opts":[{"k":"A","v":"实操培训"},{"k":"B","v":"理论培训"},{"k":"C","v":"技能培训"},{"k":"D","v":"规章培训"}]},{"id":"single-176","t":"single","seq":"176","kp":"公司企业文化","d":"中","q":"用人部门与人力资源部沟通确定实操考核的等。","a":"D","opts":[{"k":"A","v":"人数、内容、方式"},{"k":"B","v":"时间、方式、方案"},{"k":"C","v":"内容、方式、方案"},{"k":"D","v":"人数、时间、方式"}]},{"id":"single-177","t":"single","seq":"177","kp":"公司企业文化","d":"中","q":"实操考核评分表参照《实操考核鉴定评分表》，考核成绩取各评委打分的平均分，实操考核满分分，合格成绩为（    ）分。","a":"C","opts":[{"k":"A","v":"100 80"},{"k":"B","v":"120 80"},{"k":"C","v":"100 60"},{"k":"D","v":"120  60"}]},{"id":"single-178","t":"single","seq":"178","kp":"公司企业文化","d":"中","q":"人力资源部审核培训资料，根据理论考试、实操考核结果汇总考试人员信息，制作。","a":"A","opts":[{"k":"A","v":"《岗位资格证发放名单汇总表》"},{"k":"B","v":"《实操考核鉴定评分表》"},{"k":"C","v":"《理论考核鉴定评分表》"},{"k":"D","v":"《岗位资格证（理论/实操）鉴定评分表》"}]},{"id":"single-179","t":"single","seq":"179","kp":"公司企业文化","d":"中","q":"岗位资格证编号共 8 位，前 2 位代表    。","a":"B","opts":[{"k":"A","v":"初次取证年份"},{"k":"B","v":"初次取证所在部门编号"},{"k":"C","v":"自然序列"},{"k":"D","v":"初次取证日期"}]},{"id":"single-180","t":"single","seq":"180","kp":"公司企业文化","d":"中","q":"岗位资格证编号共 8 位，第 3、4 位代表    。","a":"A","opts":[{"k":"A","v":"初次取证年份"},{"k":"B","v":"初次取证所在部门编号"},{"k":"C","v":"自然序列"},{"k":"D","v":"初次取证日期"}]},{"id":"single-181","t":"single","seq":"181","kp":"公司企业文化","d":"中","q":"岗位资格证编号共 8 位，第5-8 位代表    。","a":"C","opts":[{"k":"A","v":"初次取证年份"},{"k":"B","v":"初次取证所在部门编号"},{"k":"C","v":"自然序列"},{"k":"D","v":"初次取证日期"}]},{"id":"single-182","t":"single","seq":"182","kp":"公司企业文化","d":"中","q":"岗位资格证编号共    位，第   位代表初次取证所在部门编号，第   位代表初次取证年份，第   位为自然序列。","a":"C","opts":[{"k":"A","v":"9，1-3，4、5,6-9"},{"k":"B","v":"9，1-2，3、4,5-9"},{"k":"C","v":"8,1、2，3、4，5-8"},{"k":"D","v":"8,1-3、4、5，6-8"}]},{"id":"single-183","t":"single","seq":"183","kp":"公司企业文化","d":"中","q":"及（    ）做好岗位资格证管理台账。","a":"C","opts":[{"k":"A","v":"分公司 安全管理部"},{"k":"B","v":"安全管理部 各部门"},{"k":"C","v":"各部门 人力资源部"},{"k":"D","v":"安全管理部 人力资源部"}]},{"id":"single-184","t":"single","seq":"184","kp":"公司企业文化","d":"中","q":"员工离开工作岗位    以上的，需要重新进行岗位资格证理论和实操考试，成绩合格后，方可重新上岗。","a":"D","opts":[{"k":"A","v":"三个月"},{"k":"B","v":"一个月"},{"k":"C","v":"一年"},{"k":"D","v":"半年"}]},{"id":"single-185","t":"single","seq":"185","kp":"公司企业文化","d":"中","q":"理论考试前周，用人部门需与人力资源部沟通确定理论考试的人数、时间、地点，并及时通知参加考试人员。","a":"A","opts":[{"k":"A","v":"1"},{"k":"B","v":"5"},{"k":"C","v":"2"},{"k":"D","v":"3"}]},{"id":"single-186","t":"single","seq":"186","kp":"公司企业文化","d":"中","q":"理论考试对于考试未通过的员工给予次补考机会，若补考仍不合格，按《员工调配管理办法》中的相关规定处理。","a":"A","opts":[{"k":"A","v":"1"},{"k":"B","v":"5"},{"k":"C","v":"2"},{"k":"D","v":"3"}]},{"id":"single-187","t":"single","seq":"187","kp":"公司企业文化","d":"中","q":"实操考试对于考试未通过的员工给予次补考机会，若补考仍不合格，按《员工调配管理办法》中的相关规定处理。","a":"A","opts":[{"k":"A","v":"1"},{"k":"B","v":"5"},{"k":"C","v":"2"},{"k":"D","v":"3"}]},{"id":"single-188","t":"single","seq":"188","kp":"公司企业文化","d":"中","q":"实操培训后将交人力资源部备案。","a":"C","opts":[{"k":"A","v":"培训通知"},{"k":"B","v":"培训资料"},{"k":"C","v":"培训签到表"},{"k":"D","v":"现场照片"}]},{"id":"single-189","t":"single","seq":"189","kp":"公司企业文化","d":"中","q":"员工离开工作岗位年以上的，需要重新进行岗位资格证理论和实操考试，成绩合格后，方可重新上岗，人力资源部对其岗位资格证做审核变更记录。","a":"B","opts":[{"k":"A","v":"1"},{"k":"B","v":"0.5"},{"k":"C","v":"2"},{"k":"D","v":"3"}]},{"id":"single-190","t":"single","seq":"190","kp":"公司企业文化","d":"中","q":"岗位资格证由各部门安排专人负责保管，原则上在指定位置存放。","a":"D","opts":[{"k":"A","v":"部门综合技术室"},{"k":"B","v":"车间办公室"},{"k":"C","v":"班组驻地"},{"k":"D","v":"工作现场"}]},{"id":"single-191","t":"single","seq":"191","kp":"公司企业文化","d":"中","q":"电客车司机、工程车司机继续教育要求学时为学时一年。","a":"C","opts":[{"k":"A","v":"10"},{"k":"B","v":"20"},{"k":"C","v":"80"},{"k":"D","v":"500"}]},{"id":"single-192","t":"single","seq":"192","kp":"公司企业文化","d":"中","q":"站务员、值班员、值班站长继续教育要求学时为学时一年。","a":"C","opts":[{"k":"A","v":"10"},{"k":"B","v":"20"},{"k":"C","v":"60"},{"k":"D","v":"500"}]},{"id":"single-193","t":"single","seq":"193","kp":"公司企业文化","d":"中","q":"值班主任、行车调度员、电力调度员、环控调度员、维修调度员、车场调度员、信号楼值班员继续教育要求学时为学时一年。","a":"C","opts":[{"k":"A","v":"10"},{"k":"B","v":"20"},{"k":"C","v":"80"},{"k":"D","v":"500"}]},{"id":"single-194","t":"single","seq":"194","kp":"公司企业文化","d":"中","q":"员工办理手续时，人力资源部收回其岗位资格证。","a":"A","opts":[{"k":"A","v":"离职"},{"k":"B","v":"调动"},{"k":"C","v":"晋升"},{"k":"D","v":"请假"}]},{"id":"single-195","t":"single","seq":"195","kp":"公司企业文化","d":"中","q":"实操考核评委由 名相关领域资深的专业人员组成。","a":"B","opts":[{"k":"A","v":"1"},{"k":"B","v":"3"},{"k":"C","v":"5"},{"k":"D","v":"10"}]},{"id":"single-196","t":"single","seq":"196","kp":"公司企业文化","d":"中","q":"理论考试合格分数为","a":"C","opts":[{"k":"A","v":"100"},{"k":"B","v":"80"},{"k":"C","v":"60"},{"k":"D","v":"150"}]},{"id":"single-197","t":"single","seq":"197","kp":"公司企业文化","d":"中","q":"实操考核满分分。","a":"A","opts":[{"k":"A","v":"100"},{"k":"B","v":"80"},{"k":"C","v":"120"},{"k":"D","v":"150"}]},{"id":"multi-52","t":"multi","seq":"52","kp":"公司企业文化","d":"中","q":"根据《岗位资格证管理办法》中的规定继续教育学时为80的岗位有。","a":"AB","opts":[{"k":"A","v":"电客车司机"},{"k":"B","v":"工程车司机"},{"k":"C","v":"站务员"},{"k":"D","v":"行车调度员"},{"k":"E","v":"信号楼值班员"}]},{"id":"multi-53","t":"multi","seq":"53","kp":"公司企业文化","d":"中","q":"根据《岗位资格证管理办法》中的规定继续教育学时为60的岗位有。","a":"CE","opts":[{"k":"A","v":"电客车司机"},{"k":"B","v":"工程车司机"},{"k":"C","v":"站务员"},{"k":"D","v":"行车调度员"},{"k":"E","v":"值班站长"}]},{"id":"multi-54","t":"multi","seq":"54","kp":"公司企业文化","d":"中","q":"根据《岗位资格证管理办法》中的规定继续教育的内容有。","a":"ABC","opts":[{"k":"A","v":"安全教育"},{"k":"B","v":"理论知识、岗位技能"},{"k":"C","v":"相关政策法规、事故案例、行业新技术等"},{"k":"D","v":"人员管理"},{"k":"E","v":"行为规范"}]},{"id":"multi-55","t":"multi","seq":"55","kp":"公司企业文化","d":"中","q":"根据《岗位资格证管理办法》中的规定中属于人力资源部的职责有。","a":"ABCDE","opts":[{"k":"A","v":"制定岗位资格证管理办法，规范岗位资格证发放流程"},{"k":"B","v":"监督、检查、跟进各部门岗位资格证取证培训及其他准备工作"},{"k":"C","v":"组织理论考试及实操考核工作"},{"k":"D","v":"负责岗位资格证的制作及发放"},{"k":"E","v":"建立和更新分公司岗位资格证登记台账"}]},{"id":"multi-56","t":"multi","seq":"56","kp":"公司企业文化","d":"中","q":"根据《岗位资格证管理办法》中的规定中属于安全管理部的职责有。","a":"ABC","opts":[{"k":"A","v":"负责国家相关强制性资格证的取证工作"},{"k":"B","v":"负责建立分公司国家强制性证书（特殊工种）台账"},{"k":"C","v":"审核、会签《岗位资格证发放名单汇总表》"},{"k":"D","v":"组织实操考核工作"},{"k":"E","v":"组织考试不通过人员补考事宜"}]},{"id":"multi-57","t":"multi","seq":"57","kp":"公司企业文化","d":"中","q":"《特种设备安全监察条例》规定:的作业人员及其相关管理人员(以下统称特种设备作业人员)，应当按照国家有关规定经特种设备安全监督管理部门考核合格，取得国家统一格式的特种设备作业人员证书，方可从事相应的作业或者管理工作。","a":"ABCD","opts":[{"k":"A","v":"锅炉、压力容器、压力管道"},{"k":"B","v":"电梯、起重机械"},{"k":"C","v":"客运索道、大型游乐设施"},{"k":"D","v":"场(厂)内专用机动车辆"}]},{"id":"multi-58","t":"multi","seq":"58","kp":"公司企业文化","d":"中","q":"岗位资格证继续教育内容包括","a":"ABCD","opts":[{"k":"A","v":"安全教育"},{"k":"B","v":"理论知识"},{"k":"C","v":"岗位技能"},{"k":"D","v":"相关政策法规、事故案例、行业新技术"}]},{"id":"tf-57","t":"tf","seq":"57","kp":"公司企业文化","d":"中","q":"特种作业人员必须经专门的安全技术培训并考核合格，取得《中华人民共和国特种作业操作证》(简称特种作业操作证)后，方可上岗作业。","a":"T"},{"id":"tf-58","t":"tf","seq":"58","kp":"公司企业文化","d":"中","q":"国家质检总局下属地方质量技术监督局颁发《特种设备作业人员证》。","a":"T"},{"id":"tf-59","t":"tf","seq":"59","kp":"公司企业文化","d":"中","q":"信号技工的继续教育学为70时/年。","a":"F"},{"id":"tf-60","t":"tf","seq":"60","kp":"公司企业文化","d":"中","q":"因个人原因，导致较大及以上责任事故的员工，人力资源部收回其岗位资格证，待其重新通过岗位资格证培训、考核后，方可上岗。","a":"T"},{"id":"tf-61","t":"tf","seq":"61","kp":"公司企业文化","d":"中","q":"人力资源部员工负责国家相关强制性资格证的取证工作。","a":"F"},{"id":"tf-62","t":"tf","seq":"62","kp":"公司企业文化","d":"中","q":"员工办理离职手续时，人力资源部收回其岗位资格证。","a":"T"},{"id":"tf-63","t":"tf","seq":"63","kp":"公司企业文化","d":"中","q":"员工取得岗位资格证后，如遇转岗、晋升等情形，按《岗位资格证管理办法》规定的流程考取新的岗位资格，人力资源部将对其原岗位资格证做转岗、晋升考核记录。","a":"T"},{"id":"tf-64","t":"tf","seq":"64","kp":"公司企业文化","d":"中","q":"岗位资格证是根据分公司对各类岗位持证上岗的要求，员工经培训并考核合格后，证明其达到本岗位知识技能要求的资格证书。","a":"T"},{"id":"single-198","t":"single","seq":"198","kp":"公司企业文化","d":"中","q":"各部门按《岗位资格证培训课程表》所列培训课程安排培训讲师、编订培训教材，并提供 套理论考试试卷及答案作为题库。","a":"B","opts":[{"k":"A","v":"1"},{"k":"B","v":"5"},{"k":"C","v":"2"},{"k":"D","v":"3"}]},{"id":"single-199","t":"single","seq":"199","kp":"公司企业文化","d":"中","q":"每月 日前，用人部门需汇总本部门次月岗位资格证考试计划。","a":"D","opts":[{"k":"A","v":"5"},{"k":"B","v":"10"},{"k":"C","v":"15"},{"k":"D","v":"20"}]},{"id":"multi-59","t":"multi","seq":"59","kp":"公司企业文化","d":"中","q":"《特种设备安全监察条例》规定:、起重机械、客运索道、大型游乐设施、场(厂)内专用机动车辆的作业人员及其相关管理人员。","a":"ABCD","opts":[{"k":"A","v":"锅炉"},{"k":"B","v":"压力容器"},{"k":"C","v":"压力管道"},{"k":"D","v":"电梯"}]},{"id":"multi-60","t":"multi","seq":"60","kp":"公司企业文化","d":"中","q":"各部门梳理本部门涉及岗位资格证的相关岗位，编制《岗位资格证（理论/实操）培训课程表》，经部门负责人签字后交人力资源部备案。","a":"ABC","opts":[{"k":"A","v":"评定标准"},{"k":"B","v":"培训课程"},{"k":"C","v":"实操项目"},{"k":"D","v":"工作计划"}]},{"id":"multi-61","t":"multi","seq":"61","kp":"公司企业文化","d":"中","q":"员工岗位资格证书继续教育包括","a":"ABC","opts":[{"k":"A","v":"安全教育"},{"k":"B","v":"理论知识、岗位技能"},{"k":"C","v":"相关政策法规、事故案例、行业新技术等"},{"k":"D","v":"心理教育"}]},{"id":"multi-62","t":"multi","seq":"62","kp":"公司企业文化","d":"中","q":"下列属于人力资源部职责的是","a":"ABCD","opts":[{"k":"A","v":"制定岗位资格证管理办法，规范岗位资格证发放流程。"},{"k":"B","v":"监督、检查、跟进各部门岗位资格证取证培训及其他准备工作。"},{"k":"C","v":"组织理论考试及实操考核工作。"},{"k":"D","v":"负责岗位资格证的制作及发放。"}]},{"id":"multi-63","t":"multi","seq":"63","kp":"公司企业文化","d":"中","q":"下列属于安全管理部职责的是","a":"ABC","opts":[{"k":"A","v":"负责国家相关强制性资格证的取证工作。"},{"k":"B","v":"负责建立分公司国家强制性证书（特殊工种）台账。"},{"k":"C","v":"审核、会签《岗位资格证发放名单汇总表》。"},{"k":"D","v":"监督考试"}]},{"id":"multi-64","t":"multi","seq":"64","kp":"公司企业文化","d":"中","q":"下列属于需求部门职责的是","a":"ABC","opts":[{"k":"A","v":"编制与修订岗位评定标准、培训教材及考核题库。"},{"k":"B","v":"组织人员参加岗位资格证理论、实操培训。"},{"k":"C","v":"保管本部门员工取得的岗位资格证，并建立和更新本部门的岗位资格证登记台账。"},{"k":"D","v":"监督考试"}]},{"id":"multi-65","t":"multi","seq":"65","kp":"公司企业文化","d":"中","q":"各部门梳理本部门涉及岗位资格证的相关岗位，编制《岗位资格证（理论/实操）培训课程表》","a":"ABC","opts":[{"k":"A","v":"评定标准"},{"k":"B","v":"培训课程"},{"k":"C","v":"实操项目"},{"k":"D","v":"监督考试"}]},{"id":"multi-66","t":"multi","seq":"66","kp":"公司企业文化","d":"中","q":"下列说法正确的是。","a":"ABCD","opts":[{"k":"A","v":"安全管理部负责国家相关强制性资格证的取证工作。"},{"k":"B","v":"人力资源部负责制定岗位资格证管理办法，规范岗位资格证发放流程。"},{"k":"C","v":"人力资源部负责监督、检查、跟进各部门岗位资格证取证培训及其他准备工作"},{"k":"D","v":"安全管理部负责建立分公司国家强制性证书（特殊工种）台账。"}]},{"id":"tf-65","t":"tf","seq":"65","kp":"公司企业文化","d":"中","q":"安全管理部负责国家相关强制性资格证的取证工作。","a":"T"},{"id":"tf-66","t":"tf","seq":"66","kp":"公司企业文化","d":"中","q":"安全管理部负责建立分公司国家强制性证书（特殊工种）台账。","a":"T"},{"id":"tf-67","t":"tf","seq":"67","kp":"公司企业文化","d":"中","q":"人力资源部负责制定岗位资格证管理办法，规范岗位资格证发放流程。","a":"T"},{"id":"tf-68","t":"tf","seq":"68","kp":"公司企业文化","d":"中","q":"站务员、值班员、值班站长继续教育要求学时为60学时一年","a":"T"},{"id":"tf-69","t":"tf","seq":"69","kp":"公司企业文化","d":"中","q":"岗位资格证由各部门安排专人负责保管，原则上在工作现场指定位置存放。","a":"T"},{"id":"tf-70","t":"tf","seq":"70","kp":"公司企业文化","d":"中","q":"员工上岗后每年应接受一定学时的继续教育，每3年参加 1次继续教育考试。","a":"T"},{"id":"tf-71","t":"tf","seq":"71","kp":"公司企业文化","d":"中","q":"员工离开工作岗位5年以上的，需要重新进行岗位资格证理论和实操考试，成绩合格后，方可重新上岗，人力资源部对其岗位资格证做审核变更记录。","a":"F"},{"id":"tf-72","t":"tf","seq":"72","kp":"公司企业文化","d":"中","q":"员工离开工作岗位半年以上的，需要重新进行岗位资格证理论和实操考试。","a":"T"},{"id":"tf-73","t":"tf","seq":"73","kp":"公司企业文化","d":"中","q":"因个人原因，导致较大及以上责任事故（标准参照分公司规章《运营事故调查处理规定》）的员工，人力资源部收回其岗位资格证，待其重新通过岗位资格证培训、考核后，方可上岗。","a":"T"},{"id":"tf-74","t":"tf","seq":"74","kp":"公司企业文化","d":"中","q":"各部门及人力资源部做好岗位资格证管理台账","a":"T"},{"id":"single-200","t":"single","seq":"200","kp":"公司企业文化","d":"中","q":"工作时间应接打私人电话，禁止拨打声讯电话。","a":"A","opts":[{"k":"A","v":"避免或减少"},{"k":"B","v":"尽可能"},{"k":"C","v":"正常"},{"k":"D","v":"增加"}]},{"id":"single-201","t":"single","seq":"201","kp":"公司企业文化","d":"中","q":"手机铃声设置应以为原则。","a":"B","opts":[{"k":"A","v":"打扰他人工作"},{"k":"B","v":"不打扰他人工作"},{"k":"C","v":"声音洪亮"},{"k":"D","v":"声音吵闹"}]},{"id":"single-202","t":"single","seq":"202","kp":"公司企业文化","d":"中","q":"员工规定当客户拜访时，应主动热情，面带微笑，礼仪周到。","a":"C","opts":[{"k":"A","v":"举止规范"},{"k":"B","v":"语言规范"},{"k":"C","v":"社交规范"},{"k":"D","v":"行为规范"}]},{"id":"single-203","t":"single","seq":"203","kp":"公司企业文化","d":"中","q":"与客人交谈时，要有诚意，,不卑不亢；不随便打断客人谈话或东张西望。","a":"D","opts":[{"k":"A","v":"六神无主"},{"k":"B","v":"目中无人"},{"k":"C","v":"慌里慌张"},{"k":"D","v":"神情自然"}]},{"id":"single-204","t":"single","seq":"204","kp":"公司企业文化","d":"中","q":"主动给客人倒茶，，从身份高者起。","a":"B","opts":[{"k":"A","v":"先主后宾"},{"k":"B","v":"先宾后主"},{"k":"C","v":"顺时针方向"},{"k":"D","v":"逆时针方向"}]},{"id":"single-205","t":"single","seq":"205","kp":"公司企业文化","d":"中","q":"拜访他人，要提前预约，，时刻注意言谈举止，保持良好形象。","a":"B","opts":[{"k":"A","v":"可以不去"},{"k":"B","v":"严格遵守时间"},{"k":"C","v":"可以迟到"},{"k":"D","v":"节约时间"}]},{"id":"single-206","t":"single","seq":"206","kp":"公司企业文化","d":"中","q":"《员工行为规范》中规定 ，非特殊原因，禁止将私人访客、闲杂人员带入工作区域。","a":"D","opts":[{"k":"A","v":"下班时间"},{"k":"B","v":"吃饭时间"},{"k":"C","v":"休息时间"},{"k":"D","v":"工作期间"}]},{"id":"single-207","t":"single","seq":"207","kp":"公司企业文化","d":"中","q":"公司员工发现安全隐患或事故苗头等迹象应。","a":"C","opts":[{"k":"A","v":"不管不问"},{"k":"B","v":"立刻离开"},{"k":"C","v":"立即汇报"},{"k":"D","v":"有所隐瞒"}]},{"id":"single-208","t":"single","seq":"208","kp":"公司企业文化","d":"中","q":"会议中认真听取发言并记录；不随意打断别人发言，自己发言需要征得同意。","a":"D","opts":[{"k":"A","v":"部长"},{"k":"B","v":"主任"},{"k":"C","v":"工班长"},{"k":"D","v":"主持人"}]},{"id":"single-209","t":"single","seq":"209","kp":"公司企业文化","d":"中","q":"员工个人月度绩效初始分为分。","a":"A","opts":[{"k":"A","v":"100"},{"k":"B","v":"10"},{"k":"C","v":"0"},{"k":"D","v":"200"}]},{"id":"single-210","t":"single","seq":"210","kp":"公司企业文化","d":"中","q":"员工违反安全规范和要求的，视情节严重程度，扣除个人月度绩效分：10-20","a":"B","opts":[{"k":"A","v":"行为规范"},{"k":"B","v":"职业规范"},{"k":"C","v":"电话规范"},{"k":"D","v":"会议规范"}]},{"id":"single-211","t":"single","seq":"211","kp":"公司企业文化","d":"中","q":"员工以公司名义进行签约、招投标、提供担保、对新闻媒体发表意见。","a":"D","opts":[{"k":"A","v":"不得光明正大"},{"k":"B","v":"可以结伴"},{"k":"C","v":"可以私自"},{"k":"D","v":"不得未经授权"}]},{"id":"single-212","t":"single","seq":"212","kp":"公司企业文化","d":"中","q":"员工违反岗位规范和会议规范要求的，扣除个人月度绩效分：分/次","a":"C","opts":[{"k":"A","v":"1-3"},{"k":"B","v":"3-5"},{"k":"C","v":"5-10"},{"k":"D","v":"10-15"}]},{"id":"single-213","t":"single","seq":"213","kp":"公司企业文化","d":"中","q":"员工违反社交规范要求，造成负面影响的，视情节严重程度扣除个人月度绩效分：","a":"B","opts":[{"k":"A","v":"1-3"},{"k":"B","v":"3-5"},{"k":"C","v":"5-10"},{"k":"D","v":"10-15"}]},{"id":"single-214","t":"single","seq":"214","kp":"公司企业文化","d":"中","q":"遵守组织纪律，听从指挥，服从安排。严禁。","a":"A","opts":[{"k":"A","v":"越级汇报工作"},{"k":"B","v":"打小报告"},{"k":"C","v":"设立小金库"},{"k":"D","v":"蛮干"}]},{"id":"single-215","t":"single","seq":"215","kp":"公司企业文化","d":"中","q":"工作期间，非特殊原因，禁止将私人访客、闲杂人员带入工作区域。属于","a":"D","opts":[{"k":"A","v":"岗位规范"},{"k":"B","v":"安全规范"},{"k":"C","v":"职业规范"},{"k":"D","v":"社交规范"}]},{"id":"single-216","t":"single","seq":"216","kp":"公司企业文化","d":"中","q":"下列不属于会议规范的是","a":"A","opts":[{"k":"A","v":"通话结束，礼貌道别，待对方挂断电话后再轻放话筒。"},{"k":"B","v":"尊重会议组织部门统一安排，认真参会，不玩手机，严格遵守会议纪律。"},{"k":"C","v":"会前阅读通知，并准备材料，按会议议程展开会议。"},{"k":"D","v":"不随意打断别人发言，自己发言需要征得主持人同意。"}]},{"id":"single-217","t":"single","seq":"217","kp":"公司企业文化","d":"中","q":"严禁携带违禁品、危险品进入。","a":"B","opts":[{"k":"A","v":"回家"},{"k":"B","v":"工作场所"},{"k":"C","v":"公交车"},{"k":"D","v":"公共场所"}]},{"id":"single-218","t":"single","seq":"218","kp":"公司企业文化","d":"中","q":"不得在分公司外的经济实体、社会团体等单位中。","a":"B","opts":[{"k":"A","v":"牟利"},{"k":"B","v":"兼职"},{"k":"C","v":"入股"},{"k":"D","v":"吸烟"}]},{"id":"single-219","t":"single","seq":"219","kp":"公司企业文化","d":"中","q":"不得利用分公司设备、资源私自承接业务。","a":"C","opts":[{"k":"A","v":"调度部"},{"k":"B","v":"综合部"},{"k":"C","v":"外单位"},{"k":"D","v":"物资部"}]},{"id":"single-220","t":"single","seq":"220","kp":"公司企业文化","d":"中","q":"严禁擅自进入主要设备场所、移动或改换。","a":"C","opts":[{"k":"A","v":"门锁"},{"k":"B","v":"灯泡"},{"k":"C","v":"防护装置"},{"k":"D","v":"桌椅"}]},{"id":"single-221","t":"single","seq":"221","kp":"公司企业文化","d":"中","q":"接听电话时认真倾听对方的事由，未听清时，及时。","a":"D","opts":[{"k":"A","v":"重复要点"},{"k":"B","v":"记录要点"},{"k":"C","v":"打断对方"},{"k":"D","v":"询问对方"}]},{"id":"single-222","t":"single","seq":"222","kp":"公司企业文化","d":"中","q":"关于接听内线电话示范，下列表述中不准确的是","a":"C","opts":[{"k":"A","v":"您好，综合部，您找哪位？"},{"k":"B","v":"您好，综合维修部，您找哪位？"},{"k":"C","v":"您好，哪位？"},{"k":"D","v":"您好，人力资源部，您找哪位？"}]},{"id":"single-223","t":"single","seq":"223","kp":"公司企业文化","d":"中","q":"当客户拜访时，应主动热情，面带微笑，礼仪周到。属于","a":"D","opts":[{"k":"A","v":"岗位规范"},{"k":"B","v":"安全规范"},{"k":"C","v":"职业规范"},{"k":"D","v":"社交规范"}]},{"id":"single-224","t":"single","seq":"224","kp":"公司企业文化","d":"中","q":"与客人交谈时，要有诚意，神情自然，不卑不亢；不随便打断客人谈话或东张西望。属于","a":"D","opts":[{"k":"A","v":"岗位规范"},{"k":"B","v":"安全规范"},{"k":"C","v":"职业规范"},{"k":"D","v":"社交规范"}]},{"id":"single-225","t":"single","seq":"225","kp":"公司企业文化","d":"中","q":"下班后及时关闭电脑、窗户、电灯、空调等设备，注意防火、防盗，发现安全隐患或事故苗头等迹象应。","a":"A","opts":[{"k":"A","v":"立即汇报"},{"k":"B","v":"不予理会"},{"k":"C","v":"立即处理"},{"k":"D","v":"立即报警"}]},{"id":"single-226","t":"single","seq":"226","kp":"公司企业文化","d":"中","q":"严禁在和禁烟区吸烟，严禁喧哗打闹。","a":"B","opts":[{"k":"A","v":"卫生间"},{"k":"B","v":"公共办公区域"},{"k":"C","v":"设备房"},{"k":"D","v":"吸烟室"}]},{"id":"single-227","t":"single","seq":"227","kp":"公司企业文化","d":"中","q":"遵守办公秩序，自觉履行标准化管理要求，保持办公环境整洁美观。","a":"A","opts":[{"k":"A","v":"6S"},{"k":"B","v":"5S"},{"k":"C","v":"4S"},{"k":"D","v":"8S"}]},{"id":"multi-67","t":"multi","seq":"67","kp":"公司企业文化","d":"中","q":"本规范规定应严格按照公司考勤规定出勤，。","a":"ABC","opts":[{"k":"A","v":"不迟到"},{"k":"B","v":"不早退"},{"k":"C","v":"不旷工"},{"k":"D","v":"不请假"}]},{"id":"multi-68","t":"multi","seq":"68","kp":"公司企业文化","d":"中","q":"工作时间不做与本职工作无关的事情，严禁等。","a":"ABCD","opts":[{"k":"A","v":"炒股票"},{"k":"B","v":"玩游戏"},{"k":"C","v":"看闲杂书报"},{"k":"D","v":"聊天"}]},{"id":"multi-69","t":"multi","seq":"69","kp":"公司企业文化","d":"中","q":"坚守岗位，按规定进行岗位交接班，。","a":"ABCD","opts":[{"k":"A","v":"不睡岗"},{"k":"B","v":"不脱岗"},{"k":"C","v":"不串岗"},{"k":"D","v":"不消极怠工"}]},{"id":"multi-70","t":"multi","seq":"70","kp":"公司企业文化","d":"中","q":"员工上岗期间应穿着公司指定工装,正确佩戴员工卡。不得随意将员工卡或冒用他人员工卡。","a":"BC","opts":[{"k":"A","v":"折损"},{"k":"B","v":"转借"},{"k":"C","v":"转让"},{"k":"D","v":"买卖"}]},{"id":"multi-71","t":"multi","seq":"71","kp":"公司企业文化","d":"中","q":"提倡使用普通话，文明用语，严禁说。","a":"AC","opts":[{"k":"A","v":"脏话"},{"k":"B","v":"方言"},{"k":"C","v":"忌语"},{"k":"D","v":"普通话"}]},{"id":"multi-72","t":"multi","seq":"72","kp":"公司企业文化","d":"中","q":"通话中多用、“麻烦”、“劳驾”等敬语，拨错电话一定要表示歉意。","a":"ACD","opts":[{"k":"A","v":"您好"},{"k":"B","v":"没关系"},{"k":"C","v":"谢谢"},{"k":"D","v":"请"}]},{"id":"multi-73","t":"multi","seq":"73","kp":"公司企业文化","d":"中","q":"仪态举止文雅、礼貌。站姿      ；走姿      ；坐姿      ；蹲姿      。不抖腿、不翘腿、不勾腿、同行不勾肩搭背。。","a":"ABCD","opts":[{"k":"A","v":"端正，挺拔自然"},{"k":"B","v":"稳健有力，步幅适当"},{"k":"C","v":"沉稳矜持"},{"k":"D","v":"文明、优美"}]},{"id":"multi-74","t":"multi","seq":"74","kp":"公司企业文化","d":"中","q":"接听电话以“      ”开头、“      ”结尾。。","a":"BD","opts":[{"k":"A","v":"喂"},{"k":"B","v":"您好"},{"k":"C","v":"挂了"},{"k":"D","v":"再见"}]},{"id":"multi-75","t":"multi","seq":"75","kp":"公司企业文化","d":"中","q":"在      、      、      等公共区域见到领导、同事要主动打招呼问好。。","a":"ABC","opts":[{"k":"A","v":"走廊"},{"k":"B","v":"电梯"},{"k":"C","v":"大厅"},{"k":"D","v":"卫生间"}]},{"id":"multi-76","t":"multi","seq":"76","kp":"公司企业文化","d":"中","q":"严禁在网上发布虚假信息，严禁      、      、      损害公司声誉的信息，严禁利用网络从事危害国家安全、社会稳定的违法活动。","a":"ACD","opts":[{"k":"A","v":"制作"},{"k":"B","v":"举报"},{"k":"C","v":"复制"},{"k":"D","v":"传播"}]},{"id":"tf-75","t":"tf","seq":"75","kp":"公司企业文化","d":"中","q":"综合部负责对各部门员工行为规范执行情况进行监督、检查。","a":"F"},{"id":"tf-76","t":"tf","seq":"76","kp":"公司企业文化","d":"中","q":"男士发型要求前不遮眉，后不压领，两侧不盖耳；女士发型要求干净利落，不梳、留怪异发型。不剃光头、不蓄须、不纹身、不染夸张发色。","a":"T"},{"id":"tf-77","t":"tf","seq":"77","kp":"公司企业文化","d":"中","q":"着装正式，严禁穿拖鞋、背心、短裤、超短裙、吊带装、奇异服装等进入工作场所。正式场合不得穿露脚趾的高跟鞋。","a":"F"},{"id":"tf-78","t":"tf","seq":"78","kp":"公司企业文化","d":"中","q":"注意仪容仪表，工作期间可化淡妆，不浓妆艳抹；指甲不宜过长，不得涂指甲油。","a":"F"},{"id":"tf-79","t":"tf","seq":"79","kp":"公司企业文化","d":"中","q":"工作时间应避免或减少接打私人电话，禁止使用办公电话拨打私人电话。手机铃声设置应以不打扰他人工作为原则。","a":"T"},{"id":"tf-80","t":"tf","seq":"80","kp":"公司企业文化","d":"中","q":"主动给客人倒茶，先宾后主，从身高高者起。","a":"F"},{"id":"tf-81","t":"tf","seq":"81","kp":"公司企业文化","d":"中","q":"员工违反员工日常行为规范需要限时整改的，整改时间按病假计算。","a":"F"},{"id":"tf-82","t":"tf","seq":"82","kp":"公司企业文化","d":"中","q":"出席会议必须准时，遵守会议秩序，关闭通讯工具或者调至静音状态，不喧哗，不交头接耳、窃窃私语。","a":"T"},{"id":"tf-83","t":"tf","seq":"83","kp":"公司企业文化","d":"中","q":"员工在着装佩戴有明确企业标识的情况下，如遇车厢有乘客站着，则不允许坐在座位上；未佩戴有企业标识的情况下乘车，应文明礼让、主动让座。","a":"T"},{"id":"tf-84","t":"tf","seq":"84","kp":"公司企业文化","d":"中","q":"严守公司秘密。不随意翻阅、复制不属于本职范围的文件、资料。不得删除、复制保密数据和资料。","a":"T"},{"id":"single-228","t":"single","seq":"228","kp":"公司企业文化","d":"中","q":"员工应遵守办公秩序，自觉履行6S标准化管理要求，保持办公环境。","a":"B","opts":[{"k":"A","v":"窗明几净"},{"k":"B","v":"整洁美观"},{"k":"C","v":"整齐、合理、高效"},{"k":"D","v":"安静整洁"}]},{"id":"single-229","t":"single","seq":"229","kp":"公司企业文化","d":"中","q":"员工电话接听时，响铃不超过声。","a":"C","opts":[{"k":"A","v":"一"},{"k":"B","v":"二"},{"k":"C","v":"三"},{"k":"D","v":"四"}]},{"id":"single-230","t":"single","seq":"230","kp":"公司企业文化","d":"中","q":"员工在作期间。","a":"A","opts":[{"k":"A","v":"可化淡妆"},{"k":"B","v":"不许化妆"},{"k":"C","v":"暂无规定"},{"k":"D","v":"可以化妆"}]},{"id":"single-231","t":"single","seq":"231","kp":"公司企业文化","d":"中","q":"员工违反员工日常规范需要限时整改的，整改时间按计算。","a":"B","opts":[{"k":"A","v":"年休"},{"k":"B","v":"事假"},{"k":"C","v":"病假"},{"k":"D","v":"公休"}]},{"id":"single-232","t":"single","seq":"232","kp":"公司企业文化","d":"中","q":"员工应自觉爱护环境，爱护公物，不得。","a":"D","opts":[{"k":"A","v":"公物私用"},{"k":"B","v":"乱扔垃圾"},{"k":"C","v":"乱写乱画"},{"k":"D","v":"蓄意破坏、损坏公物"}]},{"id":"single-233","t":"single","seq":"233","kp":"公司企业文化","d":"中","q":"坚守岗位，按规定进行岗位交接班，下列做法正确的是。","a":"D","opts":[{"k":"A","v":"在工作中睡觉"},{"k":"B","v":"脱岗串岗"},{"k":"C","v":"不积极完成工作"},{"k":"D","v":"认真履行岗位职责"}]},{"id":"single-234","t":"single","seq":"234","kp":"公司企业文化","d":"中","q":"正式场合不得穿。","a":"C","opts":[{"k":"A","v":"高跟鞋"},{"k":"B","v":"运动鞋"},{"k":"C","v":"露脚趾的凉鞋"},{"k":"D","v":"高筒靴"}]},{"id":"single-235","t":"single","seq":"235","kp":"公司企业文化","d":"中","q":"员工上岗期间应穿着,(   )员工卡。","a":"D","opts":[{"k":"A","v":"个人便装；无需佩戴"},{"k":"B","v":"个人便装；正确佩戴"},{"k":"C","v":"指定工装；无需佩戴"},{"k":"D","v":"指定工装；正确佩戴"}]},{"id":"single-236","t":"single","seq":"236","kp":"公司企业文化","d":"中","q":"当客户拜访时，下列错误的是。","a":"A","opts":[{"k":"A","v":"主动攀谈"},{"k":"B","v":"主动热情"},{"k":"C","v":"面带微笑"},{"k":"D","v":"礼仪周到"}]},{"id":"single-237","t":"single","seq":"237","kp":"公司企业文化","d":"中","q":"员工接待客人时应主动给客人倒茶，倒茶顺序应按。","a":"D","opts":[{"k":"A","v":"先主后宾"},{"k":"B","v":"先老后少"},{"k":"C","v":"先近后远"},{"k":"D","v":"先宾后主，从身份高者起"}]},{"id":"single-238","t":"single","seq":"238","kp":"公司企业文化","d":"中","q":"员工送客时应。","a":"C","opts":[{"k":"A","v":"先于客人起身"},{"k":"B","v":"与客人同时起身"},{"k":"C","v":"客人起立后再起身"},{"k":"D","v":"不起身"}]},{"id":"single-239","t":"single","seq":"239","kp":"公司企业文化","d":"中","q":"对于员工卡使用正确的是。","a":"B","opts":[{"k":"A","v":"将员工卡随意弯折"},{"k":"B","v":"上岗期间正确佩戴"},{"k":"C","v":"冒用他人员工卡"},{"k":"D","v":"随意将员工卡转借、转让"}]},{"id":"single-240","t":"single","seq":"240","kp":"公司企业文化","d":"中","q":"员工在佩戴饰物要得体，可以佩戴。","a":"C","opts":[{"k":"A","v":"夸张饰物"},{"k":"B","v":"巨型耳饰"},{"k":"C","v":"简单饰品"},{"k":"D","v":"有色眼镜"}]},{"id":"single-241","t":"single","seq":"241","kp":"公司企业文化","d":"中","q":"男士发型要求。","a":"D","opts":[{"k":"A","v":"前不遮眉"},{"k":"B","v":"后不压领"},{"k":"C","v":"两侧不盖耳"},{"k":"D","v":"以上都对"}]},{"id":"single-242","t":"single","seq":"242","kp":"公司企业文化","d":"中","q":"女士发型要求。","a":"B","opts":[{"k":"A","v":"前不遮眉"},{"k":"B","v":"干净利落"},{"k":"C","v":"两侧不盖耳"},{"k":"D","v":"以上都对"}]},{"id":"single-243","t":"single","seq":"243","kp":"公司企业文化","d":"中","q":"下列内容要求中，不属于语言规范的是。","a":"A","opts":[{"k":"A","v":"在走廊、电梯、大厅等公共区域见到领导、同事要主动打招呼问好"},{"k":"B","v":"日常工作中多使用礼貌用语：“您好”、“请”、“谢谢”等。"},{"k":"C","v":"提倡使用普通话，文明用语，严禁说脏话、忌语"},{"k":"D","v":"语音清晰、语气诚恳、语速适中、语调平和、语意明确、言简意赅"}]},{"id":"single-244","t":"single","seq":"244","kp":"公司企业文化","d":"中","q":"下列内容要求中，不属于会议规范的是。","a":"B","opts":[{"k":"A","v":"出席会议必须准时，遵守会议秩序"},{"k":"B","v":"会议期间不抖腿、不翘腿、不勾腿、同行不勾肩搭背。"},{"k":"C","v":"会前阅读通知，并准备材料，按会议议程展开会议"},{"k":"D","v":"尊重会议组织部门统一安排，认真参会"}]},{"id":"single-245","t":"single","seq":"245","kp":"公司企业文化","d":"中","q":"员工违反形象规范、语言规范、电话规范、会议规范要求，视情节严重程度扣除员工月度绩效考评得分。","a":"A","opts":[{"k":"A","v":"1-3分/次"},{"k":"B","v":"3-5分/次"},{"k":"C","v":"5-10分/次"},{"k":"D","v":"10-20分/次"}]},{"id":"single-246","t":"single","seq":"246","kp":"公司企业文化","d":"中","q":"《员工日常行为规范》标准适用于。","a":"C","opts":[{"k":"A","v":"生产部门员工"},{"k":"B","v":"管理部门员工"},{"k":"C","v":"分公司全体员工"},{"k":"D","v":"安保员工"}]},{"id":"single-247","t":"single","seq":"247","kp":"公司企业文化","d":"中","q":"《员工日常行为规范》规范性引用文件中，不包括。","a":"D","opts":[{"k":"A","v":"《考勤、休假管理办法》"},{"k":"B","v":"《保密管理规定》"},{"k":"C","v":"《安全生产管理办法》"},{"k":"D","v":"《客运服务管理办法》"}]},{"id":"single-248","t":"single","seq":"248","kp":"公司企业文化","d":"中","q":"《员工日常行为规范》职责中，属于企业管理部的是。","a":"B","opts":[{"k":"A","v":"负责员工行为规范的制定、完善和推广"},{"k":"B","v":"负责对各部门员工行为规范执行情况进行监督、检查"},{"k":"C","v":"根据检查结果及处理建议，提出最终处理意见报分公司领导批准后执行"},{"k":"D","v":"负责对本部门员工进行行为规范培训、教育，并监督执行"}]},{"id":"single-249","t":"single","seq":"249","kp":"公司企业文化","d":"中","q":"员工违反要求，视情节严重程度扣除员工月度绩效考评得分：3-5分/次。","a":"A","opts":[{"k":"A","v":"社交规范"},{"k":"B","v":"岗位规范"},{"k":"C","v":"职业规范"},{"k":"D","v":"会议规范"}]},{"id":"single-250","t":"single","seq":"250","kp":"公司企业文化","d":"中","q":"员工违反要求，视情节严重程度扣除员工月度绩效考评得分：1-3分/次。","a":"C","opts":[{"k":"A","v":"职业规范"},{"k":"B","v":"社交规范"},{"k":"C","v":"形象规范"},{"k":"D","v":"岗位规范"}]},{"id":"single-251","t":"single","seq":"251","kp":"公司企业文化","d":"中","q":"下列内容要求中，属于岗位规范的是。","a":"B","opts":[{"k":"A","v":"员工佩戴饰物要得体，不戴夸张饰物、不戴有色眼镜"},{"k":"B","v":"爱护环境，爱护公物，不得蓄意破坏、损坏公物"},{"k":"C","v":"尊重会议组织部门统一安排，认真参会"},{"k":"D","v":"严禁隐瞒恶性传染病病情、带病出入工作场所"}]},{"id":"single-252","t":"single","seq":"252","kp":"公司企业文化","d":"中","q":"下列内容要求中，属于安全规范的是。","a":"C","opts":[{"k":"A","v":"严禁在公共办公区域和禁烟区吸烟，严禁喧哗打闹"},{"k":"B","v":"严禁利用网络从事危害国家安全、社会稳定的违法活动"},{"k":"C","v":"下班后及时关闭电脑、窗户、电灯、空调等设备"},{"k":"D","v":"严禁在网上发布虚假信息，严禁制作、复制、传播损害公司声誉的信息"}]},{"id":"single-253","t":"single","seq":"253","kp":"公司企业文化","d":"中","q":"员工违反要求的，视情节严重程度扣除员工月度绩效分：5-10分/次。","a":"A","opts":[{"k":"A","v":"岗位规范"},{"k":"B","v":"语言规范"},{"k":"C","v":"社交规范"},{"k":"D","v":"形象规范"}]},{"id":"single-254","t":"single","seq":"254","kp":"公司企业文化","d":"中","q":"员工违反要求的，视情节严重程度扣除员工月度绩效考评得分：10-20分/次。","a":"A","opts":[{"k":"A","v":"职业规范"},{"k":"B","v":"岗位规范"},{"k":"C","v":"形象规范"},{"k":"D","v":"岗位规范"}]},{"id":"single-255","t":"single","seq":"255","kp":"公司企业文化","d":"中","q":"下列内容要求中，属于职业规范的是。","a":"D","opts":[{"k":"A","v":"厉行节约，节能降耗"},{"k":"B","v":"仪态举止文雅、礼貌"},{"k":"C","v":"严禁擅自进入主要设备场所、移动或改换防护装置"},{"k":"D","v":"未佩戴有企业标识的情况下乘车，应文明礼让、主动让座"}]},{"id":"single-256","t":"single","seq":"256","kp":"公司企业文化","d":"中","q":"下列内容要求中，属于语言规范的是。","a":"B","opts":[{"k":"A","v":"工作时间应避免或减少接打私人电话，禁止使用办公电话拨打私人电话"},{"k":"B","v":"提倡使用普通话，文明用语，严禁说脏话、忌语"},{"k":"C","v":"不得在大厅、走廊等非接待区域与客人长时间交谈"},{"k":"D","v":"不随意打断别人发言，自己发言需要征得主持人同意"}]},{"id":"single-257","t":"single","seq":"257","kp":"公司企业文化","d":"中","q":"下列内容要求中，属于形象规范的是。","a":"C","opts":[{"k":"A","v":"未佩戴有企业标识的情况下乘车，应文明礼让、主动让座"},{"k":"B","v":"工作期间，非特殊原因，禁止将私人访客、闲杂人员带入工作区域"},{"k":"C","v":"正式场合不得穿露脚趾的凉鞋"},{"k":"D","v":"提倡使用普通话，文明用语，严禁说脏话、忌语"}]},{"id":"multi-77","t":"multi","seq":"77","kp":"公司企业文化","d":"中","q":"《员工日常行为规范》主要内容不包括。","a":"ABCD","opts":[{"k":"A","v":"电话规范"},{"k":"B","v":"社交规范"},{"k":"C","v":"职业规范"},{"k":"D","v":"会议规范"},{"k":"E","v":"沟通规范"}]},{"id":"multi-78","t":"multi","seq":"78","kp":"公司企业文化","d":"中","q":"下列内容要求中，属于电话规范的是。","a":"BCD","opts":[{"k":"A","v":"在走廊、电梯、大厅等公共区域见到领导、同事要主动打招呼问好"},{"k":"B","v":"通话结束，礼貌道别，待对方挂断电话后再轻放话筒"},{"k":"C","v":"工作时间应避免或减少接打私人电话，禁止使用办公电话拨打私人电话"},{"k":"D","v":"手机铃声设置应以不打扰他人工作为原则"},{"k":"E","v":"电话接听及时，铃响不超过二声"}]},{"id":"multi-79","t":"multi","seq":"79","kp":"公司企业文化","d":"中","q":"《员工日常行为规范》属于人力资源部职责的是。","a":"CD","opts":[{"k":"A","v":"负责对各部门员工行为规范执行情况进行监督、检查》"},{"k":"B","v":"负责对本部门员工进行行为规范培训、教育，并监督执行"},{"k":"C","v":"根据检查结果及处理建议，提出最终处理意见报分公司领导批准后执行"},{"k":"D","v":"负责员工行为规范的制定、完善和推广"},{"k":"E","v":"根据检查结果和情节严重程度提出处理建议，报相关部"}]},{"id":"tf-85","t":"tf","seq":"85","kp":"公司企业文化","d":"中","q":"企业管理部负责员工行为规范的制定、完善和推广","a":"F"},{"id":"tf-86","t":"tf","seq":"86","kp":"公司企业文化","d":"中","q":"根据检查结果和情节严重程度提出处理建议，报企业管理部","a":"F"},{"id":"tf-87","t":"tf","seq":"87","kp":"公司企业文化","d":"中","q":"坚守岗位，按规定进行岗位交接班，不睡岗、不脱岗、不串岗、不消极怠工","a":"T"},{"id":"tf-88","t":"tf","seq":"88","kp":"公司企业文化","d":"中","q":"注意仪容仪表，工作期间不可化淡妆，不浓妆艳抹；指甲不宜过长，不得涂有色指甲油","a":"F"},{"id":"tf-89","t":"tf","seq":"89","kp":"公司企业文化","d":"中","q":"严禁利用职务和工作之便获取不正当利益","a":"T"},{"id":"tf-90","t":"tf","seq":"90","kp":"公司企业文化","d":"中","q":"员工违反岗位规范要求，视情节严重程度扣除员工月度绩效考评得分：3-5分/次","a":"F"},{"id":"tf-91","t":"tf","seq":"91","kp":"公司企业文化","d":"中","q":"员工违反形象规范、语言规范、电话规范、社交规范要求，视情节严重程度扣除员工月度绩效考评得分：1-3分/次","a":"F"},{"id":"tf-92","t":"tf","seq":"92","kp":"公司企业文化","d":"中","q":"员工月度绩效考评结果直接影响其年度绩效考评结果和评优评先工作，同时间接影响其培训、岗位轮换、竞聘选拔工作","a":"T"},{"id":"tf-93","t":"tf","seq":"93","kp":"公司企业文化","d":"中","q":"工作期间，非特殊原因，禁止将私人访客、闲杂人员带入工作区域","a":"T"},{"id":"tf-94","t":"tf","seq":"94","kp":"公司企业文化","d":"中","q":"岗位规范要求下班后及时关闭电脑、窗户、电灯、空调等设备","a":"F"},{"id":"single-258","t":"single","seq":"258","kp":"公司企业文化","d":"中","q":"员工上岗期间应穿着，正确佩戴员工卡。","a":"C","opts":[{"k":"A","v":"个人服装"},{"k":"B","v":"舒适服装"},{"k":"C","v":"公司指定工装"},{"k":"D","v":"运动鞋"}]},{"id":"single-259","t":"single","seq":"259","kp":"公司企业文化","d":"中","q":"接听电话以开头、“再见”结尾。","a":"B","opts":[{"k":"A","v":"哪位"},{"k":"B","v":"您好"},{"k":"C","v":"你好"},{"k":"D","v":"我是"}]},{"id":"single-260","t":"single","seq":"260","kp":"公司企业文化","d":"中","q":"员工违反行为规范需要限时整改的，整改时间按计算。","a":"D","opts":[{"k":"A","v":"年休假"},{"k":"B","v":"婚假"},{"k":"C","v":"护理假"},{"k":"D","v":"事假"}]},{"id":"single-261","t":"single","seq":"261","kp":"公司企业文化","d":"中","q":"员工违反社交规范要求，视情节严重程度扣除员工月度绩效考评得分。","a":"D","opts":[{"k":"A","v":"1-3分/次"},{"k":"B","v":"1-5分/次"},{"k":"C","v":"2-3分/次"},{"k":"D","v":"3-5分/次"}]},{"id":"single-262","t":"single","seq":"262","kp":"公司企业文化","d":"中","q":"员工违反岗位规范要求的，视情节严重程度扣除员工月度绩效分。","a":"B","opts":[{"k":"A","v":"1-3分/次"},{"k":"B","v":"5-10分/次"},{"k":"C","v":"2-3分/次"},{"k":"D","v":"3-5分/次"}]},{"id":"single-263","t":"single","seq":"263","kp":"公司企业文化","d":"中","q":"员工违反安全规范和职业规范要求的，视情节严重程度扣除员工月度绩效考评得分。","a":"A","opts":[{"k":"A","v":"10-20分/次"},{"k":"B","v":"5-10分/次"},{"k":"C","v":"5-15分/次"},{"k":"D","v":"10-15分/次"}]},{"id":"single-264","t":"single","seq":"264","kp":"公司企业文化","d":"中","q":"严格按照公司考勤规定，不迟到、不早退、不旷工。","a":"A","opts":[{"k":"A","v":"出勤"},{"k":"B","v":"上班时间"},{"k":"C","v":"下班时间"},{"k":"D","v":"午休时间"}]},{"id":"single-265","t":"single","seq":"265","kp":"公司企业文化","d":"中","q":"坚守岗位，按规定进行岗位，不睡岗、不脱岗、不串岗、不消极怠工。","a":"A","opts":[{"k":"A","v":"交接班"},{"k":"B","v":"轮值"},{"k":"C","v":"检修作业"},{"k":"D","v":"互换"}]},{"id":"single-266","t":"single","seq":"266","kp":"公司企业文化","d":"中","q":"负责员工行为规范的制定、完善和推广。","a":"A","opts":[{"k":"A","v":"人力资源部"},{"k":"B","v":"企业管理部"},{"k":"C","v":"经营部"},{"k":"D","v":"安全管理部"}]},{"id":"single-267","t":"single","seq":"267","kp":"公司企业文化","d":"中","q":"负责对各部门员工行为规范执行情况进行监督、检查。","a":"B","opts":[{"k":"A","v":"人力资源部"},{"k":"B","v":"企业管理部"},{"k":"C","v":"经营部"},{"k":"D","v":"安全管理部"}]},{"id":"single-268","t":"single","seq":"268","kp":"公司企业文化","d":"中","q":"根据检查结果和情节严重程度提出处理建议，报人力资源部。","a":"B","opts":[{"k":"A","v":"人力资源部"},{"k":"B","v":"企业管理部"},{"k":"C","v":"各部门"},{"k":"D","v":"安全管理部"}]},{"id":"single-269","t":"single","seq":"269","kp":"公司企业文化","d":"中","q":"根据检查结果及处理建议，提出最终处理意见报分公司领导批准后执行。","a":"A","opts":[{"k":"A","v":"人力资源部"},{"k":"B","v":"企业管理部"},{"k":"C","v":"各部门"},{"k":"D","v":"安全管理部"}]},{"id":"single-270","t":"single","seq":"270","kp":"公司企业文化","d":"中","q":"各部门负责对本部门员工进行行为规范培训、教育，并。","a":"A","opts":[{"k":"A","v":"监督执行"},{"k":"B","v":"考试"},{"k":"C","v":"批评"},{"k":"D","v":"落实"}]},{"id":"single-271","t":"single","seq":"271","kp":"公司企业文化","d":"中","q":"岗位规范中要节约时间、提高工作效率；不浪费等资源；节约办公经费。","a":"A","opts":[{"k":"A","v":"水、电、纸"},{"k":"B","v":"维修"},{"k":"C","v":"自然环境"},{"k":"D","v":"耗材"}]},{"id":"single-272","t":"single","seq":"272","kp":"公司企业文化","d":"中","q":"员工佩戴饰物要得体，不戴夸张饰物、不戴。","a":"B","opts":[{"k":"A","v":"戒指"},{"k":"B","v":"有色眼镜"},{"k":"C","v":"项链"},{"k":"D","v":"手表"}]},{"id":"single-273","t":"single","seq":"273","kp":"公司企业文化","d":"中","q":"电话规范中电话接听及时，铃响不超过。","a":"D","opts":[{"k":"A","v":"两声"},{"k":"B","v":"没有规定"},{"k":"C","v":"五声"},{"k":"D","v":"三声"}]},{"id":"single-274","t":"single","seq":"274","kp":"公司企业文化","d":"中","q":"通话结束，礼貌道别，待对方再轻放话筒。","a":"D","opts":[{"k":"A","v":"说再见"},{"k":"B","v":"不再说话"},{"k":"C","v":"说谢谢"},{"k":"D","v":"挂断电话"}]},{"id":"single-275","t":"single","seq":"275","kp":"公司企业文化","d":"中","q":"注意仪容仪表，工作期间可化，指甲不宜过长，不得涂有色指甲油。","a":"B","opts":[{"k":"A","v":"浓妆"},{"k":"B","v":"淡妆"},{"k":"C","v":"动漫妆"},{"k":"D","v":"舞台妆"}]},{"id":"single-276","t":"single","seq":"276","kp":"公司企业文化","d":"中","q":"拜访他人，要，并严格遵守时间，时刻注意言谈举止，保持良好形象。","a":"A","opts":[{"k":"A","v":"提前预约"},{"k":"B","v":"主动前往"},{"k":"C","v":"随意前往"},{"k":"D","v":"周末前往"}]},{"id":"single-277","t":"single","seq":"277","kp":"公司企业文化","d":"中","q":"严守公司，不随意翻阅、复制不属于本职范围的文件、资料，不得删除、复制保密数据和资料。","a":"C","opts":[{"k":"A","v":"业绩"},{"k":"B","v":"成绩"},{"k":"C","v":"秘密"},{"k":"D","v":"指标"}]},{"id":"single-278","t":"single","seq":"278","kp":"公司企业文化","d":"中","q":"出席会议，遵守会议秩序，关闭通讯工具或者调至静音状态。","a":"C","opts":[{"k":"A","v":"随便出入"},{"k":"B","v":"可以迟到"},{"k":"C","v":"必须准时"},{"k":"D","v":"随意接打电话"}]},{"id":"single-279","t":"single","seq":"279","kp":"公司企业文化","d":"中","q":"在走廊、电梯、大厅等公共区域见到领导、同事要主动。","a":"A","opts":[{"k":"A","v":"打招呼问好"},{"k":"B","v":"握手"},{"k":"C","v":"聊天"},{"k":"D","v":"当作没有看见"}]},{"id":"single-280","t":"single","seq":"280","kp":"公司企业文化","d":"中","q":"接听电话时认真倾听对方的事由，并记录要点，通话结束时，要，未听清时，及时询问对方。","a":"B","opts":[{"k":"A","v":"及时挂断"},{"k":"B","v":"重复要点"},{"k":"C","v":"保持沉默"},{"k":"D","v":"表示感谢"}]},{"id":"single-281","t":"single","seq":"281","kp":"公司企业文化","d":"中","q":"员工不得随意将转借、转让他人使用。","a":"A","opts":[{"k":"A","v":"员工卡"},{"k":"B","v":"自行车"},{"k":"C","v":"笔记本电脑"},{"k":"D","v":"个人工器具"}]},{"id":"single-282","t":"single","seq":"282","kp":"公司企业文化","d":"中","q":"工作时间应避免或减少接打，禁止使用办公电话拨打私人电话。","a":"D","opts":[{"k":"A","v":"集成商电话"},{"k":"B","v":"施工单位电话"},{"k":"C","v":"工作电话"},{"k":"D","v":"私人电话"}]},{"id":"multi-80","t":"multi","seq":"80","kp":"公司企业文化","d":"中","q":"日常工作中多使用礼貌用语等。","a":"ABCD","opts":[{"k":"A","v":"“您好”"},{"k":"B","v":"“请”"},{"k":"C","v":"“打扰了”"},{"k":"D","v":"“谢谢”"}]},{"id":"multi-81","t":"multi","seq":"81","kp":"公司企业文化","d":"中","q":"着装正式，严禁穿等服装等进入工作场所。","a":"ABCD","opts":[{"k":"A","v":"拖鞋"},{"k":"B","v":"背心"},{"k":"C","v":"短裤"},{"k":"D","v":"超短裙"}]},{"id":"multi-82","t":"multi","seq":"82","kp":"公司企业文化","d":"中","q":"当客户拜访时，应。","a":"ABC","opts":[{"k":"A","v":"主动热情"},{"k":"B","v":"面带微笑"},{"k":"C","v":"礼仪周到"},{"k":"D","v":"行为随意"}]},{"id":"multi-83","t":"multi","seq":"83","kp":"公司企业文化","d":"中","q":"与客人交谈时，要。","a":"ABC","opts":[{"k":"A","v":"有诚意"},{"k":"B","v":"神情自然"},{"k":"C","v":"不卑不亢"},{"k":"D","v":"随意交流"}]},{"id":"multi-84","t":"multi","seq":"84","kp":"公司企业文化","d":"中","q":"出席会议必须准时，遵守会议秩序，关闭通讯工具或者调至静音状态。","a":"ABC","opts":[{"k":"A","v":"不喧哗"},{"k":"B","v":"不交头接耳"},{"k":"C","v":"不窃窃私语"},{"k":"D","v":"随意走动"}]},{"id":"multi-85","t":"multi","seq":"85","kp":"公司企业文化","d":"中","q":"下班后及时关闭等设备，注意防火、防盗，发现安全隐患或事故苗头等迹象应立即汇报。","a":"ABCD","opts":[{"k":"A","v":"电脑"},{"k":"B","v":"窗户"},{"k":"C","v":"电灯"},{"k":"D","v":"空调"}]},{"id":"multi-86","t":"multi","seq":"86","kp":"公司企业文化","d":"中","q":"不得未经授权以分公司名义进行签约、等。","a":"ABCD","opts":[{"k":"A","v":"招投标"},{"k":"B","v":"提供担保"},{"k":"C","v":"对新闻媒体发表意见"},{"k":"D","v":"出席公众活动"}]},{"id":"multi-87","t":"multi","seq":"87","kp":"公司企业文化","d":"中","q":"员工月度绩效考评结果直接影响其年度绩效考评结果和评优评先工作，同时间接影响其等工作。","a":"ABC","opts":[{"k":"A","v":"培训"},{"k":"B","v":"岗位轮换"},{"k":"C","v":"竞聘选拔"},{"k":"D","v":"日常检修"}]},{"id":"tf-95","t":"tf","seq":"95","kp":"公司企业文化","d":"中","q":"员工应严格按照公司考勤规定出勤，不迟到、不早退、不旷工。","a":"T"},{"id":"tf-96","t":"tf","seq":"96","kp":"公司企业文化","d":"中","q":"工作时间不做与本职工作无关的事情，严禁炒股票、玩游戏、看闲杂书报、聊天等。","a":"T"},{"id":"tf-97","t":"tf","seq":"97","kp":"公司企业文化","d":"中","q":"员工上岗期间应穿着公司指定工装,正确佩戴员工卡，可以将员工卡转借、转让或冒用他人员工卡。","a":"F"},{"id":"tf-98","t":"tf","seq":"98","kp":"公司企业文化","d":"中","q":"注意仪容仪表，工作期间可化淡妆，不浓妆艳抹；指甲不宜过长，不得涂有色指甲油。","a":"T"},{"id":"tf-99","t":"tf","seq":"99","kp":"公司企业文化","d":"中","q":"员工佩戴饰物要得体，不戴夸张饰物、不戴有色眼镜。","a":"T"},{"id":"tf-100","t":"tf","seq":"100","kp":"公司企业文化","d":"中","q":"电话接听及时，铃响不超过五声。","a":"F"},{"id":"tf-101","t":"tf","seq":"101","kp":"公司企业文化","d":"中","q":"工作时间应避免或减少接打私人电话，偶尔可以使用办公电话拨打私人电话。","a":"F"},{"id":"tf-102","t":"tf","seq":"102","kp":"公司企业文化","d":"中","q":"遵守组织纪律，听从指挥，服从安排，可以越级汇报工作。","a":"F"},{"id":"tf-103","t":"tf","seq":"103","kp":"公司企业文化","d":"中","q":"不得在分公司外的经济实体、社会团体等单位中兼职，不得利用分公司设备、资源私自承接外单位业务。","a":"T"},{"id":"single-283","t":"single","seq":"283","kp":"安全生产奖惩办法","d":"中","q":"安全奖惩应坚持的原则。","a":"D","opts":[{"k":"A","v":"切实可行"},{"k":"B","v":"公平"},{"k":"C","v":"公正"},{"k":"D","v":"思想精神奖励同济手段相给合"}]},{"id":"single-284","t":"single","seq":"284","kp":"安全生产奖惩办法","d":"中","q":"按照公司年度工作统一安排，开展分公司安全生产年度评优评先工作。","a":"C","opts":[{"k":"A","v":"人力资源部"},{"k":"B","v":"安委会"},{"k":"C","v":"安全技术部"},{"k":"D","v":"综合维修部"}]},{"id":"single-285","t":"single","seq":"285","kp":"安全生产奖惩办法","d":"中","q":"负责按照事故（事件）调查处理通报，对员工安全奖惩结果予以经济兑现及相应的行政处分。","a":"A","opts":[{"k":"A","v":"人力资源部"},{"k":"B","v":"安委会"},{"k":"C","v":"安全技术部"},{"k":"D","v":"综合维修部"}]},{"id":"single-286","t":"single","seq":"286","kp":"安全生产奖惩办法","d":"中","q":"安全生产先进班组（车站）：授予“安全生产先进班组”称号，给予班组（车站）元。","a":"D","opts":[{"k":"A","v":"5000"},{"k":"B","v":"4000"},{"k":"C","v":"3000"},{"k":"D","v":"2000"}]},{"id":"single-287","t":"single","seq":"287","kp":"安全生产奖惩办法","d":"中","q":"发现重大安全隐患，有效避免或防止重大及以上事故发生的，授予安全贡献一等奖证书，给予元及以上奖励，并通报表扬。","a":"D","opts":[{"k":"A","v":"5000"},{"k":"B","v":"4000"},{"k":"C","v":"3000"},{"k":"D","v":"2000"}]},{"id":"single-288","t":"single","seq":"288","kp":"安全生产奖惩办法","d":"中","q":"安全先进集体及个人：“安全生产先进集体”、“安全生产先进个人”的评选工作，每年次，由安全技术部负责牵头落实，采取逐级申报的形式。","a":"A","opts":[{"k":"A","v":"一"},{"k":"B","v":"二"},{"k":"C","v":"三"},{"k":"D","v":"四"}]},{"id":"single-289","t":"single","seq":"289","kp":"安全生产奖惩办法","d":"中","q":"火灾事故的定性、定责以的调查处理意见为准，根据事故造成的人员伤亡、直 接经济损失情况等，比照生产安全事故的相应等级进行处理问责。","a":"A","opts":[{"k":"A","v":"公安消防部门"},{"k":"B","v":"医院急诊部门"},{"k":"C","v":"交通应急部门"},{"k":"D","v":"学校教育部门"}]},{"id":"single-290","t":"single","seq":"290","kp":"安全生产奖惩办法","d":"中","q":"处罚对象对处罚结果有异议的，个工作日内可以向分公司工会书面提出申诉，分公司工会 会同安委会办公室调查处理。","a":"C","opts":[{"k":"A","v":"1"},{"k":"B","v":"2"},{"k":"C","v":"3"},{"k":"D","v":"4"}]},{"id":"single-291","t":"single","seq":"291","kp":"安全生产奖惩办法","d":"中","q":"安全生产委员会负责分公司安全奖惩结果的","a":"B","opts":[{"k":"A","v":"通报"},{"k":"B","v":"最终裁定"},{"k":"C","v":"公示"},{"k":"D","v":"最终解释"}]},{"id":"single-292","t":"single","seq":"292","kp":"安全生产奖惩办法","d":"中","q":"负责按照公司年度工作统一安排，开展分公司安全生产年度评优评先工作的是","a":"A","opts":[{"k":"A","v":"安全生产委员会办公室"},{"k":"B","v":"安全生产委员会"},{"k":"C","v":"人力资源部"},{"k":"D","v":"分公司工会"}]},{"id":"single-293","t":"single","seq":"293","kp":"安全生产奖惩办法","d":"中","q":"安全生产先进车间：授予“安全生产先进车间”称号，给予车间    元奖励。","a":"B","opts":[{"k":"A","v":"5000"},{"k":"B","v":"3000"},{"k":"C","v":"2000"},{"k":"D","v":"1000"}]},{"id":"single-294","t":"single","seq":"294","kp":"安全生产奖惩办法","d":"中","q":"危险作业、动火和用电作业未办理审批手续或未落实防护措施，负责人罚款","a":"B","opts":[{"k":"A","v":"100元"},{"k":"B","v":"200元"},{"k":"C","v":"300元"},{"k":"D","v":"400元"}]},{"id":"single-295","t":"single","seq":"295","kp":"安全生产奖惩办法","d":"中","q":"未按规定对安全检测工具、绝缘类特种劳动防护用品进行检测，且违规使用的,负责人罚款","a":"A","opts":[{"k":"A","v":"100元"},{"k":"B","v":"200元"},{"k":"C","v":"300元"},{"k":"D","v":"400元"}]},{"id":"single-296","t":"single","seq":"296","kp":"安全生产奖惩办法","d":"中","q":"人力资源部根据安全事故（事件）的定性，对进行处理","a":"D","opts":[{"k":"A","v":"主要责任人"},{"k":"B","v":"次要责任人"},{"k":"C","v":"相关责任人"},{"k":"D","v":"一定责任人"}]},{"id":"single-297","t":"single","seq":"297","kp":"安全生产奖惩办法","d":"中","q":"在一个月内违章违纪超过3次或一年内违章违纪超过次的员工，应重新进行安全教育培训，并视其态度和违章违纪的性质，给予相应行政处分。培训合格后，方能上岗","a":"B","opts":[{"k":"A","v":"5"},{"k":"B","v":"6 .C.9 D 12"}]},{"id":"single-298","t":"single","seq":"298","kp":"安全生产奖惩办法","d":"中","q":"交通安全事故等级按执行。","a":"A","opts":[{"k":"A","v":"公安部关于修订道路交通事故等级划分标准的通知"},{"k":"B","v":"安全奖惩管理办法"},{"k":"C","v":"中华人民共和国宪法"},{"k":"D","v":"中华人民共和国道路交通安全法"}]},{"id":"single-299","t":"single","seq":"299","kp":"安全生产奖惩办法","d":"中","q":"安全管理部与各部门不定期开展安全检查，发现违章违纪的行为出具《安全隐患（问题整改）通知单》，整改。","a":"B","opts":[{"k":"A","v":"责令"},{"k":"B","v":"限期"},{"k":"C","v":"马上"},{"k":"D","v":"必须"}]},{"id":"single-300","t":"single","seq":"300","kp":"安全生产奖惩办法","d":"中","q":"发生一般事件A类，视情节给予相应责任者900元～1500元经济处罚。","a":"D","opts":[{"k":"A","v":"全部责任者"},{"k":"B","v":"主要责任者"},{"k":"C","v":"同等责任者"},{"k":"D","v":"次要责任者"}]},{"id":"single-301","t":"single","seq":"301","kp":"安全生产奖惩办法","d":"中","q":"发生一般事件B类，视情节给予相应责任者200元～600元经济处罚。","a":"B","opts":[{"k":"A","v":"主要责任者"},{"k":"B","v":"一定责任者"},{"k":"C","v":"全部责任者"},{"k":"D","v":"次要责任者"}]},{"id":"single-302","t":"single","seq":"302","kp":"安全生产奖惩办法","d":"中","q":"为鼓励分公司各级集体和员工在的积极性，发挥优秀集体和员工的带头作用，对在安全工作中表现突出和有优秀事迹的集体和员工给予奖励。","a":"C","opts":[{"k":"A","v":"日常工作中"},{"k":"B","v":"质量工作中"},{"k":"C","v":"安全工作中"},{"k":"D","v":"团队管理工作中"}]},{"id":"single-303","t":"single","seq":"303","kp":"安全生产奖惩办法","d":"中","q":"安全处罚分和经济处罚；","a":"B","opts":[{"k":"A","v":"规则处罚"},{"k":"B","v":"行政处分"},{"k":"C","v":"行政处罚"},{"k":"D","v":"安全法处罚"}]},{"id":"single-304","t":"single","seq":"304","kp":"安全生产奖惩办法","d":"中","q":"员工在一起事故（事件）中同时承担两个或以上责任岗位的，按照考核，不重复考核。","a":"A","opts":[{"k":"A","v":"就高原则"},{"k":"B","v":"就低原则"},{"k":"C","v":"平均原则"},{"k":"D","v":"叠加原则"}]},{"id":"single-305","t":"single","seq":"305","kp":"安全生产奖惩办法","d":"中","q":"安全生产先进个人产生比例，按编制人数的产生，但总数不少于部门、车间的数量之和。","a":"B","opts":[{"k":"A","v":"1%"},{"k":"B","v":"1.5%"},{"k":"C","v":"2%"},{"k":"D","v":"2.5%"}]},{"id":"single-306","t":"single","seq":"306","kp":"安全生产奖惩办法","d":"中","q":"根据安全事故（事件）的定性，对相关责任人进行处理。","a":"C","opts":[{"k":"A","v":"综合部"},{"k":"B","v":"企业管理部"},{"k":"C","v":"人力资源部"},{"k":"D","v":"分公司"}]},{"id":"single-307","t":"single","seq":"307","kp":"安全生产奖惩办法","d":"中","q":"安全生产先进部门：授予“安全生产先进部门”称号，给予部门元奖励；。","a":"C","opts":[{"k":"A","v":"3000"},{"k":"B","v":"4000"},{"k":"C","v":"5000"},{"k":"D","v":"6000"}]},{"id":"single-308","t":"single","seq":"308","kp":"安全生产奖惩办法","d":"中","q":"专项安全奖：根据需要奖励的具体情况，由安全管理部或其他牵头部门专项请示分公司安委会，决定是否发放。","a":"B","opts":[{"k":"A","v":"安全部"},{"k":"B","v":"分公司安委会"},{"k":"C","v":"总公司安委会"},{"k":"D","v":"总经理办公会"}]},{"id":"single-309","t":"single","seq":"309","kp":"安全生产奖惩办法","d":"中","q":"安全奖惩应坚持思想精神奖励同相给合的原则。","a":"D","opts":[{"k":"A","v":"法律手段"},{"k":"B","v":"奖惩"},{"k":"C","v":"检查"},{"k":"D","v":"经济手段"}]},{"id":"single-310","t":"single","seq":"310","kp":"安全生产奖惩办法","d":"中","q":"“安全生产先进集体”、“安全生产先进个人”的评选工作，每年一次，由（）负责牵头落实，采取逐级申报的形式","a":"C","opts":[{"k":"A","v":"综合维修部"},{"k":"B","v":"人力资源部"},{"k":"C","v":"安全管理部D.安委会"}]},{"id":"multi-88","t":"multi","seq":"88","kp":"安全生产奖惩办法","d":"中","q":"安全奖惩本着实事求是、严而有度、的原则。","a":"ABCD","opts":[{"k":"A","v":"切实可行"},{"k":"B","v":"公平"},{"k":"C","v":"公正"},{"k":"D","v":"公开"}]},{"id":"multi-89","t":"multi","seq":"89","kp":"安全生产奖惩办法","d":"中","q":"在处罚上，根据违章违纪的情节、，实行以思想教育为主，经济处罚和行政处分相结合的原则。","a":"CD","opts":[{"k":"A","v":"事故大小"},{"k":"B","v":"事故原因"},{"k":"C","v":"事故性质"},{"k":"D","v":"事故责任"}]},{"id":"multi-90","t":"multi","seq":"90","kp":"安全生产奖惩办法","d":"中","q":"安全奖励种类有：。","a":"ABCD","opts":[{"k":"A","v":"安全生产先进集体"},{"k":"B","v":"安全生产先进个人"},{"k":"C","v":"安全贡献奖"},{"k":"D","v":"专项安全奖。"}]},{"id":"multi-91","t":"multi","seq":"91","kp":"安全生产奖惩办法","d":"中","q":"“安全生产先进集体”称号，包括。","a":"ABC","opts":[{"k":"A","v":"“安全生产先进部门”"},{"k":"B","v":"“安全生产先进车间”"},{"k":"C","v":"“安全生产先进班组”"},{"k":"D","v":"“安全生产先进小组”"}]},{"id":"multi-92","t":"multi","seq":"92","kp":"安全生产奖惩办法","d":"中","q":"授予安全贡献三等奖证书，给予 500 元～1000 元奖励，并通报表扬的情形。","a":"ABCD","opts":[{"k":"A","v":"发现并有效防止纵火、轨行区伤亡等事件的发生"},{"k":"B","v":"发现并有效防止恶意破坏重要设备系统事件的发生"},{"k":"C","v":"有效避免或防止上述之外的一般事故发生的"},{"k":"D","v":"在各类突发性事件抢险中做出突出贡献，有效减轻灾情、减少经济损失的"}]},{"id":"multi-93","t":"multi","seq":"93","kp":"安全生产奖惩办法","d":"中","q":"安全处罚的种类","a":"ABCD","opts":[{"k":"A","v":"通报批评"},{"k":"B","v":"行政处分"},{"k":"C","v":"解除劳动合同"},{"k":"D","v":"经济处罚"}]},{"id":"multi-94","t":"multi","seq":"94","kp":"安全生产奖惩办法","d":"中","q":"安全生产委员会主要负责","a":"AB","opts":[{"k":"A","v":"负责分公司安全奖惩结果的最终裁定"},{"k":"B","v":"负责监督、评估分公司各安全奖惩项目的具体实施。"},{"k":"C","v":"负责上报各周期部门内安全奖惩情况"},{"k":"D","v":"负责提报部门安全生产评优评先申报材料"}]},{"id":"multi-95","t":"multi","seq":"95","kp":"安全生产奖惩办法","d":"中","q":"发生一般事件 B 类，对全部责任者、主要责任者、同等责任者，视情节给予，且给予相应责任者 1500 元～2000 元的经济处罚。","a":"ABC","opts":[{"k":"A","v":"解除劳动合同"},{"k":"B","v":"撤职"},{"k":"C","v":"降级"},{"k":"D","v":"通报批评"}]},{"id":"multi-96","t":"multi","seq":"96","kp":"安全生产奖惩办法","d":"中","q":"安全处罚的原则有哪些","a":"AB","opts":[{"k":"A","v":"安全处罚实行以责论罚的原则"},{"k":"B","v":"安全处罚实行行政处分与经济处罚相结合的原则"},{"k":"C","v":"安全处罚实行一人做事一人当的原则"},{"k":"D","v":"安全处罚实行一罚到底的原则"}]},{"id":"tf-104","t":"tf","seq":"104","kp":"安全生产奖惩办法","d":"中","q":"分公司安全生产委员会（以下简称安委会）负责分公司安全奖惩结果的最终裁定，负责监督、评估分公司各安全奖惩项目的具体实施。","a":"T"},{"id":"tf-105","t":"tf","seq":"105","kp":"安全生产奖惩办法","d":"中","q":"分公司安全生产委员会（以下简称安委会）负责对各部门申报的防止事故奖励情况进行审核。","a":"F"},{"id":"tf-106","t":"tf","seq":"106","kp":"安全生产奖惩办法","d":"中","q":"分公司安全生产委员会办公室（安全技术部）， 负责组织开展分公司安全奖惩日常工作。","a":"T"},{"id":"tf-107","t":"tf","seq":"107","kp":"安全生产奖惩办法","d":"中","q":"分公司工会受理各部门和员工对安全奖惩提出的申诉，会同安委会办公室对申诉情况进行调查处理。","a":"T"},{"id":"tf-108","t":"tf","seq":"108","kp":"安全生产奖惩办法","d":"中","q":"为鼓励分公司各级集体和员工在安全工作中的积极性，发挥优秀集体和员工的带头作用，对在安全工作中表现突出和有优秀事迹的集体和员工给予奖励。","a":"T"},{"id":"tf-109","t":"tf","seq":"109","kp":"安全生产奖惩办法","d":"中","q":"年度内积极参与各项安全工作，坚持工作原则，工作中敢说、敢管、敢于指正违章指挥、违章作业等不良行为，不怕打击报复，制止违章违纪经评比成绩优秀的员工可评为安全生产先进个人。","a":"T"},{"id":"tf-110","t":"tf","seq":"110","kp":"安全生产奖惩办法","d":"中","q":"安全生产先进个人产生比例，按编制人数的 1%产生，但总数不少于部门、车间的数量之和。","a":"F"},{"id":"tf-111","t":"tf","seq":"111","kp":"安全生产奖惩办法","d":"中","q":"在日常生产工作中，对生产安全工作有突出贡献或事迹优秀的员工，给予奖励。","a":"T"},{"id":"tf-112","t":"tf","seq":"112","kp":"安全生产奖惩办法","d":"中","q":"发现并有效防止恶意破坏重要设备系统事件的发生，授予安全贡献三等奖证书，给予 500 元～1000 元奖励，并通报表扬。","a":"T"},{"id":"single-311","t":"single","seq":"311","kp":"安全生产奖惩办法","d":"中","q":"在处罚上，根据违章违纪的情节、事故(事件)性质和事故(事件)责任，实行以思想教育为主，经济处罚和相结合的原则。(  )","a":"D","opts":[{"k":"A","v":"绩效考核"},{"k":"B","v":"批评"},{"k":"C","v":"教育"},{"k":"D","v":"行政处分"}]},{"id":"single-312","t":"single","seq":"312","kp":"安全生产奖惩办法","d":"中","q":"会负责分公司安全奖惩结果的最终裁定。(  )","a":"C","opts":[{"k":"A","v":"人力资源部"},{"k":"B","v":"安全生产委员会办公室"},{"k":"C","v":"安全生产委员"},{"k":"D","v":"分公司工会"}]},{"id":"single-313","t":"single","seq":"313","kp":"安全生产奖惩办法","d":"中","q":"安全生产委员会办公室设立在","a":"B","opts":[{"k":"A","v":"企业管理部"},{"k":"B","v":"安全管理部"},{"k":"C","v":"人资部"},{"k":"D","v":"综合部"}]},{"id":"single-314","t":"single","seq":"314","kp":"安全生产奖惩办法","d":"中","q":"根据安全事故（事件）的定性，对相关责任人进行处理的部门是","a":"C","opts":[{"k":"A","v":"安全生产委员会办公室"},{"k":"B","v":"安全生产委员会"},{"k":"C","v":"人力资源部"},{"k":"D","v":"分公司工会"}]},{"id":"single-315","t":"single","seq":"315","kp":"安全生产奖惩办法","d":"中","q":"负责对分公司安全奖惩工作进行监督的是","a":"D","opts":[{"k":"A","v":"安全生产委员会办公室"},{"k":"B","v":"安全生产委员会"},{"k":"C","v":"人力资源部"},{"k":"D","v":"分公司工会"}]},{"id":"single-316","t":"single","seq":"316","kp":"安全生产奖惩办法","d":"中","q":"分公司工会受理各部门和员工对安全奖惩提出的申诉，会同    对申诉情况进行调查处理。","a":"A","opts":[{"k":"A","v":"安全生产委员会办公室"},{"k":"B","v":"安全生产委员会"},{"k":"C","v":"人力资源部"},{"k":"D","v":"各部门"}]},{"id":"single-317","t":"single","seq":"317","kp":"安全生产奖惩办法","d":"中","q":"分公司内的惩处种类不包括","a":"D","opts":[{"k":"A","v":"通报批评"},{"k":"B","v":"行政处分"},{"k":"C","v":"解除劳动合同"},{"k":"D","v":"刑事处分"}]},{"id":"single-318","t":"single","seq":"318","kp":"安全生产奖惩办法","d":"中","q":"安全生产先进班组（车站）：授予“安全生产先进班组”称号，给予班组（车站）    元奖励。","a":"C","opts":[{"k":"A","v":"5000"},{"k":"B","v":"3000"},{"k":"C","v":"2000"},{"k":"D","v":"1000"}]},{"id":"single-319","t":"single","seq":"319","kp":"安全生产奖惩办法","d":"中","q":"安全生产先进集体的产生比例，安全生产先进部门按照分公司架构设置数目为    的比例产生。","a":"C","opts":[{"k":"A","v":"40%"},{"k":"B","v":"30%"},{"k":"C","v":"20%"},{"k":"D","v":"10%"}]},{"id":"single-320","t":"single","seq":"320","kp":"安全生产奖惩办法","d":"中","q":"安全生产先进集体的产生比例，安全生产先进班组按    的比例产生。","a":"D","opts":[{"k":"A","v":"40%"},{"k":"B","v":"30%"},{"k":"C","v":"20%"},{"k":"D","v":"10%"}]},{"id":"single-321","t":"single","seq":"321","kp":"安全生产奖惩办法","d":"中","q":"发现重大安全隐患并有效防止生产安全事故的发生，经评比成绩优秀的员工，或安全目标达标、安全考核评比优秀的部门负责人，授予“安全生产先进个人”称号，给予    元奖励。","a":"A","opts":[{"k":"A","v":"1000"},{"k":"B","v":"2000"},{"k":"C","v":"3000"},{"k":"D","v":"4000"}]},{"id":"single-322","t":"single","seq":"322","kp":"安全生产奖惩办法","d":"中","q":"发现重大安全隐患，有效避免或防止重大及以上事故发生的，授予安全贡献一等奖证书，给予    奖励，并通报表扬。","a":"B","opts":[{"k":"A","v":"100元～500元"},{"k":"B","v":"500元～1000元"},{"k":"C","v":"1000元～2000元"},{"k":"D","v":"2000元及以上"}]},{"id":"single-323","t":"single","seq":"323","kp":"安全生产奖惩办法","d":"中","q":"有效避免或防止较大事故发生的，授予安全贡献二等奖证书，给予    奖励，并通报表扬。","a":"C","opts":[{"k":"A","v":"100元～500元"},{"k":"B","v":"500元～1000元"},{"k":"C","v":"1000元～2000元"},{"k":"D","v":"2000元及以上"}]},{"id":"single-324","t":"single","seq":"324","kp":"安全生产奖惩办法","d":"中","q":"一般事故及以上事故，按事故调查组的结论和有关部门的处理意见对有关责任人员进行。","a":"B","opts":[{"k":"A","v":"公司"},{"k":"B","v":"政府"},{"k":"C","v":"公安"},{"k":"D","v":"部门"}]},{"id":"single-325","t":"single","seq":"325","kp":"安全生产奖惩办法","d":"中","q":"安全先进集体及个人：“安全生产先进集体”、“安全生产先进个人”的评选工作，每年    ，由安全管理部负责牵头落实，采取逐级申报的形式。","a":"A","opts":[{"k":"A","v":"一次"},{"k":"B","v":"两次"},{"k":"C","v":"三次"},{"k":"D","v":"四次"}]},{"id":"single-326","t":"single","seq":"326","kp":"安全生产奖惩办法","d":"中","q":"凡符合奖励条件者，由部门、车间填写《分公司安全生产先进集体申报表》或《分公司安全生产先进个人申报表》，并提供相关材料，经部门负责人确认并加盖公章后，报","a":"A","opts":[{"k":"A","v":"安全生产委员会办公室"},{"k":"B","v":"安全生产委员会"},{"k":"C","v":"人力资源部"},{"k":"D","v":"分公司工会"}]},{"id":"single-327","t":"single","seq":"327","kp":"安全生产奖惩办法","d":"中","q":"安全贡献奖：在日常生产工作中，出现符合安全贡献奖及其他值得表彰的先进事迹，所在部门应在该行为定性后    个工作日内向安委会办公室提交《运营分公司安全贡献奖申报表》，并提供相关材料，申报表应经部门负责人审核并加盖公章。","a":"C","opts":[{"k":"A","v":"3"},{"k":"B","v":"4"},{"k":"C","v":"5"},{"k":"D","v":"6"}]},{"id":"single-328","t":"single","seq":"328","kp":"安全生产奖惩办法","d":"中","q":"安委会办公室负责进行审查，报分公司    审批后实施。","a":"B","opts":[{"k":"A","v":"安全生产委员会办公室"},{"k":"B","v":"安全生产委员会"},{"k":"C","v":"人力资源部"},{"k":"D","v":"分公司工会"}]},{"id":"single-329","t":"single","seq":"329","kp":"安全生产奖惩办法","d":"中","q":"安全奖励由    根据安委会审批结果办理相关程序，安全奖励列入工资范畴。","a":"B","opts":[{"k":"A","v":"安全生产委员会办公室"},{"k":"B","v":"安全管理部"},{"k":"C","v":"人力资源部"},{"k":"D","v":"分公司工会"}]},{"id":"single-330","t":"single","seq":"330","kp":"安全生产奖惩办法","d":"中","q":"处罚对象对处罚结果有异议的，    工作日内可以向分公司工会书面提出申诉，分公司工会会同安委会办公室调查处理。","a":"C","opts":[{"k":"A","v":"一个"},{"k":"B","v":"两个"},{"k":"C","v":"三个"},{"k":"D","v":"四个"}]},{"id":"multi-97","t":"multi","seq":"97","kp":"安全生产奖惩办法","d":"中","q":"安全奖惩的原则是","a":"ABCD","opts":[{"k":"A","v":"实事求是"},{"k":"B","v":"严而有度"},{"k":"C","v":"切实可行"},{"k":"D","v":"公平、公正、公开"}]},{"id":"multi-98","t":"multi","seq":"98","kp":"安全生产奖惩办法","d":"中","q":"安全生产委员会办公室（安全管理部）负责","a":"ABC","opts":[{"k":"A","v":"组织开展分公司安全奖惩日常工作。"},{"k":"B","v":"对各部门申报的防止事故奖励情况进行审核。"},{"k":"C","v":"根据安全事件奖惩的具体情况，向安委会提供考核依据和建议。"},{"k":"D","v":"监督、评估分公司各安全奖惩项目的具体实施。"}]},{"id":"multi-99","t":"multi","seq":"99","kp":"安全生产奖惩办法","d":"中","q":"各部门负责","a":"ABD","opts":[{"k":"A","v":"制订部门内部安全奖惩细则，提交安委办备案。"},{"k":"B","v":"开展本部门内部安全奖惩工作。"},{"k":"C","v":"根据安全事件奖惩的具体情况，向安委会提供考核依据和建议。"},{"k":"D","v":"对本部门的安全管理工作进行自评。"}]},{"id":"multi-100","t":"multi","seq":"100","kp":"安全生产奖惩办法","d":"中","q":"各部门对部门内部安全奖惩引起的申诉，据实向     提供考核依据。","a":"BD","opts":[{"k":"A","v":"安全生产委员会办公室"},{"k":"B","v":"分公司工会"},{"k":"C","v":"安全生产委员会"},{"k":"D","v":"安全管理部"}]},{"id":"multi-101","t":"multi","seq":"101","kp":"安全生产奖惩办法","d":"中","q":"分公司内的行政处分种类有","a":"BCD","opts":[{"k":"A","v":"解除劳动合同"},{"k":"B","v":"记过、记大过"},{"k":"C","v":"降级、撤职处分"},{"k":"D","v":"警告"}]},{"id":"multi-102","t":"multi","seq":"102","kp":"安全生产奖惩办法","d":"中","q":"安全处罚的原则","a":"ABC","opts":[{"k":"A","v":"实行以责论罚的原则"},{"k":"B","v":"实行行政处分与经济处罚相结合的原则"},{"k":"C","v":"实行事故责任部门处罚和事故责任人处罚并罚制原则"},{"k":"D","v":"在处罚上，根据违章违纪的情节、事故(事件)性质和事故(事件)责任，实行以思想教育为主，经济处罚和行政处分相结合的原则。"}]},{"id":"multi-103","t":"multi","seq":"103","kp":"安全生产奖惩办法","d":"中","q":"发生一般事件C类，对事件有关责任人处理如下","a":"BC","opts":[{"k":"A","v":"全部责任、主要责任、同等责任者视情节给予相应责任者1000元～1500元的经济处罚。"},{"k":"B","v":"视情节次要责任者给予相应责任者200元～400元经济处罚。"},{"k":"C","v":"一定责任人给予相应责任者100元～200元经济处罚。"}]},{"id":"multi-104","t":"multi","seq":"104","kp":"安全生产奖惩办法","d":"中","q":"发生一般事件B类，对事件有关责任人处理如下","a":"AC","opts":[{"k":"A","v":"全部责任、主要责任、同等责任者视情节给予相应责任者1000元～1500元的经济处罚。"},{"k":"B","v":"次要责任视情节给予相应责任者900元～1500元经济处罚。"},{"k":"C","v":"一定责任者，视情节给予相应责任者200元～600元经济处罚。"}]},{"id":"multi-105","t":"multi","seq":"105","kp":"安全生产奖惩办法","d":"中","q":"发生一般事件A类，对事件有关责任人员的处理如下","a":"ABC","opts":[{"k":"A","v":"全部责任、主要责任者、同等责任者，视情节给予相应责任者1500元～2000元的经济处罚。"},{"k":"B","v":"次要责任视情节给予相应责任者900元～1500元经济处罚。"},{"k":"C","v":"一定责任者，视情节给予相应责任者300元～900元经济处罚"}]},{"id":"tf-113","t":"tf","seq":"113","kp":"安全生产奖惩办法","d":"中","q":"在奖励上，坚持精神奖励与物质奖励相结合，以物质（精神）奖励为主，坚持按安全责任大小、安全业绩高低进行奖励的原则。","a":"F"},{"id":"tf-114","t":"tf","seq":"114","kp":"安全生产奖惩办法","d":"中","q":"《安全奖惩管理办法》适用于分公司所有在职员工的安全奖惩。","a":"T"},{"id":"tf-115","t":"tf","seq":"115","kp":"安全生产奖惩办法","d":"中","q":"安全奖惩管理办法适用于轨道公司所有在职员工的安全奖惩。","a":"F"},{"id":"tf-116","t":"tf","seq":"116","kp":"安全生产奖惩办法","d":"中","q":"发现并有效防止恶意破坏重要设备系统事件的发生，授予安全贡献一等奖证书，给予2000元及以上奖励，并通报表扬。","a":"F"},{"id":"tf-117","t":"tf","seq":"117","kp":"安全生产奖惩办法","d":"中","q":"安全奖励，由安全管理部根据安委会审批结果办理相关程序，安全奖励不列入工资范畴。","a":"F"},{"id":"tf-118","t":"tf","seq":"118","kp":"安全生产奖惩办法","d":"中","q":"在一个月内违章违纪超过3次或一年内违章违纪超过10次的员工，应重新进行安全教育培训，并视其态度和违章违纪的性质，给予相应行政处分。     7.发生一般事件A类，全部责任、主要责任者、同等责任者，视情节给予相应责任者1500元～2000元的经济处罚。                                  （√ ）","a":"F"},{"id":"tf-119","t":"tf","seq":"119","kp":"安全生产奖惩办法","d":"中","q":"员工在一起事故（事件）中同时承担两个或以上责任岗位的，对所承担的所有岗位进行考核。","a":"F"},{"id":"tf-120","t":"tf","seq":"120","kp":"安全生产奖惩办法","d":"中","q":"处罚对象拒不在处罚通知单签字，且未在五个工作日内申述的，视为处罚生效。","a":"F"},{"id":"tf-121","t":"tf","seq":"121","kp":"安全生产奖惩办法","d":"中","q":"凡在工作或执行职务中违反安全生产方面的各种规程、规章、制度、纪律或在工作中未严格按标准化作业，其后果未构成安全事故（事件）的均视为违章违纪。","a":"T"},{"id":"single-331","t":"single","seq":"331","kp":"安全生产奖惩办法","d":"中","q":"发生火灾应拨打什么号码","a":"A","opts":[{"k":"A","v":"119"},{"k":"B","v":"110"},{"k":"C","v":"120"},{"k":"D","v":"122"}]},{"id":"single-332","t":"single","seq":"332","kp":"安全生产奖惩办法","d":"中","q":"在处罚上，根据违章违纪的情节、事故(事件)性质和事故(事件)责任，实行以为主，经济处罚和行政处分相结合的原则。","a":"A","opts":[{"k":"A","v":"思想教育"},{"k":"B","v":"通报批评"},{"k":"C","v":"警告"}]},{"id":"single-333","t":"single","seq":"333","kp":"安全生产奖惩办法","d":"中","q":"安全生产先进集体的产生比例，安全生产先进部门、安全生产先进分别按照分公司架构设置数目20%比例产生，安全生产先进班组按的比例产生","a":"A","opts":[{"k":"A","v":"10%"},{"k":"B","v":"20%"},{"k":"C","v":"30%"},{"k":"D","v":"40%"}]},{"id":"single-334","t":"single","seq":"334","kp":"安全生产奖惩办法","d":"中","q":"在奖励上，坚持精神奖励与物质奖励相结合，以为主，坚持按安全责任大小、安全业绩高低进行奖励的原则。","a":"A","opts":[{"k":"A","v":"精神奖励"},{"k":"B","v":"物质奖励"},{"k":"C","v":"精神物质奖励"},{"k":"D","v":"奖状等手段"}]},{"id":"single-335","t":"single","seq":"335","kp":"安全生产奖惩办法","d":"中","q":"在给予行政处分的同时，可以给予一定的经济处罚。经济处罚由安全管理部报分公司主管领导批准后向当事部门发出《安全违章（事故/事件）缴款通知书》（见附录D），当事部门收到缴款通知书后，督促当事人在个工作日内完成缴交工作，并将财务部确认的回执返还安全管理部归档。","a":"C","opts":[{"k":"A","v":"三"},{"k":"B","v":"五"},{"k":"C","v":"七"},{"k":"D","v":"九"}]},{"id":"single-336","t":"single","seq":"336","kp":"安全生产奖惩办法","d":"中","q":"员工在一起事故（事件）中同时承担个或以上责任岗位的，按照就高原则考核，不重复考核","a":"A","opts":[{"k":"A","v":"两"},{"k":"B","v":"三"},{"k":"C","v":"四"},{"k":"D","v":"五"}]},{"id":"single-337","t":"single","seq":"337","kp":"安全生产奖惩办法","d":"中","q":"对单位的违章违纪处罚，受处罚单位应在个工作日内提供责任者的名单。逾期，对单位负责人进行处罚。","a":"A","opts":[{"k":"A","v":"五"},{"k":"B","v":"七"},{"k":"C","v":"九"},{"k":"D","v":"三"}]},{"id":"single-338","t":"single","seq":"338","kp":"安全生产奖惩办法","d":"中","q":"员工安全奖由安全管理部编制实施方案，报批准后实施。","a":"D","opts":[{"k":"A","v":"人力资源部"},{"k":"B","v":"综合部"},{"k":"C","v":"工会"},{"k":"D","v":"安委会"}]},{"id":"single-339","t":"single","seq":"339","kp":"安全生产奖惩办法","d":"中","q":"专项安全奖根据需要奖励的具体情况，由安全管理部或其他牵头部门专项请示决定是否发放","a":"A","opts":[{"k":"A","v":"分公司安委会"},{"k":"B","v":"分公司工会"},{"k":"C","v":"人力资源部"},{"k":"D","v":"安全管理部"}]},{"id":"single-340","t":"single","seq":"340","kp":"安全生产奖惩办法","d":"中","q":"安全奖励种类有：安全生产先进集体、安全生产先进个人、、专项安全奖。","a":"A","opts":[{"k":"A","v":"安全贡献奖"},{"k":"B","v":"安全作业奖"},{"k":"C","v":"安全先进奖"},{"k":"D","v":"安全专利奖"}]},{"id":"single-341","t":"single","seq":"341","kp":"安全生产奖惩办法","d":"中","q":"负责上报各周期部门内、安全生产事故（事件）情况及安全目标实现情况等信息","a":"B","opts":[{"k":"A","v":"安全管理办法"},{"k":"B","v":"安全奖惩情况"},{"k":"C","v":"安全奖励情况"},{"k":"D","v":"安全先进事迹"}]},{"id":"single-342","t":"single","seq":"342","kp":"安全生产奖惩办法","d":"中","q":"安全生产委员会办公室（安全管理部）按照公司（）工作统一安排，开展分公司安全生产评优评先工作","a":"A","opts":[{"k":"A","v":"年度"},{"k":"B","v":"季度"},{"k":"C","v":"月度"}]},{"id":"single-343","t":"single","seq":"343","kp":"安全生产奖惩办法","d":"中","q":"负责分公司安全奖惩结果的最终裁定","a":"C","opts":[{"k":"A","v":"分公司工会"},{"k":"B","v":"人力资源部"},{"k":"C","v":"安委会"},{"k":"D","v":"安全管理部"}]},{"id":"single-344","t":"single","seq":"344","kp":"安全生产奖惩办法","d":"中","q":"交通安全事故等级按《公安部关于修订道路交通事故等级划分标准的通知》执行。事故定性、定责以的调查处理意见为准，比照生产安全事故的相应等级进行处理问责","a":"C","opts":[{"k":"A","v":"分公司工会"},{"k":"B","v":"人力资源部"},{"k":"C","v":"公安交警"},{"k":"D","v":"安全管理部"}]},{"id":"single-345","t":"single","seq":"345","kp":"安全生产奖惩办法","d":"中","q":"安全生产先进车间：授予“安全生产先进车间”称号，给予车间3000元奖励；","a":"D","opts":[{"k":"A","v":"500"},{"k":"B","v":"1000"},{"k":"C","v":"2000"},{"k":"D","v":"3000"}]},{"id":"multi-106","t":"multi","seq":"106","kp":"安全生产奖惩办法","d":"中","q":"安全生产委员会办公室（安全管理部）主要负责","a":"ABC","opts":[{"k":"A","v":"负责组织开展分公司安全奖惩日常工作"},{"k":"B","v":"负责对各部门申报的防止事故奖励情况进行审核"},{"k":"C","v":"根据安全事件奖惩的具体情况，向安委会提供考核依据和建议"},{"k":"D","v":"负责监督、评估分公司各安全奖惩项目的具体实施。"}]},{"id":"multi-107","t":"multi","seq":"107","kp":"安全生产奖惩办法","d":"中","q":"分公司工会主要负责","a":"AB","opts":[{"k":"A","v":"负责对分公司安全奖惩工作进行监督"},{"k":"B","v":"受理各部门和员工对安全奖惩提出的申诉"},{"k":"C","v":"负责制订部门内部安全奖惩细则"},{"k":"D","v":"开展本部门内部安全奖惩工作"}]},{"id":"multi-108","t":"multi","seq":"108","kp":"安全生产奖惩办法","d":"中","q":"符合下列情形之一，授予安全贡献三等奖证书，给予500元～1000元奖励，并通报表扬：","a":"ABC","opts":[{"k":"A","v":"发现并有效防止纵火、轨行区伤亡等事件的发生"},{"k":"B","v":"发现并有效防止恶意破坏重要设备系统事件的发生"},{"k":"C","v":"有效避免或防止上述之外的一般事故发生的"},{"k":"D","v":"发生伤亡事故后，故意迟报、漏报、谎报或者隐瞒不报的"}]},{"id":"multi-109","t":"multi","seq":"109","kp":"安全生产奖惩办法","d":"中","q":"安全处罚分和（）；","a":"AB","opts":[{"k":"A","v":"行政处分"},{"k":"B","v":"经济处罚"},{"k":"C","v":"通报批评"},{"k":"D","v":"体罚"}]},{"id":"multi-110","t":"multi","seq":"110","kp":"安全生产奖惩办法","d":"中","q":"分公司内的惩处种类","a":"ABC","opts":[{"k":"A","v":"通报批评"},{"k":"B","v":"行政处分（警告、记过、记大过、降级、撤职处分）"},{"k":"C","v":"解除劳动合同"},{"k":"D","v":"经济处罚"}]},{"id":"tf-122","t":"tf","seq":"122","kp":"安全生产奖惩办法","d":"中","q":"安全奖惩本着实事求是、严而有度、切实可行、公平、公正、公开的原则","a":"T"},{"id":"tf-123","t":"tf","seq":"123","kp":"安全生产奖惩办法","d":"中","q":"安全奖惩应坚持思想精神奖励同经济手段相给合的原则","a":"T"},{"id":"tf-124","t":"tf","seq":"124","kp":"安全生产奖惩办法","d":"中","q":"安全生产委员会办公室（安全管理部）按照公司年度工作统一安排，开展分公司安全生产年度评优评先工作","a":"T"},{"id":"tf-125","t":"tf","seq":"125","kp":"安全生产奖惩办法","d":"中","q":"人力资源部根据安全事故（事件）的定性，对主要责任人进行处理","a":"F"},{"id":"tf-126","t":"tf","seq":"126","kp":"安全生产奖惩办法","d":"中","q":"安全处罚实行以责论罚的原则","a":"T"},{"id":"tf-127","t":"tf","seq":"127","kp":"安全生产奖惩办法","d":"中","q":"安全处罚分通报批评和经济处罚；","a":"F"},{"id":"tf-128","t":"tf","seq":"128","kp":"安全生产奖惩办法","d":"中","q":"发生一般事件A类对一定责任者，视情节给予相应责任者300元～900元经济处罚。","a":"T"},{"id":"tf-129","t":"tf","seq":"129","kp":"安全生产奖惩办法","d":"中","q":"运营生产发生安全事故（事件）的，采取处分和处罚分开进行，处分根据《员工奖惩管理办法》执行，处罚则视下列不同情况予以相应处理","a":"F"},{"id":"tf-130","t":"tf","seq":"130","kp":"安全生产奖惩办法","d":"中","q":"综治内保事件的定性、定责以公安或综合部的调查处理意见为准，由分公司安全生产委员会办公室（安全管理部）研究决定处理意见","a":"F"},{"id":"single-346","t":"single","seq":"346","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，下列属于密闭场所作业。","a":"D","opts":[{"k":"A","v":"西兆通车辆段自行车棚施工"},{"k":"B","v":"运用库库顶玻璃更换"},{"k":"C","v":"垃圾站卷帘门维修"},{"k":"D","v":"地下管道内维修作业"}]},{"id":"single-347","t":"single","seq":"347","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，员工通用安全行为中错误的为。","a":"D","opts":[{"k":"A","v":"一牢记：牢记“安全在我心中，我是本岗位安全生产第一责任人”的安全职责。"},{"k":"B","v":"二知晓：知晓“安全第一、预防为主、综合治理”；知晓在安全生产中的权利、义务。"},{"k":"C","v":"三不违：不违章指挥；不违规操作；不违反劳动和作业纪律。"},{"k":"D","v":"四不伤害：不伤害自已；不伤害他人；不被他人伤害；保护自已不受伤害。"}]},{"id":"single-348","t":"single","seq":"348","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，高空作业不适人群为。","a":"D","opts":[{"k":"A","v":"通过岗位考试的一线员工"},{"k":"B","v":"在岗工作一年的员工。"},{"k":"C","v":"换岗后通过培训考试的员工"},{"k":"D","v":"在岗工作多年，血压高压为160毫米汞柱的员工"}]},{"id":"single-349","t":"single","seq":"349","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》支设人字梯时，两梯夹角应保持 ，同时两梯要牢固，移动梯子时梯子上不准站人。（   ）","a":"B","opts":[{"k":"A","v":"30°"},{"k":"B","v":"40°"},{"k":"C","v":"50°"},{"k":"D","v":"60°。"}]},{"id":"single-350","t":"single","seq":"350","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》使用高凳时，单凳只准站人，双凳支开后，两凳间距不得超过(   )。","a":"C","opts":[{"k":"A","v":"2 、 3m"},{"k":"B","v":"1 、 2m"},{"k":"C","v":"1 、 3m"},{"k":"D","v":"2 、 2m。"}]},{"id":"single-351","t":"single","seq":"351","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》风力达到(  5 )级及以上或遇有( 5  )级以下强风、浓雾等恶劣气候，不得进行露天攀登与悬空高处作业。","a":"B","opts":[{"k":"A","v":"4、5"},{"k":"B","v":"5、5"},{"k":"C","v":"6、5"},{"k":"D","v":"7、6。"}]},{"id":"single-352","t":"single","seq":"352","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，接触网区域安全“一防止三必须四严禁”，一防止是指。","a":"A","opts":[{"k":"A","v":"在轨行区行走时，须注意脚下的尖锐物和高空坠落物，防止绊倒或砸伤。"},{"k":"B","v":"严禁踩踏道岔牵引杆和表示杆，在道岔尖轨附近作业时，要有专人防护。"},{"k":"C","v":"严禁将手脚伸进尖轨与基本轨之间的间隙内。"},{"k":"D","v":"严禁踩踏轨旁设备；严禁擅自进入轨行区。"}]},{"id":"single-353","t":"single","seq":"353","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，隧道内作业“一必须四注意”，一必须是指。","a":"A","opts":[{"k":"A","v":"必须携带照明设备并穿着反光背心"},{"k":"B","v":"必须严格执行请销点手续。"},{"k":"C","v":"必须每项施工均有指定的施工负责人带队"},{"k":"D","v":"必须执行好施工防护规定与措施。"}]},{"id":"single-354","t":"single","seq":"354","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，进入气灭系统设备房的安全规定，有气体灭火系统保护的设备用房无人时，要求防护区的所有防火门处于状态。(   )","a":"C","opts":[{"k":"A","v":"常开"},{"k":"B","v":"开启"},{"k":"C","v":"关闭"},{"k":"D","v":"可关闭。"}]},{"id":"single-355","t":"single","seq":"355","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，高温防暑安全规定中，高温防暑期间，应提前做好那些工作，下列选项错误的为。","a":"D","opts":[{"k":"A","v":"提前做好防暑物资"},{"k":"B","v":"提前做好药品的调查统计。"},{"k":"C","v":"提前做好防暑物资征订和采购工作"},{"k":"D","v":"防暑药品用时应急采购。"}]},{"id":"single-356","t":"single","seq":"356","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，发现有人触电，下列错误的做法为。","a":"D","opts":[{"k":"A","v":"把就近电源开关切断"},{"k":"B","v":"使用绝缘钳、木柄斧切断电源线。"},{"k":"C","v":"用绝缘物将触电者与带电体分离"},{"k":"D","v":"赤手接触触电人。"}]},{"id":"single-357","t":"single","seq":"357","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》， 冬季安全要注意“六防止”,其中错误的选项为。","a":"C","opts":[{"k":"A","v":"注意冬季防火"},{"k":"B","v":"注意防煤气中毒"},{"k":"C","v":"注意防烫伤"},{"k":"D","v":"注意防冻。"}]},{"id":"single-358","t":"single","seq":"358","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，交通安全五严禁,其中错误的选项为。","a":"C","opts":[{"k":"A","v":"严禁超速行驶"},{"k":"B","v":"严禁人货混装。"},{"k":"C","v":"严禁迫使、纵容驾驶员开车"},{"k":"D","v":"严禁危险品拉运车辆违章载人。"}]},{"id":"single-359","t":"single","seq":"359","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，车辆（含电动车）在车辆段、停车场内行驶限速为，严禁超速、争道抢行。(    )","a":"A","opts":[{"k":"A","v":"20km/h"},{"k":"B","v":"15km/h"},{"k":"C","v":"25km/h"},{"k":"D","v":"30km/h。"}]},{"id":"single-360","t":"single","seq":"360","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，车辆通过轨道线路平交道口时，必须谨慎行驶，做到，遇有道口栏杆下落不准强行通过。(   )","a":"B","opts":[{"k":"A","v":"一慢、二看、三通过"},{"k":"B","v":"一停、二看、三通过"},{"k":"C","v":"一看、二停、三通过"},{"k":"D","v":"一看、二慢、三通过"}]},{"id":"single-361","t":"single","seq":"361","kp":"安全生产奖惩办法","d":"中","q":"进入气灭系统设备房时，下列行为正确的是。","a":"A","opts":[{"k":"A","v":"当人员在进设备房前将门口的灭火控制盘上的手动/自动状态设置为手动状态，并保证通向外部的防火门处于打开状态"},{"k":"B","v":"有气体灭火系统保护的设备用房无人时，要求防护区的所有防火门处于关闭状态"},{"k":"C","v":"在离开设备房后，无需确认防护区的所有防火门状态"},{"k":"D","v":"气体灭火系统气体喷放后，可立即进入设备房"}]},{"id":"single-362","t":"single","seq":"362","kp":"安全生产奖惩办法","d":"中","q":"下列属于用电安全要求的是。","a":"A","opts":[{"k":"A","v":"不能确认电气设备和元件是否带电时一律视为带电；不靠近高压带电体；不接触低压带电体"},{"k":"B","v":"各种设备的漏电保护器、熔断器及其他保护装置可随意改动"},{"k":"C","v":"可以跨越电力设施的保护围墙或遮拦"},{"k":"D","v":"使用电热器具，应与可燃物保持安全距离，无需人员看护"}]},{"id":"single-363","t":"single","seq":"363","kp":"安全生产奖惩办法","d":"中","q":"下列哪些行为正确。","a":"B","opts":[{"k":"A","v":"班前或当班饮酒，无烟区吸烟、检修作业场地穿高跟或易滑鞋"},{"k":"B","v":"注意警示标志，谨防意外"},{"k":"C","v":"随意改动、移动防护装置和警示标志"},{"k":"D","v":"携带易燃、易爆、有毒等危险物品进站乘车"}]},{"id":"single-364","t":"single","seq":"364","kp":"安全生产奖惩办法","d":"中","q":"下列属于冬季作业安全规定的是。","a":"B","opts":[{"k":"A","v":"冬季取暖可以用明火炉取暖"},{"k":"B","v":"加强低温、大风、暴雪等恶劣天气发预警信号发布，各级部门及员工提前做好防范措施"},{"k":"C","v":"冬季气温低，无需对消防设施、灭火器、锅炉、用电设备等进行检查"},{"k":"D","v":"户外作业人员无需加强对自身的御寒保暖措施"}]},{"id":"single-365","t":"single","seq":"365","kp":"安全生产奖惩办法","d":"中","q":"下列哪个物品不需专人负责，隔离存放。","a":"A","opts":[{"k":"A","v":"易燃"},{"k":"B","v":"易爆"},{"k":"C","v":"有毒    D易融化"}]},{"id":"multi-111","t":"multi","seq":"111","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，隧道内作业“一必须四注意”，四注意是指。","a":"ABCE","opts":[{"k":"A","v":"注意隧道行走时防止绝缘鞋进水。"},{"k":"B","v":"注意仪器设备和材料的隧道防潮。"},{"k":"C","v":"注意携带手持台（集群对讲机）保持通信畅通。"},{"k":"D","v":"注意不准接触网停电挂地线区域小于施工作业区域。"},{"k":"E","v":"注意佩戴口罩或使用专用防尘呼吸器降低粉尘伤害。"}]},{"id":"multi-112","t":"multi","seq":"112","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，轨行区施工安全作业“两不准五必须”的说法中，正确的选项为。","a":"ABCDE","opts":[{"k":"A","v":"必须严格执行请销点手续。"},{"k":"B","v":"必须每项施工均有指定的施工负责人带队。"},{"k":"C","v":"行车区域施工人员必须经培训考试合格，方可入场施工作业。"},{"k":"D","v":"必须执行好施工防护规定与措施。"},{"k":"E","v":"必须施工前后清点作业人数及清理施工作业器具、材料等，保证施工结束后的出清。"}]},{"id":"multi-113","t":"multi","seq":"113","kp":"安全生产奖惩办法","d":"中","q":"消防安全“四懂四会”包括","a":"ABCD","opts":[{"k":"A","v":"懂本岗位的火灾危险性，会报火警"},{"k":"B","v":"懂预防火灾的措施，会使用消防器材"},{"k":"C","v":"懂灭火方法，会扑救初起火灾"},{"k":"D","v":"懂逃生方法，会组织疏散逃生"}]},{"id":"multi-114","t":"multi","seq":"114","kp":"安全生产奖惩办法","d":"中","q":"劳动安全的“四不伤害”包括","a":"ACDE","opts":[{"k":"A","v":"不伤害自己"},{"k":"B","v":"不被自己伤害"},{"k":"C","v":"不伤害他人"},{"k":"D","v":"不被他人伤害"},{"k":"E","v":"保护他人不受伤害"}]},{"id":"multi-115","t":"multi","seq":"115","kp":"安全生产奖惩办法","d":"中","q":"事故处理“四不放过”包括","a":"ABCD","opts":[{"k":"A","v":"事故原因未查清不放过"},{"k":"B","v":"责任人员未受处理不放过"},{"k":"C","v":"整改措施未落实不放过"},{"k":"D","v":"有关人员未受到教育不放过"}]},{"id":"tf-131","t":"tf","seq":"131","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，发现违章操作必须坚决加以制止。","a":"T"},{"id":"tf-132","t":"tf","seq":"132","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，施工前后必须做好防护、清理现场、出清线路。","a":"T"},{"id":"tf-133","t":"tf","seq":"133","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，不准班前及当班饮酒、无烟区吸烟、检修作业场地穿高跟或易滑鞋。","a":"T"},{"id":"tf-134","t":"tf","seq":"134","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，严禁携带易燃、易爆、有毒等危险物品进站乘车。","a":"T"},{"id":"tf-135","t":"tf","seq":"135","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，顺线路行走可以走道心、枕木头、钢轨面和道岔尖轨。","a":"F"},{"id":"tf-136","t":"tf","seq":"136","kp":"安全生产奖惩办法","d":"中","q":"根据《员工通用安全规定》，所有专业维修从业人员有规定要持证的，必须持证上岗。","a":"T"},{"id":"tf-137","t":"tf","seq":"137","kp":"安全生产奖惩办法","d":"中","q":"设备、物资进行吊装时，在吊装物下方2m范围内不准站人，作业人员需面对吊装物，禁止背向或侧向吊装物。","a":"T"},{"id":"tf-138","t":"tf","seq":"138","kp":"安全生产奖惩办法","d":"中","q":"支设人字梯时，两梯夹角应保持60°为宜，移动梯子时梯子上不准站人。40度","a":"F"},{"id":"tf-139","t":"tf","seq":"139","kp":"安全生产奖惩办法","d":"中","q":"高空作业人员的身体条件要符合安全要求。不准患有高血压病、心脏病、贫血等不适合高空作业的人员，从事高空作业；对于疲劳过度、精神不振和思想情绪低落人员要停止高空作业；严禁酒后从事高空作业。","a":"T"},{"id":"tf-140","t":"tf","seq":"140","kp":"安全生产奖惩办法","d":"中","q":"在隧道内作业时必须携带照明设备并穿戴反光背心。","a":"T"},{"id":"single-366","t":"single","seq":"366","kp":"安全生产奖惩办法","d":"中","q":"施工安全应做到","a":"C","opts":[{"k":"A","v":"三不准四必须"},{"k":"B","v":"两不准四必须"},{"k":"C","v":"两不准五必须"},{"k":"D","v":"一不准五必须"}]},{"id":"single-367","t":"single","seq":"367","kp":"安全生产奖惩办法","d":"中","q":"下列哪些行为属于员工通用安全行为守则中“三不违”的内容","a":"B","opts":[{"k":"A","v":"不违背道德准则"},{"k":"B","v":"不违反劳动和作业纪律"},{"k":"C","v":"不违反法律法规"},{"k":"D","v":"不违背个人价值观、世界观和人生观"}]},{"id":"single-368","t":"single","seq":"368","kp":"安全生产奖惩办法","d":"中","q":"作业人员在生产作业过程中，应认真执行“三不离开”这一安全制度。下列属于“三不离开”内容的是","a":"C","opts":[{"k":"A","v":"维修作业人员在生产作业过程中不因个人身体状况离开"},{"k":"B","v":"维修作业人员在生产作业过程中不因个人原因离开"},{"k":"C","v":"维修作业要做到检修完不复查试验好的不离开"},{"k":"D","v":"维修作业人员在生产作业过程中不因个人心情而离开"}]},{"id":"single-369","t":"single","seq":"369","kp":"安全生产奖惩办法","d":"中","q":"下列哪些行为属于员工通用安全行为守则中“四不放过”的内容","a":"A","opts":[{"k":"A","v":"责任人员未受处理不放过"},{"k":"B","v":"违反公司规章制度不放过"},{"k":"C","v":"违反国家法律法规不放过"},{"k":"D","v":"违背个人道德准则不放过"}]},{"id":"single-370","t":"single","seq":"370","kp":"安全生产奖惩办法","d":"中","q":"下列哪些行为属于员工通用安全行为守则中“五注意”的内容","a":"B","opts":[{"k":"A","v":"注意交通指示标志，安全行车"},{"k":"B","v":"注意高空坠物，谨防砸伤"},{"k":"C","v":"注意安全指示标志，穿戴防护用品"},{"k":"D","v":"合理使用设备器械，保护人身和设备安全"}]},{"id":"single-371","t":"single","seq":"371","kp":"安全生产奖惩办法","d":"中","q":"下列哪些行为属于员工通用安全行为守则中“六必须”的内容","a":"A","opts":[{"k":"A","v":"必须坚守工作岗位，遵章守纪"},{"k":"B","v":"使用电热器具，应与可燃物保持安全距离，必须要人员看护"},{"k":"C","v":"在离开设备房后，必须确认防护区的所有防火门状态"},{"k":"D","v":"在电容器上作业前，必须要逐个充分放电，并接地后方可开始工作"}]},{"id":"single-372","t":"single","seq":"372","kp":"安全生产奖惩办法","d":"中","q":"下列属于施工安全“五必须”内容的是","a":"B","opts":[{"k":"A","v":"发现违章操作必须坚决加以制止"},{"k":"B","v":"必须严格执行请销点手续"},{"k":"C","v":"必须正确使用劳保防护用品"},{"k":"D","v":"必须坚守工作岗位，遵章守纪"}]},{"id":"single-373","t":"single","seq":"373","kp":"安全生产奖惩办法","d":"中","q":"下列属于接触网区域作业“一防止”内容的是","a":"D","opts":[{"k":"A","v":"防止维修作业人员在生产作业过程中不因个人原因离开"},{"k":"B","v":"汽车通过平交道口时，注意货物装载高度，防止超过限制高度"},{"k":"C","v":"注意警示标志，谨防意外"},{"k":"D","v":"在轨行区行走时，须注意脚下的尖锐物和高空坠落物，防止绊倒或砸伤"}]},{"id":"single-374","t":"single","seq":"374","kp":"安全生产奖惩办法","d":"中","q":"下列属于隧道内作业“一必须”内容的是","a":"A","opts":[{"k":"A","v":"必须携带照明设备并穿戴反光背心"},{"k":"B","v":"必须懂灭火方法，会扑救初起火灾"},{"k":"C","v":"必须坚守工作岗位，遵章守纪"},{"k":"D","v":"必须佩戴口罩或使用专用防尘呼吸器降低粉尘伤害"}]},{"id":"single-375","t":"single","seq":"375","kp":"安全生产奖惩办法","d":"中","q":"下列属于交通安全“两必须”的是","a":"C","opts":[{"k":"A","v":"必须坚守工作岗位，遵章守纪"},{"k":"B","v":"必须携带照明设备并穿戴反光背心"},{"k":"C","v":"员工在外出办公室必须遵守交通规则"},{"k":"D","v":"必须严格执行请销点手续"}]},{"id":"single-376","t":"single","seq":"376","kp":"安全生产奖惩办法","d":"中","q":"下列属于交通安全“两不准”的是","a":"D","opts":[{"k":"A","v":"不准携带易燃、易爆、有毒等危险物品进站乘车"},{"k":"B","v":"不准班前或当班饮酒，无烟区吸烟、检修作业场地穿高跟或易滑鞋"},{"k":"C","v":"不准携带易燃、易爆、有毒等危险物品进站乘车"},{"k":"D","v":"身体情况不适不准出车"}]},{"id":"single-377","t":"single","seq":"377","kp":"安全生产奖惩办法","d":"中","q":"下列属于交通安全“五严禁”的是","a":"A","opts":[{"k":"A","v":"严禁超速行驶、酒后驾驶、疲劳驾驶"},{"k":"B","v":"严禁携带易燃、易爆、有毒等危险物品进站乘车"},{"k":"C","v":"严禁随意改动、移动防护装置和警示标志"},{"k":"D","v":"严禁跨越电力设施的保护围墙或遮拦"}]},{"id":"single-378","t":"single","seq":"378","kp":"安全生产奖惩办法","d":"中","q":"下列属于交通安全要求的是","a":"A","opts":[{"k":"A","v":"在车辆段、停车场内车辆行驶必须严格遵照基地道路交通指示标志，主动避让行人和非机动车辆，严禁鸣笛"},{"k":"B","v":"准许班前或当班饮酒，无烟区吸烟、检修作业场地穿高跟或易滑鞋"},{"k":"C","v":"允许携带易燃、易爆、有毒等危险物品进站乘车"},{"k":"D","v":"汽车通过平交道口时，货物装载高度，可以超过限制高度"}]},{"id":"single-379","t":"single","seq":"379","kp":"安全生产奖惩办法","d":"中","q":"事故处理“四不放过”中，不属于“四不放过”的是","a":"D","opts":[{"k":"A","v":"事故原因未查清不放过；"},{"k":"B","v":"责任人员未处理不放过；"},{"k":"C","v":"整改措施未落实不放过；"},{"k":"D","v":"事故损失未赔偿不放过；"}]},{"id":"single-380","t":"single","seq":"380","kp":"安全生产奖惩办法","d":"中","q":"《员工通用安全规定》由石家庄市轨道交通有限责任公司运营分公司负责解释。","a":"C","opts":[{"k":"A","v":"技术管理部"},{"k":"B","v":"人力资源部"},{"k":"C","v":"安全管理部"},{"k":"D","v":"综合维修部"}]},{"id":"multi-116","t":"multi","seq":"116","kp":"安全生产奖惩办法","d":"中","q":"下列哪些行为属于员工通用安全行为守则中“二知晓”的内容。","a":"AB","opts":[{"k":"A","v":"员工应知晓“安全第一、预防为主、综合治理”安全方针"},{"k":"B","v":"员工应知晓再安全生产中的权利、义务内容"},{"k":"C","v":"员工应知晓设备结构，会使用"}]},{"id":"multi-117","t":"multi","seq":"117","kp":"安全生产奖惩办法","d":"中","q":"操作设备“三懂三会”包括。","a":"ABC","opts":[{"k":"A","v":"懂设备结构，会使用 ；"},{"k":"B","v":"懂设备性能，会维修；"},{"k":"C","v":"懂设备原理，会排除故障；"},{"k":"D","v":"懂设备组成，会装卸；"},{"k":"E","v":"懂设备外观，会辨别；"}]},{"id":"multi-118","t":"multi","seq":"118","kp":"安全生产奖惩办法","d":"中","q":"三清楚是指维修作业人员在生产作业过程中，了解故障要做到。","a":"BCD","opts":[{"k":"A","v":"相关人员清；"},{"k":"B","v":"时间清；"},{"k":"C","v":"地点清；"},{"k":"D","v":"原因清；"},{"k":"E","v":"影响清；"}]},{"id":"multi-119","t":"multi","seq":"119","kp":"安全生产奖惩办法","d":"中","q":"交通安全两不准是指。","a":"CD","opts":[{"k":"A","v":"天气不佳不准出车；"},{"k":"B","v":"路况不佳不准出车；"},{"k":"C","v":"车况不良不准出车；"},{"k":"D","v":"身体情况不适不准出车；"},{"k":"E","v":"时间太紧不准出车；"}]},{"id":"tf-141","t":"tf","seq":"141","kp":"安全生产奖惩办法","d":"中","q":"员工应时刻牢记“安全在我心中，我是本岗位安全生产第一责任人”的安全职责。","a":"T"},{"id":"tf-142","t":"tf","seq":"142","kp":"安全生产奖惩办法","d":"中","q":"“安全第一、预防为主、综合治理”的安全方针属于员工通用安全行为守则中“二知晓”的内容。","a":"T"},{"id":"tf-143","t":"tf","seq":"143","kp":"安全生产奖惩办法","d":"中","q":"禁止雷电、暴风、雨、雪、浓雾时在电杆上作业；雷雨天气时，禁止修理避雷器、地线。","a":"T"},{"id":"tf-144","t":"tf","seq":"144","kp":"安全生产奖惩办法","d":"中","q":"发现有人触电，应迅速赤手接触触电人，使其迅速脱离电源：把就近电源开关切断或使用绝缘钳、木柄斧切断电源线，或用绝缘物将触电者与带电体分离。","a":"F"},{"id":"tf-145","t":"tf","seq":"145","kp":"安全生产奖惩办法","d":"中","q":"在电容器上作业前，要逐个充分放电并接地后，方可开始工作。","a":"T"},{"id":"tf-146","t":"tf","seq":"146","kp":"安全生产奖惩办法","d":"中","q":"使用电热器具，应与可燃物体保持安全距离，人离开时应断开电源。照明灯具下方禁止堆放可燃物。","a":"T"},{"id":"tf-147","t":"tf","seq":"147","kp":"安全生产奖惩办法","d":"中","q":"严禁私拉乱接电线；严禁私设电网防盗、防鼠等；严禁攀登、跨越电力设施的保护围墙或遮栏。","a":"T"},{"id":"tf-148","t":"tf","seq":"148","kp":"安全生产奖惩办法","d":"中","q":"密闭场所作业安全规定检测人员应佩戴过滤式氧气呼吸器，严禁使用隔离式呼吸器。","a":"F"},{"id":"tf-149","t":"tf","seq":"149","kp":"安全生产奖惩办法","d":"中","q":"车况不良不准出车；身体情况不适可以出车。","a":"F"},{"id":"tf-150","t":"tf","seq":"150","kp":"安全生产奖惩办法","d":"中","q":"车辆（含电动车）限速 20 公里/小时，严禁超速、争道抢行。","a":"T"},{"id":"single-381","t":"single","seq":"381","kp":"安全生产奖惩办法","d":"中","q":"要认真学习有关汛期防灾抗灾的知识，提高自我。","a":"C","opts":[{"k":"A","v":"防护知识"},{"k":"B","v":"处理能力"},{"k":"C","v":"保护能力"},{"k":"D","v":"专业知识"}]},{"id":"single-382","t":"single","seq":"382","kp":"安全生产奖惩办法","d":"中","q":"凡在坠落高度基准面有可能坠落的高处进行作业，都称为高空作业。(   )","a":"A","opts":[{"k":"A","v":"2m以上（含2m）"},{"k":"B","v":"3m以上（含3m）"},{"k":"C","v":"4m以上（含4m）"},{"k":"D","v":"5m以上（含5m）"}]},{"id":"single-383","t":"single","seq":"383","kp":"安全生产奖惩办法","d":"中","q":"所有专业维修从业人员有规定要持证的。","a":"A","opts":[{"k":"A","v":"必须持证上岗"},{"k":"B","v":"先上岗再考证"},{"k":"C","v":"没必要持证上岗"},{"k":"D","v":"可以无证上岗"}]},{"id":"single-384","t":"single","seq":"384","kp":"安全生产奖惩办法","d":"中","q":"设备、物资进行吊装时，吊装物下方范围内不准站人，作业人员需面对吊装物，禁止背向或侧向吊装物。(   )","a":"B","opts":[{"k":"A","v":"1m"},{"k":"B","v":"2m"},{"k":"C","v":"3m"},{"k":"D","v":"4m"}]},{"id":"single-385","t":"single","seq":"385","kp":"安全生产奖惩办法","d":"中","q":"行灯电压不能超过伏；在金属容器及潮湿场所的安全电压应选用 12 伏；电钻或电镐等手持电动工具，在使用前应采取保护性接地或接零的措施。(   )","a":"C","opts":[{"k":"A","v":"220"},{"k":"B","v":"120"},{"k":"C","v":"36"},{"k":"D","v":"24"}]},{"id":"single-386","t":"single","seq":"386","kp":"安全生产奖惩办法","d":"中","q":"使用高凳时，单凳只准站 1 人，双凳支开后，两凳间距不得超过。","a":"B","opts":[{"k":"A","v":"2m"},{"k":"B","v":"3m"},{"k":"C","v":"4m"},{"k":"D","v":"5m"}]},{"id":"multi-120","t":"multi","seq":"120","kp":"安全生产奖惩办法","d":"中","q":"《员工通用安全规定》中四不放过包括。","a":"ABCD","opts":[{"k":"A","v":"事故原因未查清不放过"},{"k":"B","v":"责任人员未处理不放过"},{"k":"C","v":"有关人员未受到教育不放过"},{"k":"D","v":"整改措施未落实不放过"},{"k":"E","v":"事后再检查不放过"}]},{"id":"multi-121","t":"multi","seq":"121","kp":"安全生产奖惩办法","d":"中","q":"《员工通用安全规定》中五注意包括。","a":"ABCDE","opts":[{"k":"A","v":"注意警示标志，谨防意外"},{"k":"B","v":"注意扶梯运行，谨防夹伤"},{"k":"C","v":"注意高空坠物，谨防砸伤"},{"k":"D","v":"注意地面积水积油，谨防滑倒"},{"k":"E","v":"注意设备异常，及时发现排除故障，谨防酿成事故"}]},{"id":"multi-122","t":"multi","seq":"122","kp":"安全生产奖惩办法","d":"中","q":"操作设备时“三懂三会”是。","a":"ABC","opts":[{"k":"A","v":"懂设备结构，会使用"},{"k":"B","v":"懂设备性能，会维修"},{"k":"C","v":"懂设备原理，会排除故障"},{"k":"D","v":"懂专业技术，会分析"},{"k":"E","v":"懂设备性能，会调整参数"}]},{"id":"multi-123","t":"multi","seq":"123","kp":"安全生产奖惩办法","d":"中","q":"认真贯彻执行“”的安全工作方针，规范员工安全行为，保障分公司各项生产安全，减少生产工作中的劳动伤害，杜绝生产安全事故的发生，确保员工的人身安全与健康及运营设备安全。(  ABC )","a":"ABC","opts":[{"k":"A","v":"安全第一"},{"k":"B","v":"预防为主"},{"k":"C","v":"综合治理"},{"k":"D","v":"防治结合"}]},{"id":"multi-124","t":"multi","seq":"124","kp":"安全生产奖惩办法","d":"中","q":"四不放过","a":"ABCD","opts":[{"k":"A","v":"事故原因未查清不放过"},{"k":"B","v":"责任人员未处理不放过"},{"k":"C","v":"整改措施未落实不放过"},{"k":"D","v":"有关人员未受到教育不放过"},{"k":"E","v":"责任人员处理太轻不放过"}]},{"id":"multi-125","t":"multi","seq":"125","kp":"安全生产奖惩办法","d":"中","q":"四不伤害","a":"ABCD","opts":[{"k":"A","v":"不伤害自已"},{"k":"B","v":"不伤害他人"},{"k":"C","v":"不被他人伤害"},{"k":"D","v":"保护他人不受伤害"},{"k":"E","v":"不被自己伤害"}]},{"id":"multi-126","t":"multi","seq":"126","kp":"安全生产奖惩办法","d":"中","q":"三不动","a":"BCD","opts":[{"k":"A","v":"已坏的设备不能动；"},{"k":"B","v":"维修作业人员在生产作业过程中，要认真执行未联系登记好不动；"},{"k":"C","v":"对设备性能、状态不清楚不动；"},{"k":"D","v":"对正在使用中的设备未经授权的不动；"}]},{"id":"multi-127","t":"multi","seq":"127","kp":"安全生产奖惩办法","d":"中","q":"三预想","a":"ACD","opts":[{"k":"A","v":"维修作业人员在工作时要执行工作前预想联系、登记、检修准备、防护措施是否妥当；"},{"k":"B","v":"工作前预想故障责任人；"},{"k":"C","v":"工作中预想有无漏检、漏修和只检不修造成妨害的可能；"},{"k":"D","v":"工作后预想是否检和修都彻底，复查试验，加封加锁，消记手续是否完备；"}]},{"id":"multi-128","t":"multi","seq":"128","kp":"安全生产奖惩办法","d":"中","q":"三清楚：维修作业人员在生产作业过程中，了解故障要做到","a":"ABD","opts":[{"k":"A","v":"时间清"},{"k":"B","v":"地点清"},{"k":"C","v":"人员清"},{"k":"D","v":"原因清"}]},{"id":"tf-151","t":"tf","seq":"151","kp":"安全生产奖惩办法","d":"中","q":"车辆通过轨道线路平交道口时，必须谨慎行驶，做到一停、二看、三通过，遇有道口栏杆下落不准强行通过。","a":"T"},{"id":"tf-152","t":"tf","seq":"152","kp":"安全生产奖惩办法","d":"中","q":"在电容器上作业前，不需要逐个充分放电并接地，方可开始工作。","a":"F"},{"id":"tf-153","t":"tf","seq":"153","kp":"安全生产奖惩办法","d":"中","q":"在离开设备房后，将门口的灭火控制盘上的手动/自动状态设置为自动状态。","a":"T"},{"id":"tf-154","t":"tf","seq":"154","kp":"安全生产奖惩办法","d":"中","q":"员工应知晓“安全第一、预防为主、综合治理”安全方针。","a":"T"},{"id":"tf-155","t":"tf","seq":"155","kp":"安全生产奖惩办法","d":"中","q":"凡在坠落高度基准面2m以上（含2m）有可能坠落的高处进行作业，都称为特种作业。","a":"F"},{"id":"tf-156","t":"tf","seq":"156","kp":"安全生产奖惩办法","d":"中","q":"高温作业是指有高气温、或有强烈的热辐射、或伴有高气湿（相对湿度≥80%RH）相结合的异常作业条件、湿球黑球温度指数（WBGT指数）超过规定限值的作业。","a":"T"},{"id":"tf-157","t":"tf","seq":"157","kp":"安全生产奖惩办法","d":"中","q":"作业人员在生产作业过程中，应认真执行“三不动”、“三预想”、“三清楚”、“三不离开”等安全制度。","a":"T"},{"id":"tf-158","t":"tf","seq":"158","kp":"安全生产奖惩办法","d":"中","q":"所有专业维修从业人员有规定要持证的，必须持证上岗。无规定持证的应具有最低安全、技能资质或条件。非设备维修人员严禁私自维修设备。","a":"T"}];
+const BY_ID = new Map(BANK.map(q => [q.id, q]));
+const TYPE_LABEL = {fill:"填空", single:"单选", multi:"多选", tf:"判断", short:"简答", essay:"论述"};
+const DIFF_CLASS = {"易":"d1", "较易":"d2", "中等":"d3", "较难":"d4", "难":"d5"};
+const STORE_KEY = "bpq-hr.v1";
+const SESSION_KEY = "bpq-hr.session.v1";
+let lastSession = null;
+
+/* ---------------- 本地存储 ---------------- */
+const DEFAULT_STORE = {wrong:{}, fav:{}, stats:{answered:0, correct:0}, filters:null, study:false, hidden:{}, autoNext:true};
+let store = loadStore();
+
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return JSON.parse(JSON.stringify(DEFAULT_STORE));
+    const s = JSON.parse(raw);
+    return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STORE)), s || {});
+  }catch(e){ return JSON.parse(JSON.stringify(DEFAULT_STORE)); }
+}
+function saveStore(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){}
+}
+function loadSession(){
+  try{
+    const raw = localStorage.getItem(SESSION_KEY);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || !Array.isArray(s.deck) || !s.deck.length) return null;
+    if(!s.deck.some(id => BY_ID.has(id))) return null;
+    return s;
+  }catch(e){ return null; }
+}
+function saveSession(){
+  try{
+    if(!S.deck.length) return;
+    localStorage.setItem(SESSION_KEY, JSON.stringify({
+      deck: S.deck, idx: S.idx, ans: S.ans,
+      wasWrong: S.wasWrongPractice, study: S.study, ts: Date.now()
+    }));
+  }catch(e){}
+}
+function clearSession(){
+  try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+}
+
+/* ---------------- 会话状态 ---------------- */
+const S = {
+  deck: [], idx: 0, ans: {},
+  order: "seq",
+  types: new Set(), kps: new Set(), diffs: new Set(),
+  count: 20,
+  wasWrongPractice: false,
+  study: false
+};
+const ALL_TYPES = ["single","multi","tf","fill","short","essay"];
+const ALL_DIFFS = ["易","较易","中等","较难","难"];
+const HAS_KP = BANK.some(q => q.kp);
+
+/* ---------------- 工具 ---------------- */
+const $ = id => document.getElementById(id);
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+function norm(s){
+  return String(s == null ? "" : s)
+    .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+    .replace(/[\s\u3000]/g, "")
+    .replace(/[，,。．.、；;：:！!？?（）()“”"'‘’《》<>【】\[\]{}—－\-_/\\|~～]/g, "")
+    .toLowerCase();
+}
+function matchBlank(user, expect){
+  const u = norm(user), e = norm(expect);
+  if(!u || !e) return false;
+  if(u === e) return true;
+  if(e.length >= 2 && u.includes(e)) return true;
+  return false;
+}
+function shuffle(a){
+  const r = a.slice();
+  for(let i = r.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+  return r;
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+function showScreen(name){
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+  const el = $("scr-" + name);
+  if(el) el.classList.add("active");
+  window.scrollTo(0, 0);
+  document.querySelector(".navbar") && (document.querySelector(".navbar").style.display = name === "quiz" ? "" : "none");
+  const js = $("jumpSheet"); if(js) js.style.display = "none";
+}
+
+/* ---------------- 首页 ---------------- */
+function uniqueKps(){
+  const m = new Map();
+  BANK.forEach(q => { if(q.kp) m.set(q.kp, (m.get(q.kp) || 0) + 1); });
+  return Array.from(m.entries()).sort((a, b) => b[1] - a[1]);
+}
+function chipHTML(label, count, on){
+  return `<button class="chip ${on ? "on" : ""}" data-val="${esc(label)}">${esc(label)}${count != null ? `<small>${count}</small>` : ""}</button>`;
+}
+function renderHome(){
+  lastSession = loadSession();
+  if(lastSession){
+    const total = lastSession.deck.length;
+    const done = Object.values(lastSession.ans || {}).filter(a => a && a.done).length;
+    $("resumeBox").style.display = "";
+    $("resumeMeta").textContent = `已答 ${done} / 共 ${total} 题 · 上次停在第 ${Math.min((lastSession.idx || 0) + 1, total)} 题`;
+  } else {
+    $("resumeBox").style.display = "none";
+  }
+  const counts = {};
+  BANK.forEach(q => counts[q.t] = (counts[q.t] || 0) + 1);
+  $("bankSummary").innerHTML = `共 ${BANK.length} 题 · ` +
+    ALL_TYPES.filter(t => counts[t]).map(t => `${TYPE_LABEL[t]} ${counts[t]}`).join(" · ") +
+    "<br>答错进错题本（需手动移除） · 想反复看的题点收藏";
+
+  $("stTotal").textContent = BANK.length;
+  $("stDone").textContent = store.stats.answered;
+  $("stRate").textContent = store.stats.answered ? Math.round(store.stats.correct / store.stats.answered * 100) + "%" : "—";
+  const wc = Object.keys(store.wrong).length;
+  const fc = Object.keys(store.fav).length;
+  $("stWrong").textContent = wc;
+  $("wrongCount").textContent = wc;
+  $("wrongCount").classList.toggle("zero", wc === 0);
+  $("favCount").textContent = fc;
+  $("favCount").classList.toggle("zero", fc === 0);
+  $("btnWrongHome").disabled = false;
+
+  $("chipsTypes").innerHTML = ALL_TYPES.filter(t => counts[t]).map(t =>
+    chipHTML(TYPE_LABEL[t], counts[t], S.types.has(t))).join("");
+  const countOpts = [[10,"10 题"],[20,"20 题"],[30,"30 题"],[50,"50 题"],[9999,"全部"]];
+  $("chipsCount").innerHTML = countOpts.map(([v, l]) =>
+    `<button class="chip ${S.count === v ? "on" : ""}" data-count="${v}">${l}</button>`).join("");
+
+  document.querySelectorAll("#chipsTypes .chip").forEach(b => b.classList.toggle("on", S.types.has(typeOfLabel(b.dataset.val))));
+  document.querySelectorAll("#segMode button").forEach(b => b.classList.toggle("on", (b.dataset.mode === "study") === !!store.study));
+  $("hiddenCount").textContent = Object.keys(store.hidden).length;
+  document.querySelectorAll("#segAuto button").forEach(b => b.classList.toggle("on", (b.dataset.auto === "1") === store.autoNext));
+}
+function typeOfLabel(label){
+  return ALL_TYPES.find(t => TYPE_LABEL[t] === label) || label;
+}
+
+$("chipsTypes").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  const t = typeOfLabel(b.dataset.val);
+  S.types.has(t) ? S.types.delete(t) : S.types.add(t);
+  b.classList.toggle("on", S.types.has(t));
+});
+$("chipsCount").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  S.count = Number(b.dataset.count);
+  document.querySelectorAll("#chipsCount .chip").forEach(x => x.classList.toggle("on", x === b));
+});
+$("segOrder").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  S.order = b.dataset.order;
+  document.querySelectorAll("#segOrder button").forEach(x => x.classList.toggle("on", x === b));
+});
+$("segMode").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  store.study = b.dataset.mode === "study";
+  saveStore();
+  document.querySelectorAll("#segMode button").forEach(x => x.classList.toggle("on", x === b));
+  toast(store.study ? "学习模式：每道题直接显示答案" : "练习模式：答完再看答案");
+});
+
+$("btnStart").addEventListener("click", () => {
+  if(!S.types.size){ toast("至少选一种题型"); return; }
+  const pool = BANK.filter(q => S.types.has(q.t) && !store.hidden[q.id]);
+  if(!pool.length){ toast("当前筛选没有题目，换个条件试试"); return; }
+  let ids = S.order === "rand" ? shuffle(pool.map(q => q.id)) : pool.map(q => q.id);
+  if(S.count < ids.length) ids = ids.slice(0, S.count);
+  startQuiz(ids, false);
+});
+$("btnWrongHome").addEventListener("click", () => { renderWrong(); showScreen("wrong"); });
+$("btnSearch").addEventListener("click", openSearch);
+$("searchInput").addEventListener("input", e => renderSearch(e.target.value));
+$("btnHidden").addEventListener("click", () => { renderHidden(); showScreen("hidden"); });
+$("segAuto").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  store.autoNext = b.dataset.auto === "1";
+  saveStore();
+  document.querySelectorAll("#segAuto button").forEach(x => x.classList.toggle("on", x === b));
+  toast(store.autoNext ? "答对后 1 秒自动下一题" : "答对后停在本页");
+});
+$("btnFavHome").addEventListener("click", () => { renderFav(); showScreen("fav"); });
+$("btnReset").addEventListener("click", () => {
+  if(!confirm("确定清空答题统计、错题本和收藏夹吗？此操作不可恢复。")) return;
+  store = JSON.parse(JSON.stringify(DEFAULT_STORE));
+  clearSession(); lastSession = null;
+  saveStore(); renderHome(); toast("已重置");
+});
+
+/* ---------------- 开始练习 ---------------- */
+function startQuiz(ids, wasWrong){
+  if(!ids.length){ toast("没有可练习的题目"); return; }
+  S.deck = ids.slice();
+  S.idx = 0;
+  S.ans = {};
+  S.wasWrongPractice = !!wasWrong;
+  S.study = !!store.study;
+  saveSession();
+  showScreen("quiz");
+  renderQuiz();
+}
+function currentQ(){ return BY_ID.get(S.deck[S.idx]); }
+
+function resumeSession(){
+  if(!lastSession) lastSession = loadSession();
+  if(!lastSession){ toast("没有可继续的练习"); return; }
+  const deck = lastSession.deck.filter(id => BY_ID.has(id) && !store.hidden[id]);
+  if(!deck.length){
+    clearSession(); lastSession = null; renderHome(); toast("上次的题目已失效");
+    return;
+  }
+  S.deck = deck;
+  S.idx = Math.max(0, Math.min(Number(lastSession.idx) || 0, deck.length - 1));
+  S.ans = lastSession.ans || {};
+  S.wasWrongPractice = !!lastSession.wasWrong;
+  S.study = !!lastSession.study;
+  showScreen("quiz");
+  renderQuiz();
+  toast("已回到上次的位置");
+}
+
+function renderQuiz(){
+  const q = currentQ();
+  if(!q){ finish(); return; }  const answered = Object.values(S.ans).filter(a => a.done).length;
+  const correct = Object.values(S.ans).filter(a => a.done && a.ok).length;
+  $("pbar").style.width = (S.idx + 1) / S.deck.length * 100 + "%";
+  $("pnum").textContent = (S.idx + 1) + " / " + S.deck.length;
+  $("prate").textContent = S.study ? "学习模式 · 直接看答案" : "已答 " + answered + " · 正确 " + correct;
+  renderQuestion(q);
+  saveSession();
+  document.querySelector('[data-act="prev"]').disabled = S.idx === 0;
+  document.querySelector('[data-act="next"]').textContent = S.idx === S.deck.length - 1 ? "完成并结算" : "下一题";
+}
+
+function renderQuestion(q){
+  if(S.study && !(S.ans[q.id] && S.ans[q.id].revealed)) S.ans[q.id] = { revealed: true, study: true };
+  const st = S.ans[q.id] || null;
+  const done = !!st && st.done;
+  const badges = `<span class="badge t">${TYPE_LABEL[q.t]}</span>` +
+    (q.kp ? `<span class="badge">${esc(q.kp)}</span>` : "") +
+    `<span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>`;
+  let body = "";
+
+  if(q.t === "fill"){
+    body = fillStemHTML(q, st, done);
+    body += `<div class="qbtns">
+      ${!st || (!st.done && !st.revealed) ? `<button class="btn primary" style="margin:0;height:48px" data-act="checkFill">对答案</button>` : ""}
+      ${!st || (!st.done && !st.revealed) ? `<button class="btn ghost" style="flex:0 0 auto;height:48px" data-act="reveal">看答案</button>` : ""}
+    </div>`;
+  } else if(q.t === "single" || q.t === "multi"){
+    const locked = st && (st.done || st.revealed);
+    body = `<div class="stem">${stemHTML(q)}</div><div class="opts">`;
+    q.opts.forEach(o => {
+      if(!o.v) return;
+      let cls = "opt";
+      if(locked){
+        if(q.a.includes(o.k)) cls += " correct";
+        else if(st.picked && st.picked.includes(o.k)) cls += " wrong";
+      } else if(st && st.picked && st.picked.includes(o.k)){
+        cls += " picked";
+      }
+      body += `<button class="${cls}" data-act="pick" data-k="${o.k}" ${locked ? "disabled" : ""}>
+        <span class="letter">${o.k}</span><span class="txt">${esc(o.v)}</span></button>`;
+    });
+    body += `</div>`;
+    body += `<div class="qbtns">
+      ${q.t === "multi" && !locked ? `<button class="btn primary" style="margin:0;height:48px" data-act="submitMulti">提交答案</button>` : ""}
+      ${!locked ? `<button class="btn ghost" style="flex:0 0 auto;height:48px" data-act="reveal">看答案</button>` : ""}
+    </div>`;
+  } else if(q.t === "tf"){
+    const locked = st && (st.done || st.revealed);
+    const mark = k => {
+      if(locked){
+        if(q.a === k) return "correct";
+        if(st.picked === k) return "wrong";
+        return "";
+      }
+      return st && st.picked === k ? "picked" : "";
+    };
+    body = `<div class="stem">${stemHTML(q)}</div>
+      <div class="opts">
+        <button class="opt ${mark("T")}" data-act="pickTF" data-k="T" ${locked ? "disabled" : ""}>
+          <span class="letter">√</span><span class="txt">正确</span></button>
+        <button class="opt ${mark("F")}" data-act="pickTF" data-k="F" ${locked ? "disabled" : ""}>
+          <span class="letter">×</span><span class="txt">错误</span></button>
+      </div>`;
+    body += `<div class="qbtns">${!locked ? `<button class="btn ghost" style="flex:0 0 auto;height:48px" data-act="reveal">看答案</button>` : ""}</div>`;
+  } else {
+    body = `<div class="stem">${stemHTML(q)}</div>
+      <textarea class="textarea" id="selfAnswer" placeholder="可以先在草稿区写下你的答案（不评分，仅自我对照）">${st && st.note ? esc(st.note) : ""}</textarea>
+      <div class="qbtns">
+        ${(!st || !st.revealed) ? `<button class="btn primary" style="margin:0;height:48px" data-act="reveal">查看参考答案</button>` : ""}
+      </div>`;
+    if(st && st.revealed && !st.done && !S.study){
+      body += `<div class="qbtns">
+        <button class="btn" style="height:48px;background:linear-gradient(180deg,#25a06a,#128a56);color:#fff" data-act="selfOK">我答对了</button>
+        <button class="btn ghost" style="flex:0 0 auto;height:48px" data-act="selfNO">没答对</button>
+      </div>`;
+    }
+  }
+
+  const isFav = !!store.fav[q.id];
+  $("qcard").innerHTML = `<div class="qhead">
+      <div class="badges">${badges}</div>
+      <div class="qacts">
+        <button class="fav-btn ${isFav ? "on" : ""}" data-act="fav" aria-pressed="${isFav}">${isFav ? "★ 已收藏" : "☆ 收藏"}</button>
+        <button class="hide-btn" data-act="hide">✕ 不再显示</button>
+      </div>
+    </div>
+    ${q.img ? `<img class="qimg" src="${q.img}" alt="题目配图">` : ""}${body}<div id="fbSlot"></div>`;
+  if(st && st.revealed) renderFeedback(q, st);
+  saveSession();
+}
+
+function stemHTML(q){
+  return esc(q.q).replace(/\n/g, "<br>");
+}
+function displayStem(q){
+  if(q.t === "fill") return esc(q.q).replace(/\n/g, "<br>").replace(BLANK_RE, '<span class="ph"></span>');
+  return stemHTML(q);
+}
+const BLANK_RE = /\u3000{2,}| {2,}|_{3,}|＿{2,}/g;
+
+function fillStemHTML(q, st, done){
+  const locked = st && (st.done || st.revealed);
+  const inline = q.blanks > 0 && q.parts && q.parts.length === q.blanks;
+  const html = esc(q.q).replace(/\n/g, "<br>");
+  if(inline){
+    const segs = html.split(BLANK_RE);
+    const makeInput = k => {
+      const val = (S.study && q.parts && q.parts[k]) ? q.parts[k] : (st && st.inputs ? st.inputs[k] : "");
+      let cls = "fill";
+      if(done) cls += st.perBlank && st.perBlank[k] ? " ok" : " bad";
+      else if(S.study) cls += " ok";
+      const exp = (q.parts && q.parts[k]) ? q.parts[k] : "";
+      const w = Math.min(12, Math.max(4, exp.length * 0.95 + 1.8));
+      return `<input class="${cls}" data-fill="${k}" value="${esc(val)}" style="width:${w.toFixed(1)}em" ${locked ? "disabled" : ""} autocomplete="off" spellcheck="false">`;
+    };
+    let out = segs[0] || "";
+    for(let k = 0; k < segs.length - 1; k++){
+      let nxt = segs[k + 1] || "";
+      let tail = "";
+      const pm = nxt.match(/^[、，。；：,.;:]+/);
+      if(pm){ tail = pm[0]; nxt = nxt.slice(tail.length); segs[k + 1] = nxt; }
+      out += `<span class="nw">${makeInput(k)}${tail}</span>` + segs[k + 1];
+    }
+    return `<div class="stem">${out}</div>
+      <div class="hintline" style="font-size:12.5px;color:#8892a6;margin-top:10px">共 ${q.blanks} 空，直接在空格处填写；同义表述可点“看答案”后自行核对。</div>`;
+  }
+  const html2 = html.replace(BLANK_RE, "＿＿＿");
+  const val = st && st.inputs ? st.inputs[0] : "";
+  let cls = "wide" + (done ? (st.perBlank && st.perBlank[0] ? " ok" : " bad") : "");
+  return `<div class="stem">${html2}</div>
+    <input class="${cls}" id="wideFill" value="${esc(val)}" placeholder="写出完整答案（多空可用顿号或空格分隔）" ${locked ? "disabled" : ""} autocomplete="off" spellcheck="false">`;
+}
+
+function answerLine(q){
+  if(q.t === "tf") return q.a === "T" ? "√ 正确" : "× 错误";
+  if(q.t === "single" || q.t === "multi"){
+    const opt = (q.opts || []).find(o => o.k === q.a);
+    return q.a + (opt && opt.v ? "．" + opt.v : "");
+  }
+  return q.a;
+}
+function answerTextHTML(q){
+  if(q.t === "fill") return `<div class="ans"><b>参考答案：</b>${esc(q.a)}</div>`;
+  if(q.t === "tf") return `<div class="ans"><b>正确答案：</b>${q.a === "T" ? "√ 正确" : "× 错误"}</div>`;
+  if(q.t === "single" || q.t === "multi") return `<div class="ans"><b>正确答案：</b>${esc(answerLine(q))}</div>`;
+  return `<div class="ans"><b>参考答案：</b>\n${esc(q.a)}</div>`;
+}
+
+function renderFeedback(q, st){
+  const slot = $("fbSlot");
+  if(!slot || !st || !st.revealed) return;
+  if(st.answered){
+    if(st.ok){
+      slot.innerHTML = `<div class="fb ok"><b>回答正确</b>${st.selfEval ? "" : answerTextHTML(q)}</div>`;
+    } else {
+      slot.innerHTML = `<div class="fb bad"><b>回答错误</b>${answerTextHTML(q)}${q.t === "fill" && st.perBlank ? `<div class="hint">逐空对照：${st.perBlank.map((v, i) => (v ? "✓" : "✗")).join(" ")}</div>` : ""}</div>`;
+    }
+    if(q.t === "short" || q.t === "essay"){
+      slot.innerHTML = `<div class="fb info"><b>参考答案</b>\n${esc(q.a)}</div>`;
+    }
+  } else {
+    slot.innerHTML = S.study
+      ? `<div class="fb info"><b>学习模式</b>${answerTextHTML(q)}</div>`
+      : `<div class="fb info">已显示答案（未计入答题记录）${answerTextHTML(q)}</div>`;
+  }
+}
+
+/* ---------------- 判定 ---------------- */
+function record(q, ok){
+  const st = S.ans[q.id];
+  if(!st || st.counted) return;
+  st.counted = true;
+  store.stats.answered += 1;
+  if(ok) store.stats.correct += 1;
+  if(!ok){
+    const w = store.wrong[q.id] || {n:0, ts:0};
+    w.n += 1; w.ts = Date.now(); w.ok = false;
+    store.wrong[q.id] = w;
+  } else if(store.wrong[q.id]){
+    store.wrong[q.id].ok = true;
+    toast("答对了，错题本里保留，可手动移除");
+  }
+  saveStore();
+}
+
+function judgePick(q, k){
+  const st = S.ans[q.id] || (S.ans[q.id] = {});
+  if(st.done || st.revealed) return;
+  if(q.t === "multi"){
+    st.picked = st.picked || [];
+    const at = st.picked.indexOf(k);
+    at >= 0 ? st.picked.splice(at, 1) : st.picked.push(k);
+    renderQuestion(q);
+    return;
+  }
+  st.picked = k;
+  st.done = true;
+  st.answered = true;
+  st.ok = k === q.a;
+  st.revealed = true;
+  record(q, st.ok);
+  if(st.ok) scheduleAutoNext();
+  renderQuiz();
+}
+
+function judgeMulti(q){
+  const st = S.ans[q.id] || (S.ans[q.id] = {});
+  if(st.done || st.revealed) return;
+  if(!st.picked || !st.picked.length){ toast("先选择答案再提交"); return; }
+  st.done = true; st.answered = true; st.revealed = true;
+  st.ok = st.picked.slice().sort().join("") === q.a.split("").sort().join("");
+  record(q, st.ok);
+  if(st.ok) scheduleAutoNext();
+  renderQuiz();
+}
+
+function judgeFill(q){
+  const st = S.ans[q.id] || (S.ans[q.id] = {});
+  if(st.done || st.revealed) return;
+  const inline = q.blanks > 0 && q.parts.length === q.blanks;
+  let inputs = [];
+  if(inline){
+    document.querySelectorAll("[data-fill]").forEach(inp => { inputs[Number(inp.dataset.fill)] = inp.value.trim(); });
+  } else {
+    const el = $("wideFill");
+    inputs = [el ? el.value.trim() : ""];
+  }
+  if(inputs.every(v => !v)){ toast("先填写答案"); return; }
+  st.inputs = inputs;
+  if(inline){
+    st.perBlank = q.parts.map((p, i) => matchBlank(inputs[i] || "", p));
+    st.ok = st.perBlank.every(Boolean);
+  } else {
+    const joined = q.parts.join("");
+    const u = norm(inputs[0]);
+    st.ok = norm(inputs[0]) === norm(q.a) || (q.parts.length > 1 ? q.parts.every(p => norm(inputs[0]).includes(norm(p))) : (u.includes(norm(joined)) || norm(joined).includes(u) && norm(joined).length <= 8));
+    st.perBlank = [st.ok];
+  }
+  st.done = true; st.answered = true; st.revealed = true; st.selfEval = false;
+  record(q, st.ok);
+  if(st.ok) scheduleAutoNext();
+  renderQuiz();
+}
+
+function reveal(q){
+  const st = S.ans[q.id] || (S.ans[q.id] = {});
+  if(st.done) return;
+  st.revealed = true;
+  renderQuestion(q);
+}
+
+function selfEval(q, ok){
+  const st = S.ans[q.id] || (S.ans[q.id] = {});
+  st.done = true; st.answered = true; st.revealed = true; st.ok = ok; st.selfEval = true;
+  record(q, ok);
+  if(ok) scheduleAutoNext();
+  renderQuiz();
+}
+
+/* ---------------- 事件 ---------------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if(el){
+    const act = el.dataset.act;
+    const q = currentQ();
+    switch(act){
+      case "pick": judgePick(q, el.dataset.k); return;
+      case "pickTF": judgePick(q, el.dataset.k); return;
+      case "submitMulti": judgeMulti(q); return;
+      case "checkFill": judgeFill(q); return;
+      case "reveal":
+        if(q.t === "short" || q.t === "essay"){
+          const st = S.ans[q.id] || (S.ans[q.id] = {});
+          const ta = $("selfAnswer");
+          if(ta) st.note = ta.value;
+          st.revealed = true;
+          renderQuestion(q);
+          return;
+        }
+        reveal(q); return;
+      case "selfOK": selfEval(q, true); return;
+      case "selfNO": selfEval(q, false); return;
+      case "prev": cancelAutoNext(); if(S.idx > 0){ S.idx--; renderQuiz(); } return;
+      case "next":
+        cancelAutoNext();
+        if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); } else { finish(); }
+        return;
+      case "home": cancelAutoNext(); showScreen("home"); renderHome(); return;
+      case "finish": finish(); return;
+      case "jump": openJump(); return;
+      case "closeJump": closeJump(); return;
+      case "resume": resumeSession(); return;
+      case "discard":
+        clearSession(); lastSession = null; renderHome(); toast("已放弃上次练习");
+        return;
+      case "again": startQuiz(S.deck.slice(), S.wasWrongPractice); return;
+      case "wrong": renderWrong(); showScreen("wrong"); return;
+      case "practiceWrong": practiceWrong(); return;
+      case "search": openSearch(); return;
+      case "practiceSearch": practiceSearch(); return;
+      case "hide": hideQuestion(q); return;
+      case "hidden": renderHidden(); showScreen("hidden"); return;
+      case "restoreAll": restoreAllHidden(); return;
+      case "fav": toggleFav(q); return;
+      case "practiceFav": practiceFav(); return;
+      case "clearFav":
+        if(!Object.keys(store.fav).length){ toast("收藏夹是空的"); return; }
+        if(confirm("确定清空收藏夹吗？")){ store.fav = {}; saveStore(); renderFav(); renderHome(); toast("收藏夹已清空"); }
+        return;
+      case "clearWrong":
+        if(!Object.keys(store.wrong).length){ toast("错题本是空的"); return; }
+        if(confirm("确定清空错题本吗？")){ store.wrong = {}; saveStore(); renderWrong(); renderHome(); toast("错题本已清空"); }
+        return;
+    }
+  }
+
+  const jc = e.target.closest("[data-jump]");
+  if(jc){
+    const i = Number(jc.dataset.jump);
+    if(i >= 0 && i < S.deck.length){ S.idx = i; closeJump(); renderQuiz(); }
+    return;
+  }
+  const hr = e.target.closest("[data-hrestore]");
+  if(hr){ restoreHidden(hr.dataset.hrestore); return; }
+  const so = e.target.closest("[data-search-open]");
+  if(so){ startQuiz([so.dataset.searchOpen], false); return; }
+  const wb = e.target.closest("[data-wtoggle]");
+  if(wb){ wb.closest(".witem").classList.toggle("open"); return; }
+  const rm = e.target.closest("[data-wdel]");
+  if(rm){
+    const id = rm.dataset.wdel;
+    delete store.wrong[id]; saveStore(); renderWrong(); renderHome(); toast("已移除");
+    return;
+  }
+  const fdel = e.target.closest("[data-fdel]");
+  if(fdel){
+    const id = fdel.dataset.fdel;
+    delete store.fav[id]; saveStore(); renderFav(); renderHome(); toast("已取消收藏");
+    return;
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if(!$("scr-quiz").classList.contains("active")) return;
+  const q = currentQ(); if(!q) return;
+  if(e.key === "Enter"){ e.preventDefault(); if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); } else finish(); }
+  if(e.key === "ArrowLeft" && S.idx > 0){ S.idx--; renderQuiz(); }
+  if(e.key === "ArrowRight"){ if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); } }
+  const map = {a:"A", b:"B", c:"C", d:"D", e:"E"};
+  const k = map[String(e.key).toLowerCase()];
+  if(k && (q.t === "single" || q.t === "multi")){ judgePick(q, k); }
+});
+
+/* ---------------- 题目跳转 ---------------- */
+function openJump(){
+  cancelAutoNext();
+  renderJump();
+  const sh = $("jumpSheet");
+  if(sh) sh.style.display = "";
+}
+function closeJump(){
+  const sh = $("jumpSheet");
+  if(sh) sh.style.display = "none";
+}
+function renderJump(){
+  const done = S.deck.filter(id => S.ans[id] && S.ans[id].done);
+  const okc = done.filter(id => S.ans[id].ok).length;
+  $("jumpMeta").textContent = `已答 ${done.length} / ${S.deck.length} · 正确 ${okc}`;
+  $("jumpGrid").innerHTML = S.deck.map((id, i) => {
+    const a = S.ans[id];
+    let cls = "jump-cell";
+    if(a && a.done) cls += a.ok ? " ok" : " bad";
+    if(i === S.idx) cls += " cur";
+    return `<button class="${cls}" data-jump="${i}">${i + 1}</button>`;
+  }).join("");
+}
+
+/* ---------------- 结算 ---------------- */
+function finish(){
+  clearSession(); lastSession = null;
+  if(S.study){ showScreen("home"); renderHome(); toast("学习模式结束"); return; }
+  const total = S.deck.length;
+  const doneIds = S.deck.filter(id => S.ans[id] && S.ans[id].done);
+  const correct = doneIds.filter(id => S.ans[id].ok).length;
+  const rate = doneIds.length ? Math.round(correct / doneIds.length * 100) : 0;
+  $("sumAnswered").textContent = doneIds.length + " / " + total;
+  $("sumCorrect").textContent = correct;
+  $("sumWrong").textContent = doneIds.length - correct;
+  $("sumRate").textContent = rate + "%";
+  $("ring").style.setProperty("--p", rate);
+  $("sumTip").textContent = rate >= 90 ? "状态不错，可以挑战更高难度。" : rate >= 60 ? "基础还在，错题过一遍再练。" : "错题已收录，建议先看错题本。";
+  showScreen("summary");
+}
+
+/* ---------------- 错题本 ---------------- */
+function renderWrong(){
+  const ids = Object.keys(store.wrong).sort((a, b) => (store.wrong[b].ts || 0) - (store.wrong[a].ts || 0));
+  $("wrongSub").textContent = `共 ${ids.length} 题 · 只有手动移除才会消失`;
+  if(!ids.length){
+    $("wlist").innerHTML = `<div class="empty"><div class="big">✓</div>错题本是空的<br><span style="font-size:12.5px">答错的题会自动收进这里</span></div>`;
+    return;
+  }
+  $("wlist").innerHTML = ids.map(id => {
+    const q = BY_ID.get(id);
+    if(!q) return "";
+    const w = store.wrong[id];
+    return `<div class="witem">
+      <div class="top">
+        <span class="badge t">${TYPE_LABEL[q.t]}</span>
+        <span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>
+        ${q.kp ? `<span class="badge">${esc(q.kp)}</span>` : ""}
+        ${w.n > 1 ? `<span class="badge d5">错 ${w.n} 次</span>` : ""}
+        ${w.ok ? `<span class="badge d1">已答对</span>` : ""}
+      </div>
+      <div class="q">${displayStem(q)}</div>
+      <div class="a">${esc(answerLine(q))}</div>
+      <div class="acts">
+        <button data-wtoggle="1">展开/收起答案</button>
+        <button class="del" data-wdel="${esc(id)}">移出错题本</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function practiceWrong(){
+  const ids = Object.keys(store.wrong);
+  if(!ids.length){ toast("错题本是空的，先去练几题吧"); return; }
+  startQuiz(shuffle(ids), true);
+}
+
+/* ---------------- 收藏夹 ---------------- */
+function toggleFav(q){
+  if(store.fav[q.id]){ delete store.fav[q.id]; toast("已取消收藏"); }
+  else { store.fav[q.id] = { ts: Date.now() }; toast("已收藏，可在收藏夹里反复看"); }
+  saveStore();
+  const btn = document.querySelector('[data-act="fav"]');
+  if(btn){
+    const on = !!store.fav[q.id];
+    btn.classList.toggle("on", on);
+    btn.textContent = on ? "★ 已收藏" : "☆ 收藏";
+    btn.setAttribute("aria-pressed", String(on));
+  }
+}
+
+function renderFav(){
+  const ids = Object.keys(store.fav).sort((a, b) => (store.fav[b].ts || 0) - (store.fav[a].ts || 0));
+  $("favSub").textContent = `共 ${ids.length} 题 · 答题时点右上角 ☆ 即可收藏`;
+  if(!ids.length){
+    $("flist").innerHTML = `<div class="empty"><div class="big">☆</div>收藏夹还是空的<br><span style="font-size:12.5px">答题时点题目右上角“收藏”，这里就会存下来</span></div>`;
+    return;
+  }
+  $("flist").innerHTML = ids.map(id => {
+    const q = BY_ID.get(id);
+    if(!q) return "";
+    return `<div class="witem">
+      <div class="top">
+        <span class="badge t">${TYPE_LABEL[q.t]}</span>
+        <span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>
+        ${q.kp ? `<span class="badge">${esc(q.kp)}</span>` : ""}
+      </div>
+      <div class="q">${displayStem(q)}</div>
+      <div class="a">${esc(answerLine(q))}</div>
+      <div class="acts">
+        <button data-wtoggle="1">展开/收起答案</button>
+        <button class="del" data-fdel="${esc(id)}">取消收藏</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function practiceFav(){
+  const ids = Object.keys(store.fav);
+  if(!ids.length){ toast("收藏夹是空的，先去答题时点收藏吧"); return; }
+  startQuiz(shuffle(ids), false);
+}
+
+/* ---------------- 搜索 ---------------- */
+let searchResults = [];
+
+function openSearch(){
+  showScreen("search");
+  const inp = $("searchInput");
+  if(inp){ inp.value = ""; }
+  renderSearch("");
+  if(inp) setTimeout(() => inp.focus(), 30);
+}
+
+function renderSearch(term){
+  const t = String(term || "").trim().replace(/^#/, "");
+  const box = $("slist");
+  if(!t){
+    $("searchSub").textContent = "输入题干关键词，或直接输入题号（如 12）";
+    box.innerHTML = `<div class="empty"><div class="big">🔍</div>输入关键词或题号开始搜索</div>`;
+    $("btnPracticeSearch").disabled = true;
+    $("btnPracticeSearch").textContent = "练习搜索结果";
+    searchResults = [];
+    return;
+  }
+  const isNum = /^\d+$/.test(t);
+  const low = t.toLowerCase();
+  const textHit = q => q.q.toLowerCase().includes(low) ||
+    (q.opts && q.opts.some(o => o.v && o.v.toLowerCase().includes(low)));
+  let hits;
+  if(isNum){
+    hits = BANK.filter(q => String(q.seq) === t);
+    if(!hits.length) hits = BANK.filter(textHit);
+  } else {
+    hits = BANK.filter(textHit);
+  }
+  searchResults = hits.filter(q => !store.hidden[q.id]).map(q => q.id);
+  $("searchSub").textContent = hits.length
+    ? (isNum ? `题号 ${t}：找到 ${hits.length} 题` : `找到 ${hits.length} 题`)
+    : "没有找到相关题目";
+  $("btnPracticeSearch").disabled = hits.length === 0;
+  $("btnPracticeSearch").textContent = hits.length ? `练习搜索结果（${hits.length} 题）` : "练习搜索结果";
+  if(!hits.length){
+    box.innerHTML = `<div class="empty"><div class="big">∅</div>没有找到，换个关键词或题号试试</div>`;
+    return;
+  }
+  const show = hits.slice(0, 80);
+  box.innerHTML = show.map(q => `<div class="witem">
+      <div class="top">
+        <span class="badge t">${TYPE_LABEL[q.t]}</span>
+        <span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>
+        <span class="badge">第 ${esc(q.seq)} 题</span>
+      </div>
+      <div class="q">${displayStem(q)}</div>
+      <div class="a">${esc(answerLine(q))}</div>
+      <div class="acts">
+        <button data-wtoggle="1">展开/收起答案</button>
+        <button data-search-open="${esc(q.id)}">单独练这题</button>
+      </div>
+    </div>`).join("") +
+    (hits.length > 80 ? `<div class="empty">只显示前 80 条（共 ${hits.length} 条），请把关键词写细一点</div>` : "");
+}
+
+function practiceSearch(){
+  if(!searchResults.length){ toast("先搜索出题目"); return; }
+  startQuiz(shuffle(searchResults.slice()), false);
+}
+
+/* ---------------- 隐藏与自动下一题 ---------------- */
+let autoTimer = null;
+
+function cancelAutoNext(){
+  if(autoTimer){ clearTimeout(autoTimer); autoTimer = null; }
+}
+
+function scheduleAutoNext(){
+  cancelAutoNext();
+  if(!store.autoNext || S.study) return;
+  autoTimer = setTimeout(() => {
+    autoTimer = null;
+    if(!$("scr-quiz").classList.contains("active")) return;
+    if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); }
+    else finish();
+  }, 1000);
+}
+
+function hideQuestion(q){
+  if(!q) return;
+  cancelAutoNext();
+  store.hidden[q.id] = Date.now();
+  if(store.wrong) delete store.wrong[q.id];
+  if(store.fav) delete store.fav[q.id];
+  saveStore();
+  toast("已隐藏，以后不会再出现");
+  if($("scr-quiz").classList.contains("active")){
+    if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); }
+    else finish();
+  }
+  renderHome();
+}
+
+function restoreHidden(id){
+  delete store.hidden[id];
+  saveStore();
+  renderHidden();
+  renderHome();
+  toast("已恢复");
+}
+
+function restoreAllHidden(){
+  if(!Object.keys(store.hidden).length){ toast("没有隐藏的题目"); return; }
+  if(!confirm("确定把所有隐藏的题都恢复吗？")) return;
+  store.hidden = {};
+  saveStore();
+  renderHidden();
+  renderHome();
+  toast("已全部恢复");
+}
+
+function renderHidden(){
+  const ids = Object.keys(store.hidden).sort((a, b) => (store.hidden[b] || 0) - (store.hidden[a] || 0));
+  $("hiddenSub").textContent = `已隐藏 ${ids.length} 题 · 恢复后会重新出现在练习和搜索里`;
+  if(!ids.length){
+    $("hlist").innerHTML = `<div class="empty"><div class="big">✓</div>没有隐藏的题目<br><span style="font-size:12.5px">答题时点“✕ 不再显示”，题目就会收进这里</span></div>`;
+    return;
+  }
+  $("hlist").innerHTML = ids.map(id => {
+    const q = BY_ID.get(id);
+    if(!q) return "";
+    return `<div class="witem">
+      <div class="top">
+        <span class="badge t">${TYPE_LABEL[q.t]}</span>
+        <span class="badge ${DIFF_CLASS[q.d] || ""}">${esc(q.d)}</span>
+        <span class="badge">第 ${esc(q.seq)} 题</span>
+      </div>
+      <div class="q">${displayStem(q)}</div>
+      <div class="acts"><button data-hrestore="${esc(id)}">恢复显示</button></div>
+    </div>`;
+  }).join("");
+}
+
+/* ---------------- 初始化 ---------------- */
+S.types = new Set(ALL_TYPES);
+S.kps = new Set(uniqueKps().map(([k]) => k));
+S.diffs = new Set(ALL_DIFFS);
+renderHome();
+showScreen("home");
+</script>
+<script>
+(function () {
+  var AUTH = "https://entire-rhinoceros-d6dvtn1c71ef65.service.tcloudbase.com/auth";
+  var ID_KEY = "quiz_sync_id";
+  var AI_KEYS = ["ai-cache-adv-v1", "ai-cache-mid-v1"];
+  var BANKS = {
+    "bpq.v1":     { name: "变配电", session: "bpq.session.v1" },
+    "bpq-mid.v1": { name: "中级",   session: "bpq-mid.session.v1" },
+    "bpq-adv.v1": { name: "高级",   session: "bpq-adv.session.v1" },
+    "bpq-sjz.v1": { name: "条例",   session: "bpq-sjz.session.v1" },
+    "bpq-new.v1": { name: "新增题", session: "bpq-new.session.v1" },
+    "bpq-v2.v1":  { name: "新版",   session: "bpq-v2.session.v1" },
+    "bpq-hr.v1":  { name: "规章",   session: "bpq-hr.session.v1" }
+  };
+  var LIMIT = 1500000;
+
+  function ready(fn) {
+    if (document.readyState !== "loading") fn();
+    else document.addEventListener("DOMContentLoaded", fn);
+  }
+
+  ready(function () {
+    var btn = document.createElement("button");
+    btn.id = "syncBtn";
+    btn.textContent = "☁";
+    btn.title = "云同步（全部题库）";
+    btn.style.cssText = "position:fixed;right:16px;bottom:88px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid #dbe4fb;background:#fff;color:#2b5bd7;font-size:20px;box-shadow:0 8px 20px rgba(23,43,99,.15);cursor:pointer";
+    document.body.appendChild(btn);
+
+    var mask = document.createElement("div");
+    mask.id = "syncMask";
+    mask.style.cssText = "display:none;position:fixed;inset:0;z-index:70;background:rgba(16,24,40,.45);align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
+    mask.innerHTML =
+      '<div style="background:#fff;border-radius:16px;padding:20px;width:100%;max-width:360px">' +
+      '<div style="font-size:17px;font-weight:700;margin-bottom:6px">云同步（全部题库）</div>' +
+      '<div style="font-size:12.5px;color:#68738a;line-height:1.7;margin-bottom:12px">一次同步所有题库的错题本、收藏、进度、未完成练习和 AI 解析。体积超限时优先保错题本。同一个同步码才能互通，别和别人共用。</div>' +
+      '<input id="syncId" placeholder="同步码，例如 111" style="width:100%;padding:10px;border:1px solid #e4e9f4;border-radius:10px;font-size:16px;outline:none;text-transform:uppercase">' +
+      '<div id="syncMsg" style="font-size:12.5px;color:#68738a;margin-top:10px;line-height:1.6"> </div>' +
+      '<div style="display:flex;gap:8px;margin-top:14px">' +
+      '<button id="syncUp" style="flex:1;height:42px;border:0;border-radius:10px;background:#2b5bd7;color:#fff;font-size:14px;font-weight:600">上传全部</button>' +
+      '<button id="syncDown" style="flex:1;height:42px;border:0;border-radius:10px;background:#eef3ff;color:#2b5bd7;font-size:14px;font-weight:600">下载全部</button>' +
+      '</div>' +
+      '<button id="syncClose" style="width:100%;height:38px;margin-top:8px;border:0;border-radius:10px;background:#f4f6fb;color:#68738a;font-size:13.5px">关闭</button>' +
+      '</div>';
+    document.body.appendChild(mask);
+
+    var input = mask.querySelector("#syncId");
+    var msg = mask.querySelector("#syncMsg");
+
+    function show() {
+      mask.style.display = "flex";
+      input.value = localStorage.getItem(ID_KEY) || "";
+      msg.textContent = "";
+    }
+    function hide() { mask.style.display = "none"; }
+    function sid() {
+      var v = (input.value || "").trim().toUpperCase();
+      if (v) localStorage.setItem(ID_KEY, v);
+      return v;
+    }
+    function post(payload) {
+      return fetch(AUTH, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.json(); });
+    }
+    function readJSON(k) {
+      try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+    }
+
+    function snapshot() {
+      var wrong = {}, rest = {}, sessions = {};
+      for (var k in BANKS) {
+        var d = readJSON(k);
+        if (d) {
+          if (d.wrong) wrong[k] = d.wrong;
+          var r = {};
+          for (var f in d) { if (f !== "wrong") r[f] = d[f]; }
+          if (Object.keys(r).length) rest[k] = r;
+        }
+        var s = readJSON(BANKS[k].session);
+        if (s) sessions[BANKS[k].session] = s;
+      }
+      var ai = {};
+      for (var m = 0; m < AI_KEYS.length; m++) {
+        try { var raw = localStorage.getItem(AI_KEYS[m]); if (raw) ai[AI_KEYS[m]] = JSON.parse(raw); } catch (e) {}
+      }
+      if (!Object.keys(ai).length) ai = null;
+      return { wrong: wrong, rest: rest, sessions: sessions, ai: ai };
+    }
+
+    function build(snap) {
+      var payload = { v: 5, wrong: snap.wrong, banks: snap.rest, sessions: snap.sessions, ai: snap.ai };
+      var drops = [];
+      if (JSON.stringify(payload).length > LIMIT && payload.ai) { delete payload.ai; drops.push("AI解析"); }
+      if (JSON.stringify(payload).length > LIMIT && payload.sessions) { delete payload.sessions; drops.push("未完成练习"); }
+      if (JSON.stringify(payload).length > LIMIT && payload.banks) { delete payload.banks; drops.push("收藏/统计"); }
+      return { json: JSON.stringify(payload), drops: drops };
+    }
+
+    function apply(data) {
+      var res = { banks: 0, sessions: 0, ai: 0 };
+      var keys = {};
+      if (data.wrong) for (var a in data.wrong) keys[a] = 1;
+      if (data.banks) for (var b in data.banks) keys[b] = 1;
+      for (var k in keys) {
+        if (!BANKS[k]) continue;
+        var cur = readJSON(k) || {};
+        if (data.banks && data.banks[k]) for (var f in data.banks[k]) cur[f] = data.banks[k][f];
+        if (data.wrong && data.wrong[k]) cur.wrong = data.wrong[k];
+        try { localStorage.setItem(k, JSON.stringify(cur)); res.banks++; } catch (e) {}
+      }
+      if (data.sessions) {
+        for (var s in data.sessions) {
+          try { localStorage.setItem(s, JSON.stringify(data.sessions[s])); res.sessions++; } catch (e) {}
+        }
+      }
+      if (data.ai) {
+        var named = false;
+        for (var ak0 in data.ai) { if (ak0.indexOf("ai-cache-") === 0) named = true; }
+        if (named) {
+          for (var ak in data.ai) {
+            try { localStorage.setItem(ak, JSON.stringify(data.ai[ak])); res.ai += Object.keys(data.ai[ak]).length; } catch (e) {}
+          }
+        } else {
+          try { localStorage.setItem("ai-cache-adv-v1", JSON.stringify(data.ai)); res.ai = Object.keys(data.ai).length; } catch (e) {}
+        }
+      }
+      return res;
+    }
+
+    btn.addEventListener("click", show);
+    mask.querySelector("#syncClose").addEventListener("click", hide);
+    mask.addEventListener("click", function (e) { if (e.target === mask) hide(); });
+
+    mask.querySelector("#syncUp").addEventListener("click", function () {
+      var id = sid();
+      if (!id) { msg.textContent = "先填同步码"; return; }
+      var snap = snapshot();
+      var built = build(snap);
+      var wc = 0;
+      for (var k in snap.wrong) wc += Object.keys(snap.wrong[k]).length;
+      msg.textContent = "上传中（错题 " + wc + " 题）…";
+      post({ op: "sync", action: "save", id: id, data: built.json }).then(function (d) {
+        if (!d || !d.ok) { msg.textContent = "失败：" + ((d && d.error) || "未知"); return; }
+        var note = built.drops.length ? "；体积超限，已优先保错题，跳过：" + built.drops.join("、") : "";
+        msg.textContent = "已上传（错题 " + wc + " 题）" + note + "（" + new Date().toLocaleTimeString() + "）";
+      }).catch(function () { msg.textContent = "网络错误"; });
+    });
+
+    mask.querySelector("#syncDown").addEventListener("click", function () {
+      var id = sid();
+      if (!id) { msg.textContent = "先填同步码"; return; }
+      msg.textContent = "下载中…";
+      post({ op: "sync", action: "load", id: id }).then(function (d) {
+        if (!d || !d.ok) { msg.textContent = "失败：" + ((d && d.error) || "未知"); return; }
+        var data = d.data;
+        if (typeof data === "string") { try { data = JSON.parse(data); } catch (e) { data = null; } }
+        if (!data) { msg.textContent = "云端数据格式不对"; return; }
+        var r = apply(data);
+        if (!r.banks && !r.sessions && !r.ai) { msg.textContent = "云端没有可用记录"; return; }
+        msg.textContent = "已写回 " + r.banks + " 个题库、" + r.sessions + " 个未完成练习" + (r.ai ? "、" + r.ai + " 条 AI 解析" : "") + "，正在刷新…";
+        setTimeout(function () { location.reload(); }, 900);
+      }).catch(function () { msg.textContent = "网络错误"; });
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

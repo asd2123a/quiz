@@ -233,6 +233,7 @@
         <button class="btn ghost" id="btnWrongHome">错题本 <span class="pill zero" id="wrongCount">0</span></button>
         <button class="btn ghost" id="btnFavHome">收藏夹 <span class="pill zero" id="favCount">0</span></button>
       </div>
+      <button class="btn ghost" id="btnClearWrongHome" style="width:100%;margin-top:8px;color:#c0392b">清空错题本</button>
       <button class="btn ghost" id="btnReset" style="width:100%;margin-top:8px;color:#8a93a8">重置全部数据</button>
     </div>
 
@@ -575,6 +576,11 @@ $("segAuto").addEventListener("click", e => {
   toast(store.autoNext ? "答对后 1 秒自动下一题" : "答对后停在本页");
 });
 $("btnFavHome").addEventListener("click", () => { renderFav(); showScreen("fav"); });
+$("btnClearWrongHome").addEventListener("click", () => {
+  if(!Object.keys(store.wrong).length){ toast("错题本已经是空的"); return; }
+  if(!confirm("确定清空错题本吗？收藏、进度不会动。")) return;
+  store.wrong = {}; saveStore(); renderHome(); toast("错题本已清空");
+});
 $("btnReset").addEventListener("click", () => {
   if(!confirm("确定清空答题统计、错题本和收藏夹吗？此操作不可恢复。")) return;
   store = JSON.parse(JSON.stringify(DEFAULT_STORE));

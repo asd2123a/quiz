@@ -242,7 +242,7 @@
       <button class="icon-btn" data-act="home" title="返回首页">←</button>
       <div class="progress">
         <div class="bar"><i id="pbar"></i></div>
-        <div class="meta"><span id="pnum">1 / 1</span><span id="prate">正确 0</span></div>
+        <div class="meta"><span id="pnum">1 / 1</span><span id="prate">正确 0</span><span id="ptime"></span></div>
       </div>
       <button class="icon-btn" data-act="jump" title="跳转题目">☰</button>
       <button class="icon-btn" data-act="finish" title="结束本次练习">✓</button>
@@ -391,10 +391,10 @@ function loadSession(){
 }
 function saveSession(){
   try{
-    if(!S.deck.length) return;
+    if(!S.deck.length || S.finished) return;
     localStorage.setItem(SESSION_KEY, JSON.stringify({
       deck: S.deck, idx: S.idx, ans: S.ans,
-      wasWrong: S.wasWrongPractice, study: S.study, ts: Date.now()
+      wasWrong: S.wasWrongPractice, study: S.study, timeMs: S.timeMs || 0, ts: Date.now()
     }));
   }catch(e){}
 }
@@ -409,7 +409,7 @@ const S = {
   types: new Set(), kps: new Set(), diffs: new Set(),
   count: 20,
   wasWrongPractice: false,
-  study: false
+  study: false, timeMs: 0, timerAt: 0, finished: false
 };
 const ALL_TYPES = ["single","multi","tf","fill","short","essay"];
 const ALL_DIFFS = ["易","较易","中等","较难","难"];
@@ -449,7 +449,38 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
 }
+
+function fmtClock(ms){
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const m = Math.floor(total / 60), ss = total % 60;
+  return String(m).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
+}
+function timerElapsed(){
+  return (S.timeMs || 0) + (S.timerAt ? Date.now() - S.timerAt : 0);
+}
+function paintTimer(){
+  const el = $("ptime");
+  if(el) el.textContent = fmtClock(timerElapsed());
+}
+function pauseTimer(){
+  if(S.timerAt){ S.timeMs = (S.timeMs || 0) + (Date.now() - S.timerAt); S.timerAt = 0; }
+  paintTimer();
+}
+function startTimer(){
+  if(!S.timerAt) S.timerAt = Date.now();
+  paintTimer();
+}
+setInterval(function(){
+  if($("scr-quiz") && $("scr-quiz").classList.contains("active")) paintTimer();
+}, 1000);
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden){ pauseTimer(); saveSession(); }
+  else if($("scr-quiz") && $("scr-quiz").classList.contains("active")){ startTimer(); }
+});
+window.addEventListener("pagehide", function(){ pauseTimer(); saveSession(); });
+
 function showScreen(name){
+  if(name !== "quiz") pauseTimer();
   document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
   const el = $("scr-" + name);
   if(el) el.classList.add("active");
@@ -574,6 +605,7 @@ function startQuiz(ids, wasWrong){
   S.ans = {};
   S.wasWrongPractice = !!wasWrong;
   S.study = !!store.study;
+  S.timeMs = 0; S.timerAt = Date.now(); S.finished = false;
   saveSession();
   showScreen("quiz");
   renderQuiz();
@@ -593,12 +625,14 @@ function resumeSession(){
   S.ans = lastSession.ans || {};
   S.wasWrongPractice = !!lastSession.wasWrong;
   S.study = !!lastSession.study;
+  S.timeMs = Number(lastSession.timeMs) || 0; S.timerAt = Date.now(); S.finished = false;
   showScreen("quiz");
   renderQuiz();
   toast("已回到上次的位置");
 }
 
 function renderQuiz(){
+  startTimer();
   const q = currentQ();
   if(!q){ finish(); return; }  const answered = Object.values(S.ans).filter(a => a.done).length;
   const correct = Object.values(S.ans).filter(a => a.done && a.ok).length;
@@ -921,7 +955,7 @@ document.addEventListener("click", e => {
         cancelAutoNext();
         if(S.idx < S.deck.length - 1){ S.idx++; renderQuiz(); } else { finish(); }
         return;
-      case "home": cancelAutoNext(); showScreen("home"); renderHome(); return;
+      case "home": cancelAutoNext(); pauseTimer(); saveSession(); showScreen("home"); renderHome(); return;
       case "finish": finish(); return;
       case "jump": openJump(); return;
       case "closeJump": closeJump(); return;
@@ -1013,6 +1047,9 @@ function renderJump(){
 
 /* ---------------- 结算 ---------------- */
 function finish(){
+  S.finished = true;
+  pauseTimer();
+  const usedMs = timerElapsed();
   clearSession(); lastSession = null;
   if(S.study){ showScreen("home"); renderHome(); toast("学习模式结束"); return; }
   const total = S.deck.length;
@@ -1025,6 +1062,7 @@ function finish(){
   $("sumRate").textContent = rate + "%";
   $("ring").style.setProperty("--p", rate);
   $("sumTip").textContent = rate >= 90 ? "状态不错，可以挑战更高难度。" : rate >= 60 ? "基础还在，错题过一遍再练。" : "错题已收录，建议先看错题本。";
+  if($("sumTip")) $("sumTip").textContent += " · 用时 " + fmtClock(usedMs);
   showScreen("summary");
 }
 

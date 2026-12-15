@@ -1387,5 +1387,177 @@ renderHome();
 showScreen("home");
 </script>
 
+<script>
+(function () {
+  var AUTH = "https://entire-rhinoceros-d6dvtn1c71ef65.service.tcloudbase.com/auth";
+  var ID_KEY = "quiz_sync_id";
+  var AI_KEYS = ["ai-cache-adv-v1", "ai-cache-mid-v1", "ai-cache-adv-t-v1", "ai-cache-mid-t-v1"];
+  var BANKS = {
+    "bpq-mid.v1": { name: "中级",   session: "bpq-mid.session.v1" },
+    "bpq-adv.v1": { name: "高级",   session: "bpq-adv.session.v1" },
+    "bpq-sjz.v1": { name: "条例",   session: "bpq-sjz.session.v1" },
+    "bpq-v2.v1":  { name: "新版",   session: "bpq-v2.session.v1" },
+    "bpq-mid-t.v1": { name: "中级自测", session: "bpq-mid-t.session.v1" },
+    "bpq-adv-t.v1": { name: "高级自测", session: "bpq-adv-t.session.v1" },
+    "bpq-sjz-t.v1": { name: "条例自测", session: "bpq-sjz-t.session.v1" },
+    "bpq-v2-t.v1":  { name: "新版自测", session: "bpq-v2-t.session.v1" },
+
+  };
+  var LIMIT = 1500000;
+
+  function ready(fn) {
+    if (document.readyState !== "loading") fn();
+    else document.addEventListener("DOMContentLoaded", fn);
+  }
+
+  ready(function () {
+    var btn = document.createElement("button");
+    btn.id = "syncBtn";
+    btn.textContent = "☁";
+    btn.title = "云同步（全部题库）";
+    btn.style.cssText = "position:fixed;right:16px;bottom:88px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid #dbe4fb;background:#fff;color:#2b5bd7;font-size:20px;box-shadow:0 8px 20px rgba(23,43,99,.15);cursor:pointer";
+    document.body.appendChild(btn);
+
+    var mask = document.createElement("div");
+    mask.id = "syncMask";
+    mask.style.cssText = "display:none;position:fixed;inset:0;z-index:70;background:rgba(16,24,40,.45);align-items:center;justify-content:center;padding:18px;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif";
+    mask.innerHTML =
+      '<div style="background:#fff;border-radius:16px;padding:20px;width:100%;max-width:360px">' +
+      '<div style="font-size:17px;font-weight:700;margin-bottom:6px">云同步（全部题库）</div>' +
+      '<div style="font-size:12.5px;color:#68738a;line-height:1.7;margin-bottom:12px">一次同步所有题库的错题本、收藏、进度、未完成练习和 AI 解析。体积超限时优先保错题本。同一个同步码才能互通，别和别人共用。</div>' +
+      '<input id="syncId" placeholder="同步码，例如 111" style="width:100%;padding:10px;border:1px solid #e4e9f4;border-radius:10px;font-size:16px;outline:none;text-transform:uppercase">' +
+      '<div id="syncMsg" style="font-size:12.5px;color:#68738a;margin-top:10px;line-height:1.6"> </div>' +
+      '<div style="display:flex;gap:8px;margin-top:14px">' +
+      '<button id="syncUp" style="flex:1;height:42px;border:0;border-radius:10px;background:#2b5bd7;color:#fff;font-size:14px;font-weight:600">上传全部</button>' +
+      '<button id="syncDown" style="flex:1;height:42px;border:0;border-radius:10px;background:#eef3ff;color:#2b5bd7;font-size:14px;font-weight:600">下载全部</button>' +
+      '</div>' +
+      '<button id="syncClose" style="width:100%;height:38px;margin-top:8px;border:0;border-radius:10px;background:#f4f6fb;color:#68738a;font-size:13.5px">关闭</button>' +
+      '</div>';
+    document.body.appendChild(mask);
+
+    var input = mask.querySelector("#syncId");
+    var msg = mask.querySelector("#syncMsg");
+
+    function show() {
+      mask.style.display = "flex";
+      input.value = localStorage.getItem(ID_KEY) || "";
+      msg.textContent = "";
+    }
+    function hide() { mask.style.display = "none"; }
+    function sid() {
+      var v = (input.value || "").trim().toUpperCase();
+      if (v) localStorage.setItem(ID_KEY, v);
+      return v;
+    }
+    function post(payload) {
+      return fetch(AUTH, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.json(); });
+    }
+    function readJSON(k) {
+      try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+    }
+
+    function snapshot() {
+      var wrong = {}, rest = {}, sessions = {};
+      for (var k in BANKS) {
+        var d = readJSON(k);
+        if (d) {
+          if (d.wrong) wrong[k] = d.wrong;
+          var r = {};
+          for (var f in d) { if (f !== "wrong") r[f] = d[f]; }
+          if (Object.keys(r).length) rest[k] = r;
+        }
+        var s = readJSON(BANKS[k].session);
+        if (s) sessions[BANKS[k].session] = s;
+      }
+      var ai = {};
+      for (var m = 0; m < AI_KEYS.length; m++) {
+        try { var raw = localStorage.getItem(AI_KEYS[m]); if (raw) ai[AI_KEYS[m]] = JSON.parse(raw); } catch (e) {}
+      }
+      if (!Object.keys(ai).length) ai = null;
+      return { wrong: wrong, rest: rest, sessions: sessions, ai: ai };
+    }
+
+    function build(snap) {
+      var payload = { v: 5, wrong: snap.wrong, banks: snap.rest, sessions: snap.sessions, ai: snap.ai };
+      var drops = [];
+      if (JSON.stringify(payload).length > LIMIT && payload.ai) { delete payload.ai; drops.push("AI解析"); }
+      if (JSON.stringify(payload).length > LIMIT && payload.sessions) { delete payload.sessions; drops.push("未完成练习"); }
+      if (JSON.stringify(payload).length > LIMIT && payload.banks) { delete payload.banks; drops.push("收藏/统计"); }
+      return { json: JSON.stringify(payload), drops: drops };
+    }
+
+    function apply(data) {
+      var res = { banks: 0, sessions: 0, ai: 0 };
+      var keys = {};
+      if (data.wrong) for (var a in data.wrong) keys[a] = 1;
+      if (data.banks) for (var b in data.banks) keys[b] = 1;
+      for (var k in keys) {
+        if (!BANKS[k]) continue;
+        var cur = readJSON(k) || {};
+        if (data.banks && data.banks[k]) for (var f in data.banks[k]) cur[f] = data.banks[k][f];
+        if (data.wrong && data.wrong[k]) cur.wrong = data.wrong[k];
+        try { localStorage.setItem(k, JSON.stringify(cur)); res.banks++; } catch (e) {}
+      }
+      if (data.sessions) {
+        for (var s in data.sessions) {
+          try { localStorage.setItem(s, JSON.stringify(data.sessions[s])); res.sessions++; } catch (e) {}
+        }
+      }
+      if (data.ai) {
+        var named = false;
+        for (var ak0 in data.ai) { if (ak0.indexOf("ai-cache-") === 0) named = true; }
+        if (named) {
+          for (var ak in data.ai) {
+            try { localStorage.setItem(ak, JSON.stringify(data.ai[ak])); res.ai += Object.keys(data.ai[ak]).length; } catch (e) {}
+          }
+        } else {
+          try { localStorage.setItem("ai-cache-adv-v1", JSON.stringify(data.ai)); res.ai = Object.keys(data.ai).length; } catch (e) {}
+        }
+      }
+      return res;
+    }
+
+    btn.addEventListener("click", show);
+    mask.querySelector("#syncClose").addEventListener("click", hide);
+    mask.addEventListener("click", function (e) { if (e.target === mask) hide(); });
+
+    mask.querySelector("#syncUp").addEventListener("click", function () {
+      var id = sid();
+      if (!id) { msg.textContent = "先填同步码"; return; }
+      var snap = snapshot();
+      var built = build(snap);
+      var wc = 0;
+      for (var k in snap.wrong) wc += Object.keys(snap.wrong[k]).length;
+      msg.textContent = "上传中（错题 " + wc + " 题）…";
+      post({ op: "sync", action: "save", id: id, data: built.json }).then(function (d) {
+        if (!d || !d.ok) { msg.textContent = "失败：" + ((d && d.error) || "未知"); return; }
+        var note = built.drops.length ? "；体积超限，已优先保错题，跳过：" + built.drops.join("、") : "";
+        msg.textContent = "已上传（错题 " + wc + " 题）" + note + "（" + new Date().toLocaleTimeString() + "）";
+      }).catch(function () { msg.textContent = "网络错误"; });
+    });
+
+    mask.querySelector("#syncDown").addEventListener("click", function () {
+      var id = sid();
+      if (!id) { msg.textContent = "先填同步码"; return; }
+      msg.textContent = "下载中…";
+      post({ op: "sync", action: "load", id: id }).then(function (d) {
+        if (!d || !d.ok) { msg.textContent = "失败：" + ((d && d.error) || "未知"); return; }
+        var data = d.data;
+        if (typeof data === "string") { try { data = JSON.parse(data); } catch (e) { data = null; } }
+        if (!data) { msg.textContent = "云端数据格式不对"; return; }
+        var r = apply(data);
+        if (!r.banks && !r.sessions && !r.ai) { msg.textContent = "云端没有可用记录"; return; }
+        msg.textContent = "已写回 " + r.banks + " 个题库、" + r.sessions + " 个未完成练习" + (r.ai ? "、" + r.ai + " 条 AI 解析" : "") + "，正在刷新…";
+        setTimeout(function () { location.reload(); }, 900);
+      }).catch(function () { msg.textContent = "网络错误"; });
+    });
+  });
+})();
+
+</script>
 </body>
 </html>

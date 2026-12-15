@@ -1390,12 +1390,17 @@ showScreen("home");
 (function () {
   var AUTH = "https://entire-rhinoceros-d6dvtn1c71ef65.service.tcloudbase.com/auth";
   var ID_KEY = "quiz_sync_id";
-  var AI_KEYS = ["ai-cache-adv-v1", "ai-cache-mid-v1"];
+  var AI_KEYS = ["ai-cache-adv-v1", "ai-cache-mid-v1", "ai-cache-adv-t-v1", "ai-cache-mid-t-v1"];
   var BANKS = {
     "bpq-mid.v1": { name: "中级",   session: "bpq-mid.session.v1" },
     "bpq-adv.v1": { name: "高级",   session: "bpq-adv.session.v1" },
     "bpq-sjz.v1": { name: "条例",   session: "bpq-sjz.session.v1" },
     "bpq-v2.v1":  { name: "新版",   session: "bpq-v2.session.v1" },
+    "bpq-mid-t.v1": { name: "中级自测", session: "bpq-mid-t.session.v1" },
+    "bpq-adv-t.v1": { name: "高级自测", session: "bpq-adv-t.session.v1" },
+    "bpq-sjz-t.v1": { name: "条例自测", session: "bpq-sjz-t.session.v1" },
+    "bpq-v2-t.v1":  { name: "新版自测", session: "bpq-v2-t.session.v1" },
+
   };
   var LIMIT = 1500000;
 

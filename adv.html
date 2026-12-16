@@ -1388,62 +1388,6 @@ showScreen("home");
 </script>
 
 <script>
-(function(){
-  var lastSig = "";
-  function ensurePad(){
-    if(document.getElementById("numpad")) return;
-    var pad = document.createElement("div");
-    pad.id = "numpad";
-    pad.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:55;display:none;gap:6px;padding:6px;background:rgba(255,255,255,.96);border:1px solid #e4e9f4;border-radius:12px;box-shadow:0 8px 20px rgba(23,43,99,.12);flex-wrap:wrap;justify-content:center;max-width:92vw";
-    pad.addEventListener("click", function(e){
-      var b = e.target.closest("[data-num]");
-      if(!b) return;
-      var idx = Number(b.dataset.num);
-      var q = (typeof currentQ === "function") ? currentQ() : null;
-      if(!q) return;
-      var st = S.ans[q.id];
-      if(st && (st.done || st.revealed)) return;
-      var sel;
-      if(q.t === "tf") sel = idx === 1 ? "T" : "F";
-      else { var opt = (q.opts || []).filter(function(o){ return o.v; })[idx - 1]; sel = opt ? opt.k : undefined; }
-      if(!sel) return;
-      var btn = q.t === "tf"
-        ? document.querySelector('[data-act="pickTF"][data-k="' + sel + '"]')
-        : document.querySelector('[data-act="pick"][data-k="' + sel + '"]');
-      if(btn && !btn.disabled) btn.click();
-    });
-    document.body.appendChild(pad);
-  }
-  function updatePad(){
-    ensurePad();
-    var pad = document.getElementById("numpad");
-    var scr = document.getElementById("scr-quiz");
-    var q = (typeof currentQ === "function") ? currentQ() : null;
-    var inQuiz = scr && scr.classList.contains("active");
-    if(!inQuiz || !q){ pad.style.display = "none"; return; }
-    var st = S.ans[q.id] || null;
-    var locked = st && (st.done || st.revealed);
-    if(locked){ pad.style.display = "none"; return; }
-    var items = [];
-    if(q.t === "tf"){ items = ["1 正确", "2 错误"]; }
-    else if(q.t === "single" || q.t === "multi"){
-      (q.opts || []).forEach(function(o, i){ if(o.v) items.push((i + 1) + " " + o.k); });
-    }
-    if(!items.length){ pad.style.display = "none"; return; }
-    var sig = q.id + "|" + items.join(",");
-    if(sig !== lastSig){
-      lastSig = sig;
-      pad.innerHTML = items.map(function(txt, i){
-        return '<button data-num="' + (i + 1) + '" style="min-width:46px;height:44px;padding:0 12px;border:1px solid #dbe4fb;border-radius:9px;background:#f7f9fe;color:#2b5bd7;font-size:15px;font-weight:700;font-family:inherit">' + txt + '</button>';
-      }).join("");
-    }
-    pad.style.display = "flex";
-  }
-  setInterval(updatePad, 400);
-  document.addEventListener("click", function(){ setTimeout(updatePad, 80); }, true);
-})();
-</script>
-<script>
 (function () {
   var AUTH = "https://entire-rhinoceros-d6dvtn1c71ef65.service.tcloudbase.com/auth";
   var ID_KEY = "quiz_sync_id";

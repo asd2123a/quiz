@@ -1403,7 +1403,7 @@ showScreen("home");
       if(st && (st.done || st.revealed)) return;
       var sel;
       if(q.t === "tf") sel = idx === 1 ? "T" : "F";
-      else sel = (q.opts || []).filter(function(o){ return o.v; })[idx - 1];
+      else { var opt = (q.opts || []).filter(function(o){ return o.v; })[idx - 1]; sel = opt ? opt.k : undefined; }
       if(!sel) return;
       var btn = q.t === "tf"
         ? document.querySelector('[data-act="pickTF"][data-k="' + sel + '"]')

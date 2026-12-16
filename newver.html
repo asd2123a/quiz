@@ -679,7 +679,7 @@ function renderQuestion(q){
     });
     body += `</div>`;
     body += `<div class="qbtns">
-      ${q.t === "multi" && !locked ? `<button class="btn ghost" style="flex:0 0 auto;height:48px;padding:0 12px;font-size:12.5px" data-act="selectAll">全选</button><button class="btn primary" style="margin:0;height:48px" data-act="submitMulti">提交答案</button>` : ""}
+      ${q.t === "multi" && !locked ? `<button class="btn primary" style="margin:0;height:48px" data-act="submitMulti">提交答案</button>` : ""}
       ${!locked ? `<button class="btn ghost" style="flex:0 0 auto;height:48px" data-act="reveal">看答案</button>` : ""}
     </div>`;
   } else if(q.t === "tf"){
@@ -927,15 +927,6 @@ document.addEventListener("click", e => {
     switch(act){
       case "pick": judgePick(q, el.dataset.k); return;
       case "pickTF": judgePick(q, el.dataset.k); return;
-      case "selectAll": {
-        const sq = currentQ();
-        if(!sq || sq.t !== "multi") return;
-        const sst = S.ans[sq.id] || (S.ans[sq.id] = {});
-        if(sst.done || sst.revealed) return;
-        sst.picked = (sq.opts || []).filter(o => o.v).map(o => o.k);
-        renderQuiz();
-        return;
-      }
       case "submitMulti": judgeMulti(q); return;
       case "checkFill": judgeFill(q); return;
       case "reveal":
